@@ -25,7 +25,7 @@
   "phones.not_yet": "As aplicacións de iPhone, iPad e Android aínda non están nas tendas. Homeflight xa funciona entre ordenadores.",
   "home.flight_label": "Un paxaro leva unha foto do teléfono a un cartafol do ordenador.",
   "home.steps": "Como funciona",
-  "home.step1": "Instálao nos dous aparellos",
+  "home.step1": "Instálao nos teus aparellos",
   "home.step1_text": "Teléfono, tableta ou ordenador, en calquera combinación.",
   "home.step1_shot": "Homeflight aberto en dous aparellos",
   "home.step2": "Úneos unha soa vez",
@@ -114,7 +114,7 @@
     ] },
     { "heading": "Outras preguntas", "items": [
       {"title": "Windows ou macOS amosa un aviso ao abrir Homeflight", "text": ["Na páxina [Descargar](download), debaixo do botón do teu sistema, explícase como continuar."]},
-      {"title": "Hai que pagar nos dous aparellos?", "text": ["No ordenador, Homeflight é de balde. Nun teléfono ou nunha tableta hai que mercar a aplicación, tamén se é doutra persoa. Págase unha vez."]},
+      {"title": "Hai que pagar en cada aparello?", "text": ["No ordenador, Homeflight é de balde. Nun teléfono ou nunha tableta hai que mercar a aplicación, tamén se é doutra persoa. Págase unha vez."]},
       {"title": "Perdín un aparello", "text": ["Quítao de Homeflight en cada un dos teus outros aparellos. Deixarán de enviarlle ficheiros e de recibilos del. O que xa recibira segue nese aparello."]},
       {"title": "Gardades unha copia do que envío?", "text": ["Non. Se borras un ficheiro dos dous aparellos, non podemos recuperalo."]}
     ] }

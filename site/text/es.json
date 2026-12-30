@@ -25,7 +25,7 @@
   "phones.not_yet": "Las aplicaciones de iPhone, iPad y Android todavía no están en las tiendas. Homeflight ya funciona entre ordenadores.",
   "home.flight_label": "Un pájaro lleva una foto del teléfono a una carpeta del ordenador.",
   "home.steps": "Cómo funciona",
-  "home.step1": "Instálalo en los dos dispositivos",
+  "home.step1": "Instálalo en tus dispositivos",
   "home.step1_text": "Teléfono, tableta u ordenador, en cualquier combinación.",
   "home.step1_shot": "Homeflight abierto en dos dispositivos",
   "home.step2": "Únelos una sola vez",
@@ -114,7 +114,7 @@
     ] },
     { "heading": "Otras preguntas", "items": [
       {"title": "Windows o macOS muestra un aviso al abrir Homeflight", "text": ["En la página [Descargar](download), debajo del botón de tu sistema, se explica cómo continuar."]},
-      {"title": "¿Hay que pagar en los dos dispositivos?", "text": ["En el ordenador, Homeflight es gratis. En un teléfono o una tableta hay que comprar la aplicación, también si es de otra persona. Se paga una vez."]},
+      {"title": "¿Hay que pagar en cada dispositivo?", "text": ["En el ordenador, Homeflight es gratis. En un teléfono o una tableta hay que comprar la aplicación, también si es de otra persona. Se paga una vez."]},
       {"title": "He perdido un dispositivo", "text": ["Quítalo de Homeflight en cada uno de tus otros dispositivos. Dejarán de enviarle archivos y de recibirlos de él. Lo que ya había recibido sigue en ese dispositivo."]},
       {"title": "¿Guardáis una copia de lo que envío?", "text": ["No. Si borras un archivo de los dos dispositivos, no podemos recuperarlo."]}
     ] }
