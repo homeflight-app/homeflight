@@ -531,7 +531,7 @@
   "row.received": "Empfangen",
   "row.sent": "Gesendet",
   "first.all_waiting": "Wenn Sie annehmen, kommt auch alles andere, was wartet. Spätere Sendungen kommen ohne Nachfrage.",
-  "add.whose": "Wem gehört das andere Gerät?",
+  "add.whose": "Wem gehört das Gerät?",
   "add.whose_mine": "Mir",
   "add.whose_other": "Einer anderen Person",
   "invite.name_example": "Anas Handy",
@@ -554,5 +554,8 @@
   "firewall.ahead": "Windows fragt, ob Homeflight in Ihrem Netzwerk erlaubt ist. Wählen Sie „Zulassen“, damit Sendungen direkt ankommen.",
   "firewall.blocked": "Windows blockiert direkte Verbindungen",
   "firewall.blocked_text": "Dateien kommen an, aber es kann länger dauern. Erlauben Sie Homeflight in der Firewall.",
-  "firewall.open": "Firewall öffnen"
+  "firewall.open": "Firewall öffnen",
+  "home.first": "Fügen Sie Ihr erstes Gerät hinzu.",
+  "home.first_pc": "Installieren Sie Homeflight auf Ihrem Handy oder einem anderen Computer und fügen Sie es hier hinzu.",
+  "home.first_files": "Fügen Sie das Gerät hinzu, an das Sie es senden möchten."
 }

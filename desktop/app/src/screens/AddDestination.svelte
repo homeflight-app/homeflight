@@ -2,31 +2,28 @@
   import { onMount } from 'svelte';
   import { api } from '../lib/api';
   import { t } from '../lib/i18n';
-  import { failed as relayFailed, relay, settled, trying } from '../lib/relay.svelte';
+  import { settled } from '../lib/relay.svelte';
   import BigButton from '../lib/ui/BigButton.svelte';
-  import Gear from '../lib/ui/Gear.svelte';
-  import Icon from '../lib/ui/Icon.svelte';
   import FirewallAhead from './FirewallAhead.svelte';
   import InvitePerson from './InvitePerson.svelte';
   import Failed from './pair/Failed.svelte';
   import type { Asked, Failure, Page as Where, Start } from './pair/flow';
   import Join from './pair/Join.svelte';
   import Page from './pair/Page.svelte';
+  import RelaySaid from './pair/RelaySaid.svelte';
   import ShowCode from './pair/ShowCode.svelte';
   import Way from './pair/Way.svelte';
 
   interface Props {
-    /** The first start: its own title, no arrow out of it. */
+    /** Nothing is joined yet: what is asked before that is said here. */
     first?: boolean;
     start?: Start;
     onasked?: (asked: Asked) => void;
-    /** Out of the pages: Home, or the first page. */
+    /** Out of the pages. */
     onclose?: () => void;
-    /** Of the first start: Settings, before anything is joined. */
-    onsettings?: () => void;
   }
 
-  const { first = false, start = { page: 'what' }, onasked, onclose, onsettings }: Props = $props();
+  const { first = false, start = { page: 'what' }, onasked, onclose }: Props = $props();
 
   /** An engine holds at most this many invitations nobody has opened. */
   const MAX_OPEN = 8;
@@ -76,11 +73,6 @@
     if (!first || ((await settled()) && mine === wanted)) await enter();
   }
 
-  function settings(): void {
-    wanted += 1;
-    onsettings?.();
-  }
-
   function submit(event: Event): void {
     event.preventDefault();
     if (valid) go('way');
@@ -103,18 +95,9 @@
     onback={failed.why === 'tooMany' ? () => go('what') : undefined}
   />
 {:else if page === 'what'}
-  <Page onback={first ? undefined : onclose}>
-    {#if first}
-      <header><Icon name="bird" /><Gear onclick={settings} /></header>
-      <h1 class="welcome">{t('welcome.send_to')}</h1>
-      <p class="sub">{t('add.whose')}</p>
-      <!-- There before what it says, or a screen reader may not say it. -->
-      <p class={['relay', { failed: relayFailed() }]} aria-live="polite">
-        {trying() || relayFailed() ? t(relay.said) : ''}
-      </p>
-    {:else}
-      <h1>{t('add.whose')}</h1>
-    {/if}
+  <Page onback={onclose}>
+    <h1>{t('add.whose')}</h1>
+    {#if first}<RelaySaid />{/if}
     <Way
       icon="phone"
       title={t('add.whose_mine')}
@@ -154,7 +137,15 @@
     onshow={() => go('show')}
   />
 {:else if page === 'paste'}
-  <Join invited onasked={answer} onfail={fail} onback={() => go('what')} onclose={close} />
+  <!-- Straight from Home, the arrow goes back there. -->
+  <Join
+    invited
+    {first}
+    onasked={answer}
+    onfail={fail}
+    onback={() => (first && start.page === 'paste' ? onclose?.() : go('what'))}
+    onclose={close}
+  />
 {:else if page === 'name'}
   <Page onback={() => go('what')}>
     <h1>{t('invite.name_title')}</h1>
@@ -207,35 +198,6 @@
 {/if}
 
 <style>
-  /* As Home's. */
-  header {
-    --hf-icon: 1.875rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: -1.8125rem var(--hf-s4) 0.875rem;
-    color: var(--hf-sky);
-  }
-
-  h1.welcome {
-    font: var(--hf-say);
-    letter-spacing: -0.02em;
-  }
-
-  .relay {
-    margin: 0 var(--hf-s4);
-    font: var(--hf-note);
-    color: var(--hf-ink2);
-  }
-
-  .relay:not(:empty) {
-    padding: var(--hf-s1) 0 var(--hf-s2);
-  }
-
-  .relay.failed {
-    color: var(--hf-fail);
-  }
-
   label {
     display: block;
     margin: 0.875rem var(--hf-s4) 0.75rem;

@@ -531,7 +531,7 @@
   "row.received": "Ricevuto",
   "row.sent": "Inviato",
   "first.all_waiting": "Se accetti, arriverà anche tutto il resto in attesa. I prossimi invii arriveranno senza chiedere.",
-  "add.whose": "Di chi è l’altro dispositivo?",
+  "add.whose": "Di chi è il dispositivo?",
   "add.whose_mine": "Mio",
   "add.whose_other": "Di un’altra persona",
   "invite.name_example": "Telefono di Ana",
@@ -554,5 +554,8 @@
   "firewall.ahead": "Windows chiederà se consentire Homeflight sulla tua rete. Scegli «Consenti» perché gli invii arrivino direttamente.",
   "firewall.blocked": "Windows blocca le connessioni dirette",
   "firewall.blocked_text": "I file arrivano, ma possono metterci di più. Consenti Homeflight nel firewall.",
-  "firewall.open": "Apri il firewall"
+  "firewall.open": "Apri il firewall",
+  "home.first": "Aggiungi il tuo primo dispositivo.",
+  "home.first_pc": "Installa Homeflight sul telefono o su un altro computer e aggiungilo qui.",
+  "home.first_files": "Aggiungi il dispositivo a cui vuoi inviarlo."
 }

@@ -32,6 +32,11 @@ export function forgetExpired(id: string): void {
   found.delete(id);
 }
 
+/** Nothing joined, invited nor said of an invitation; not told before the store is read. */
+export const nothingYet = (): boolean =>
+  stores.device !== null &&
+  stores.destinations.length + stores.invitations.length + found.size === 0;
+
 export function watchExpired(): () => void {
   return api.onEvent((event) => {
     if (event.kind !== 'pairing' || event.step.kind !== 'failed') return;

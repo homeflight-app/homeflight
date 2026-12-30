@@ -22,7 +22,7 @@ async function settled(): Promise<void> {
 }
 
 describe('before Windows asks', () => {
-  it('the_first_page_says_that_it_will', async () => {
+  it('the_page_for_adding_says_that_it_will', async () => {
     says('none');
     render(FirewallAhead);
     expect(await screen.findByText(AHEAD)).toBeTruthy();

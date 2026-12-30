@@ -9,6 +9,7 @@
   import Quit from './lib/ui/Quit.svelte';
   import Sheet from './lib/ui/Sheet.svelte';
   import { quit, say } from './lib/sending.svelte';
+  import { settled } from './lib/relay.svelte';
   import { load, loadInvitations, stores } from './lib/stores.svelte';
   import { theme } from './lib/theme.svelte';
   import AddDestination from './screens/AddDestination.svelte';
@@ -17,13 +18,12 @@
   import Home from './screens/Home.svelte';
   import NoKeyring from './screens/NoKeyring.svelte';
   import Stuck from './screens/Stuck.svelte';
-  import { expire, expired } from './screens/home/expired.svelte';
+  import { expire, expired, nothingYet } from './screens/home/expired.svelte';
   import { held, left } from './screens/pair/doors';
   import { asked, type Asked, type Start } from './screens/pair/flow';
   import Settings from './screens/Settings.svelte';
-  import Welcome from './screens/Welcome.svelte';
 
-  type ScreenName = 'welcome' | 'home' | 'add' | 'settings' | 'nokeyring' | 'stuck' | 'failed';
+  type ScreenName = 'home' | 'add' | 'settings' | 'nokeyring' | 'stuck' | 'failed';
 
   let screen = $state<ScreenName>('home');
   // The four pictures on screen, and what their pairing came to.
@@ -40,6 +40,10 @@
   // A question takes Settings' place too.
   const settings = $derived(screen === 'settings' && !active);
   const adding = $derived(!!active || screen === 'add');
+  /** Settings or the pages for adding were opened with nothing joined: they stay so to their end. */
+  let first = $state(false);
+  /** Whether nothing was joined when the question on screen came. */
+  let alone = false;
 
   // Who was invited, by pairing: the one who joins says the name of their device.
   const invited: Record<string, string> = {};
@@ -47,8 +51,10 @@
   function ask(question: Asked): void {
     if (question.person && question.inviter) invited[question.id] = question.name;
     // Never one question in the place of another under the finger; one that failed asks nothing.
-    if (!active || active.failure || active.id === question.id) active = question;
-    else later = [...later.filter((other) => other.id !== question.id), question];
+    if (!active || active.failure || active.id === question.id) {
+      alone = stores.destinations.length === 0;
+      active = question;
+    } else later = [...later.filter((other) => other.id !== question.id), question];
   }
 
   function askNext(): void {
@@ -58,26 +64,37 @@
 
   // The list of destinations may not have arrived yet: a pairing that ended well goes home.
   function goHome(name: string): void {
-    paired = { name, first: screen === 'welcome' };
+    paired = { name, first: alone };
+    greeting = alone;
     active = null;
     resume = undefined;
     screen = 'home';
     askNext();
   }
 
-  /** Out of the pages: Home, or the first page while nothing is joined nor invited. */
+  // The first one paired gets the focus, once it is there.
+  let greeting = $state(false);
+  $effect(() => {
+    if (!greeting || adding || stores.destinations.length === 0) return;
+    greeting = false;
+    document.querySelector<HTMLElement>('[data-place] button')?.focus();
+  });
+
+  // With the last one removed, Home is as at first.
+  let some = false;
+  $effect(() => {
+    if (some && stores.destinations.length === 0) paired = null;
+    some = stores.destinations.length > 0;
+  });
+
+  /** Out of the pages. */
   async function leavePages(): Promise<void> {
     active = null;
-    early = false;
     resume = undefined;
     await loadInvitations();
-    screen = nothingYet() ? 'welcome' : 'home';
+    screen = 'home';
     askNext();
   }
-
-  // An invitation out is already something for Home to say.
-  const nothingYet = () =>
-    stores.destinations.length + stores.invitations.length + expired.list.length === 0;
 
   // One put away on Home does not come back with the next window.
   let ran: string[] = [];
@@ -96,7 +113,6 @@
   function sayFailed(reason: PairFailure): void {
     const why = WHY[reason];
     say(why ? `${t('pair.failed_refused')}. ${t(why)}` : t('pair.failed_refused'));
-    if (screen === 'welcome') screen = 'home';
   }
 
   /** What happened while there was no window. */
@@ -105,7 +121,6 @@
     if (!news) return;
     for (const id of news.answered) left.add(id);
     expire([...news.expired, ...stores.invitations], Math.floor(Date.now() / 1000));
-    if (screen === 'welcome' && !nothingYet()) screen = 'home';
     for (const { id, step, inviter } of news.steps) {
       if (step.kind !== 'emojis') hearPairing({ kind: 'pairing', id, step });
       // The page that held it went with its window: any question is asked here.
@@ -130,10 +145,8 @@
     if (step.kind === 'failed') later = later.filter((question) => question.id !== id);
     if (step.kind === 'failed' && id !== active?.id && left.delete(id)) sayFailed(step.reason);
     // Left after "Yes", or given up too late: it is shown as added all the same.
-    if (step.kind === 'paired' && id !== active?.id && left.delete(id)) {
-      paired = { name: invited[id] ?? step.name, first: screen === 'welcome' };
-      if (screen === 'welcome') screen = 'home';
-    }
+    if (step.kind === 'paired' && id !== active?.id && left.delete(id))
+      paired = { name: invited[id] ?? step.name, first: alone };
     // An invitation by link is opened whenever its receiver likes: it takes over any screen.
     if (step.kind !== 'emojis' || !step.person || held.has(id) || left.has(id)) return;
     // Whose it is, by the name typed for it: two invitations may be out.
@@ -145,30 +158,37 @@
     const taken = await api.takePendingFiles();
     if (taken.length === 0) return;
     files = [...(files ?? []), taken];
-    // What came waits for Home: the first page and the two that stop the app stay.
-    if (!['welcome', 'nokeyring', 'failed'].includes(screen)) screen = 'home';
+    // What came waits for Home: the first pairing and the pages that stop the app stay.
+    if (screen === 'settings' || (screen === 'add' && !first)) screen = 'home';
   }
 
-  function leaveHome(to: 'add' | 'settings'): void {
+  function leaveHome(to: 'add' | 'settings', from?: Start): void {
+    wanted += 1;
     if (paired && !paired.first) paired = null;
-    resume = undefined;
+    first = nothingYet();
+    resume = from;
     screen = to;
+  }
+
+  let wanted = 0;
+  /** "I have been invited", on Home: as the doors of the pages, once it is known by which relay. */
+  async function join(): Promise<void> {
+    const mine = ++wanted;
+    if ((await settled()) && mine === wanted) leaveHome('add', { page: 'paste' });
   }
 
   // "Settings…" of the macOS menu bar, which waits until `start` knows the screen. Only the screens
   // with a gear give way: not a missing keyring, a question or a device being added.
   let ready = false;
-  // Nothing is drawn before it is known what there is: neither Home without devices nor the welcome.
+  // Nothing is drawn before it is known what there is: no Home without devices.
   let known = $state(false);
   async function takeSettings(): Promise<void> {
     if (!ready || !(await api.takePendingSettings())) return;
     await tick();
-    if (!active && ['welcome', 'home'].includes(screen)) gear()?.click();
+    if (!active && screen === 'home') gear()?.click();
   }
 
   const gear = () => document.querySelector<HTMLElement>(`[aria-label="${t('settings.title')}"]`);
-  /** Settings over the first page: one's own relay is chosen before anything is joined. */
-  let early = $state(false);
   // Home is read again, for what was changed, and the gear gets the focus back.
   let closed = $state(0);
   async function closeSettings(): Promise<void> {
@@ -176,7 +196,6 @@
       screen = 'home';
       closed += 1;
     }
-    early = false;
     await tick();
     gear()?.focus();
   }
@@ -213,8 +232,7 @@
     }
     await load();
     await loadInvitations();
-    if (nothingYet()) screen = 'welcome';
-    else if (['nokeyring', 'failed', 'stuck'].includes(screen)) screen = 'home';
+    if (['nokeyring', 'failed', 'stuck'].includes(screen)) screen = 'home';
     await takeNews();
     known = true;
     await takeFiles();
@@ -320,23 +338,6 @@
       <BigButton onclick={() => void again()}>{t('confirm.try_again')}</BigButton>
     {/snippet}
   </Screen>
-{:else if screen === 'welcome'}
-  <!-- The first start has the whole window: there is no Home yet. -->
-  {#if active}
-    {@render confirm(active)}
-  {:else}
-    <div class={{ covered: early }} inert={early} aria-hidden={early || undefined}>
-      <Welcome
-        start={resume}
-        onasked={ask}
-        onclose={() => void leavePages()}
-        onsettings={() => (early = true)}
-      />
-    </div>
-    {#if early}
-      <Settings first onback={() => void closeSettings()} />
-    {/if}
-  {/if}
 {:else}
   <!-- Under Settings and the adding pages, where a wide window shows it. -->
   <div
@@ -346,26 +347,24 @@
   >
     {#key closed}
       <Home
-        {files}
+        files={first && adding ? undefined : files}
         covered={settings || adding}
         ontaken={() => (files = undefined)}
         {paired}
         onadd={() => leaveHome('add')}
-        oninvite={(name) => {
-          leaveHome('add');
-          resume = { page: 'way', name };
-        }}
+        oninvite={(name) => leaveHome('add', { page: 'way', name })}
+        onjoin={() => void join()}
         onsettings={() => leaveHome('settings')}
       />
     {/key}
   </div>
   {#if settings}
     <Settings
+      {first}
       onback={() => void closeSettings()}
       onadd={() => {
         closed += 1;
-        resume = undefined;
-        screen = 'add';
+        leaveHome('add');
       }}
     />
   {:else if adding}
@@ -373,14 +372,14 @@
       {#if active}
         {@render confirm(active)}
       {:else}
-        <AddDestination start={resume} onasked={ask} onclose={() => void leavePages()} />
+        <AddDestination {first} start={resume} onasked={ask} onclose={() => void leavePages()} />
       {/if}
     </Sheet>
   {/if}
 {/if}
 
 <!-- Over whatever screen is shown, except while pictures are being confirmed. -->
-{#if !active && !['welcome', 'nokeyring', 'failed'].includes(screen)}
+{#if !active && !['nokeyring', 'failed'].includes(screen)}
   <FirstSend />
 {/if}
 

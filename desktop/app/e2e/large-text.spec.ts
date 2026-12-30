@@ -26,14 +26,20 @@ async function look(page: Page, what: string): Promise<void> {
   expect.soft(await badText(page, true), what).toEqual([]);
 }
 
-test('welcome', async ({ page }) => {
+test('first home', async ({ page }) => {
   await startWithoutDestinations(page);
   await page.goto('/');
-  await look(page, 'welcome');
+  await expect(button(page, t('invite.them'))).toBeVisible();
+  await look(page, 'first home');
+  await page.evaluate(() => window.__fake.sendToApp(['/a/a.jpg', '/a/b.jpg']));
+  await expect(page.getByRole('heading', { name: t('home.first_files') })).toBeVisible();
+  await look(page, 'first home, photos wait');
   await button(page, t('settings.title')).click();
   await button(page, t('relay.title')).click();
-  await look(page, 'welcome, settings');
+  await look(page, 'first home, settings');
   await button(page, t('common.done')).click();
+  await button(page, t('home.add')).click();
+  await look(page, 'first add');
   await button(page, t('add.whose_mine')).click();
   await expect(page.locator('.qr svg')).toBeVisible();
   await look(page, 'code');

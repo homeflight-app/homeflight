@@ -287,9 +287,9 @@ def first_start(box, a, b, out):
     a.start()
     b.start()
     for app in (a, b):
-        shown = wait(lambda app=app: "Send photos and files" in app.text(), 20)
-        app.shot(f"{out}/{app.user}-welcome.png")
-        say(bool(shown), f"{app.user}: it starts and shows the welcome", "" if shown else app.text()[:200])
+        shown = wait(lambda app=app: "Add your first device" in app.text(), 20)
+        app.shot(f"{out}/{app.user}-first.png")
+        say(bool(shown), f"{app.user}: it starts on its empty Home", "" if shown else app.text()[:200])
         relay = {"url": "http://127.0.0.1:8480", "dev": True, "pinCert": None,
                  "irohRelay": "http://127.0.0.1:9", "irohPinCert": None}
         app.invoke("set_name", name=app.user)

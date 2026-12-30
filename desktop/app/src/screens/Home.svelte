@@ -15,14 +15,16 @@
   import { network } from './home/online.svelte';
   import { dismissals } from './home/dismissed.svelte';
   import Ended from './home/Ended.svelte';
-  import { expire, expired, watchExpired } from './home/expired.svelte';
+  import { expire, expired, nothingYet, watchExpired } from './home/expired.svelte';
   import { headline } from './home/headline';
   import History from './home/History.svelte';
   import { copied, held, note, written } from './home/paste';
   import { groupTitle, listed, pending } from './home/pending';
+  import Invited from './home/Invited.svelte';
   import Pending from './home/Pending.svelte';
   import Refused from './home/Refused.svelte';
   import Sentence from './home/Sentence.svelte';
+  import RelaySaid from './pair/RelaySaid.svelte';
 
   interface Props {
     onadd?: () => void;
@@ -36,6 +38,8 @@
     covered?: boolean;
     /** An invitation that ran out is made again, with the same name. */
     oninvite?: (name: string) => void;
+    /** "I have been invited", while nothing is joined. */
+    onjoin?: () => void;
   }
 
   const props: Props = $props();
@@ -46,6 +50,7 @@
     ontaken,
     paired = null,
     oninvite,
+    onjoin,
     covered = false,
   } = $derived(props);
 
@@ -63,6 +68,8 @@
   // Who ended the relation is never a target.
   const targets = $derived(stores.destinations.filter((d) => !d.ended));
   const ended = $derived(stores.destinations.filter((d) => d.ended));
+  /** The one just paired may not be listed yet. */
+  const first = $derived(nothingYet() && !paired);
   const list = $derived(
     pending({
       transfers: stores.transfers,
@@ -113,7 +120,7 @@
   function put(paths: string[]): void {
     const only = targets.length === 1 && !sending.choose ? targets[0] : undefined;
     if (only) void dropFiles(only, paths);
-    else if (targets.length > 0) queue(paths);
+    else queue(paths);
   }
 
   function queue(selection: string[]): void {
@@ -139,7 +146,7 @@
   function sendNote(value: NoteInput, to?: Destination): void {
     const only = targets.length === 1 ? targets[0] : undefined;
     if (to ?? only) void send((to ?? only)!, { note: value });
-    else if (targets.length > 0) {
+    else {
       sending.message = null;
       sending.choose = { note: value };
     }
@@ -177,7 +184,8 @@
     over = null;
     const value = note(event.dataTransfer?.getData('text/plain') ?? '');
     const to = placeAt(event.clientX, event.clientY);
-    if (value && to) sendNote(value, to);
+    // With nobody yet it waits, wherever it falls.
+    if (value && (to || (targets.length === 0 && !covered))) sendNote(value, to);
   }
 
   function key(event: KeyboardEvent): void {
@@ -257,6 +265,7 @@
     {paired}
     {notice}
     {covered}
+    {first}
     ondismiss={dismissed.add}
     onagain={(id) => (again = id)}
     oninvite={invite}
@@ -275,6 +284,7 @@
     <p class="notice">{notice}</p>
   {/if}
 
+  {#if first}<RelaySaid />{/if}
   <h2>{t('home.send_to')}</h2>
   <div class="places">
     {#each targets as destination (destination.id)}
@@ -292,7 +302,11 @@
     <div class="ended"><Ended {destination} /></div>
   {/each}
 
-  <History transfers={rest} {now} {keepHistory} />
+  {#if first}
+    <Invited onclick={onjoin} />
+  {:else}
+    <History transfers={rest} {now} {keepHistory} />
+  {/if}
 </main>
 
 {#if invitation}

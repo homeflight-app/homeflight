@@ -71,6 +71,58 @@ function under(element: Element | null) {
   document.elementFromPoint = () => element;
 }
 
+/** Home with nobody to send to; the store loads once for the whole file. */
+async function alone(): Promise<HTMLElement> {
+  places = [];
+  render(Home);
+  stores.destinations = [];
+  await screen.findByRole('heading', { name: 'Add your first device.' });
+  return document.querySelector('main')!;
+}
+
+describe('Home with nothing paired', () => {
+  const WHERE = 'Add the device you want to send it to.';
+
+  it('files_dropped_anywhere_wait_and_their_number_is_said', async () => {
+    under(await alone());
+    drag({ kind: 'over', x: 1, y: 1 });
+    expect(await screen.findByRole('heading', { name: WHERE })).toBeTruthy();
+    drag({ kind: 'drop', x: 1, y: 1, paths: [PHOTO, '/home/me/Pictures/b.jpg'] });
+    await vi.waitFor(() => expect(sending.choose).toMatchObject({ files: { length: 2 } }));
+    expect(screen.getByRole('heading', { name: WHERE })).toBeTruthy();
+    // On screen, and in the region that is read aloud.
+    expect(screen.getAllByText('2 photos')).toHaveLength(2);
+    expect(sendFiles).not.toHaveBeenCalled();
+  });
+
+  it('a_text_pasted_or_dragged_waits_too', async () => {
+    await alone();
+    await paste('hello');
+    expect(sending.choose).toEqual({ note: { kind: 'text', text: 'hello' } });
+    expect(await screen.findByRole('heading', { name: WHERE })).toBeTruthy();
+    await fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    await fireEvent.drop(window, { dataTransfer: { getData: () => 'dragged' } });
+    expect(sending.choose).toEqual({ note: { kind: 'text', text: 'dragged' } });
+  });
+
+  it('with_an_invitation_out_it_is_the_usual_home', async () => {
+    await alone();
+    stores.invitations = [{ id: 'i', nameHint: 'Ana', link: '', expires: 2e9 }];
+    expect(await screen.findByRole('heading', { name: /invitation for Ana/ })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'I have been invited' })).toBeNull();
+    stores.invitations = [];
+  });
+
+  it('nothing_is_said_of_a_first_device_before_the_list_is_read', async () => {
+    const device = stores.device;
+    stores.device = null;
+    stores.destinations = [];
+    render(Home);
+    expect(screen.queryByText('Add your first device.')).toBeNull();
+    stores.device = device;
+  });
+});
+
 describe('Home', () => {
   it('a_click_on_a_place_sends_what_was_picked', async () => {
     await fireEvent.click(await ready());

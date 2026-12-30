@@ -12,5 +12,5 @@ desktop/hf-cli 616
 desktop/hf-malloc 7
 tools/vectorgen 3707
 crates/hf-core 21179
-desktop/app 13020
+desktop/app 13042
 crates/hf-ffi 1127

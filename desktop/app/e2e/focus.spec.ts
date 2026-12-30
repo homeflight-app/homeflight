@@ -158,10 +158,10 @@ test('no focus ring is cut on Home, in Settings or while pairing', async ({ page
   await whole('the pictures');
 });
 
-test('no focus ring is cut on the first page nor in its Settings', async ({ page }) => {
+test('no focus ring is cut on the first Home nor in its Settings', async ({ page }) => {
   await startWithoutDestinations(page);
   await page.goto('/');
-  await expect(page.getByRole('button', { name: /^Mine/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'I have been invited' })).toBeVisible();
   expect((await cutRings(page)).cut).toEqual([]);
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('button', { name: /^Relay/ }).click();

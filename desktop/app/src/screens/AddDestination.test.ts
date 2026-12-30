@@ -15,7 +15,7 @@ describe('AddDestination', () => {
   it('asks_which_device_and_goes_back_step_by_step', async () => {
     const onclose = vi.fn();
     render(AddDestination, { onclose });
-    expect(screen.getByRole('heading', { name: 'Whose is the other device?' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Whose device is it?' })).toBeTruthy();
     await click(/^Mine/);
     await click('A computer');
     expect(screen.getByRole('textbox', { name: 'Type the other device’s numbers' })).toBeTruthy();

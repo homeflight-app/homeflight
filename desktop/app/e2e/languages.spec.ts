@@ -185,14 +185,19 @@ for (const code of [...CODES, 'xx']) {
   test(`${code}: the first start`, async ({ page }) => {
     await startWithoutDestinations(page);
     await visit(page, code, async ({ look, click, see }) => {
-      await look('welcome');
+      await look('first home');
+      await page.evaluate(() => window.__fake.sendToApp(['/a/a.jpg', '/a/b.jpg']));
+      await see('home.first_files');
+      await look('first home, photos wait');
       await click('settings.title');
       await click('relay.title');
-      await look('welcome, settings');
+      await look('first home, settings');
       await click('common.done');
+      await click('home.add');
+      await look('first add');
       await click('add.whose_mine');
       await expect(page.locator('.qr svg')).toBeVisible();
-      await look('welcome, code');
+      await look('first code');
       await page.evaluate(() => (window as unknown as { __answer: () => void }).__answer());
       await see('confirm.ask', 'Kitchen PC');
       await look('confirm');

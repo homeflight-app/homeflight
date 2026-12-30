@@ -531,7 +531,7 @@
   "row.received": "Received",
   "row.sent": "Sent",
   "first.all_waiting": "If you accept, everything else they have waiting comes in too. Later sends will arrive without asking.",
-  "add.whose": "Whose is the other device?",
+  "add.whose": "Whose device is it?",
   "add.whose_mine": "Mine",
   "add.whose_other": "Someone else’s",
   "invite.name_example": "Ana’s phone",
@@ -554,5 +554,8 @@
   "firewall.ahead": "Windows will ask whether to allow Homeflight on your network. Choose “Allow” so that sends arrive directly.",
   "firewall.blocked": "Windows is blocking direct connections",
   "firewall.blocked_text": "Files arrive, but may take longer. Allow Homeflight in the firewall.",
-  "firewall.open": "Open the firewall"
+  "firewall.open": "Open the firewall",
+  "home.first": "Add your first device.",
+  "home.first_pc": "Install Homeflight on your phone or another computer, and add it here.",
+  "home.first_files": "Add the device you want to send it to."
 }

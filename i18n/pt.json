@@ -531,7 +531,7 @@
   "row.received": "Recebido",
   "row.sent": "Enviado",
   "first.all_waiting": "Ao aceitar, chega também tudo o resto que está à espera. Os próximos envios chegam sem perguntar.",
-  "add.whose": "De quem é o outro aparelho?",
+  "add.whose": "De quem é o aparelho?",
   "add.whose_mine": "Meu",
   "add.whose_other": "De outra pessoa",
   "invite.name_example": "Telemóvel da Ana",
@@ -554,5 +554,8 @@
   "firewall.ahead": "O Windows vai perguntar se permite o Homeflight na sua rede. Escolha «Permitir» para que os envios cheguem diretamente.",
   "firewall.blocked": "O Windows bloqueia as ligações diretas",
   "firewall.blocked_text": "Os ficheiros chegam, mas podem demorar mais. Permita o Homeflight na firewall.",
-  "firewall.open": "Abrir a firewall"
+  "firewall.open": "Abrir a firewall",
+  "home.first": "Adicione o seu primeiro aparelho.",
+  "home.first_pc": "Instale o Homeflight no telemóvel ou noutro computador e adicione-o aqui.",
+  "home.first_files": "Adicione o aparelho para onde quer enviar."
 }

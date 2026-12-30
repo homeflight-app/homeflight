@@ -531,7 +531,7 @@
   "row.received": "Reçu",
   "row.sent": "Envoyé",
   "first.all_waiting": "Si vous acceptez, tout ce qui attend arrivera aussi. Les prochains envois arriveront sans demander.",
-  "add.whose": "À qui est l’autre appareil ?",
+  "add.whose": "À qui est l’appareil ?",
   "add.whose_mine": "À moi",
   "add.whose_other": "À une autre personne",
   "invite.name_example": "Téléphone d’Ana",
@@ -554,5 +554,8 @@
   "firewall.ahead": "Windows demandera si vous autorisez Homeflight sur votre réseau. Choisissez « Autoriser » pour que les envois arrivent directement.",
   "firewall.blocked": "Windows bloque les connexions directes",
   "firewall.blocked_text": "Les fichiers arrivent, mais cela peut prendre plus de temps. Autorisez Homeflight dans le pare-feu.",
-  "firewall.open": "Ouvrir le pare-feu"
+  "firewall.open": "Ouvrir le pare-feu",
+  "home.first": "Ajoutez votre premier appareil.",
+  "home.first_pc": "Installez Homeflight sur votre téléphone ou un autre ordinateur, puis ajoutez-le ici.",
+  "home.first_files": "Ajoutez l’appareil auquel vous voulez l’envoyer."
 }

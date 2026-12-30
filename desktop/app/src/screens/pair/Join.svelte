@@ -5,6 +5,7 @@
   import { t } from '../../lib/i18n';
   import BigButton from '../../lib/ui/BigButton.svelte';
   import Icon from '../../lib/ui/Icon.svelte';
+  import FirewallAhead from '../FirewallAhead.svelte';
   import { giveUp, held } from './doors';
   import { asked, type Asked, type Failure, unstarted } from './flow';
   import Page from './Page.svelte';
@@ -12,6 +13,8 @@
   interface Props {
     /** "I have been invited": a link or another person's numbers. */
     invited?: boolean;
+    /** Nothing is joined yet: the engine begins to listen with this. */
+    first?: boolean;
     onasked: (asked: Asked) => void;
     onfail: (failure: Failure, link: boolean) => void;
     onback: () => void;
@@ -21,7 +24,15 @@
     onshow?: () => void;
   }
 
-  const { invited = false, onasked, onfail, onback, onclose, onshow }: Props = $props();
+  const {
+    invited = false,
+    first: alone = false,
+    onasked,
+    onfail,
+    onback,
+    onclose,
+    onshow,
+  }: Props = $props();
 
   const LINK = /https:\/\/homeflight\.app\/i#[\w-]+/;
 
@@ -189,6 +200,7 @@
         <p class="banner"><Icon name="warning" />{t('phone.not_a_code')}</p>
       {/if}
     </div>
+    {#if alone}<FirewallAhead />{/if}
     {#snippet pin()}
       {#if onshow}
         <BigButton variant="plain" onclick={onshow}>{t('add.show_code')}</BigButton>

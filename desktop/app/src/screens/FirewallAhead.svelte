@@ -3,7 +3,7 @@
   import { t } from '../lib/i18n';
 </script>
 
-<!-- Windows only: said on the first page, before the engine listens and Windows asks. -->
+<!-- Windows only: said on the pages for adding, before the engine listens and Windows asks. -->
 {#await api.firewallState?.() then state}
   {#if state === 'none'}
     <p>{t('firewall.ahead')}</p>

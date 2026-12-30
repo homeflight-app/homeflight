@@ -34,6 +34,8 @@
     ondismiss: (id: string) => void;
     /** A page lies over Home. */
     covered?: boolean;
+    /** Nothing is joined yet. */
+    first?: boolean;
     /** Home's notice, said here too: one region speaks. */
     notice?: string;
   }
@@ -66,13 +68,13 @@
     return () => clearTimeout(timer);
   });
 
+  const places = $derived(stores.destinations.filter((d) => !d.ended));
+  const where = $derived(places.length ? 'home.paste_where' : 'home.first_files');
+
   const sentence = $derived.by(() => {
     if (holding) return t('phone.sending_to', { name: holding.to.name });
-    if (dragging) {
-      const places = stores.destinations.filter((d) => !d.ended);
-      return t(places.length === 1 ? 'home.drop' : 'home.paste_where');
-    }
-    if (sending.choose) return t('home.paste_where');
+    if (dragging) return t(places.length === 1 ? 'home.drop' : where);
+    if (sending.choose) return t(where);
     if (sending.lost) return t('fail.other', { name: sending.lost });
     if (group) return group;
     if (old) return t('invite.expired', { name: old.nameHint });
@@ -91,6 +93,7 @@
       case 'invitation':
         return t('invite.waiting', { name: invitation?.nameHint ?? '' });
       default:
+        if (props.first) return t('home.first');
         // What Home says over this: not all is ready.
         return stores.refused ? '' : t('home.ready');
     }
@@ -130,6 +133,9 @@
     return names.length === 1 ? names[0]! : counted('thing.', names);
   }
 
+  /** What waits for the first device: more may come under the same sentence. */
+  const kept = $derived(sending.choose && !places.length ? thing(sending.choose) : '');
+
   /** The button that stops a send: it takes it back while that is still on offer. */
   const takeBack = (id: string) => t(sending.undoable === id ? 'send.undo' : 'common.cancel');
 
@@ -159,7 +165,8 @@
 
 <!-- The one live region. Each part is its own node, so that only what changes is read. -->
 <p class="hidden" aria-live="polite">
-  <span>{sentence}</span> <span>{half}</span> <span>{message}</span> <span>{notice}</span>
+  <span>{sentence}</span> <span>{kept}</span> <span>{half}</span> <span>{message}</span>
+  <span>{notice}</span>
   <span>{sending.copied ? t('received.copied') : ''}</span>
 </p>
 
@@ -253,6 +260,8 @@
         {t('pending.cancel_invitation')}
       </BigButton>
     </div>
+  {:else if props.first}
+    <p>{t('home.first_pc')}</p>
   {:else if head.kind === 'ready' && !stores.refused}
     <p>{t(paired?.first ? 'done.pc' : 'home.ready_hint_pc')}</p>
   {/if}

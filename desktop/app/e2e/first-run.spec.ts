@@ -8,7 +8,11 @@ test('the first run pairs a new device', async ({ page }) => {
   await page.clock.pauseAt(1000);
   await page.goto('/');
 
-  await expect(page.getByRole('heading', { name: 'Send photos and files' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Add your first device.' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'I have been invited' })).toBeVisible();
+  await expectLayout(page);
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Whose device is it?' })).toBeVisible();
   await expectLayout(page);
   await page.getByRole('button', { name: /^Mine/ }).click();
   await expect(page.locator('.qr svg')).toBeVisible();
@@ -23,7 +27,7 @@ test('the first run pairs a new device', async ({ page }) => {
   await expectLayout(page);
   await page.getByRole('button', { name: 'Yes, the same' }).click();
 
-  await expect(page.getByRole('button', { name: 'Kitchen PC' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Send to Kitchen PC' })).toBeFocused();
   await expect(page.getByText(/You can close this window/)).toBeVisible();
   await expectLayout(page);
 });
@@ -47,13 +51,15 @@ test('one’s own relay is chosen before the first pairing', async ({ page }) =>
   await expectLayout(page);
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: 'Ajustes' })).toBeFocused();
-  await expect(page.getByRole('button', { name: /^Mío/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Añadir' })).toBeVisible();
   await expectLayout(page);
   const relay = await page.evaluate(async () => (await window.__fake.device()).relayUrl);
   expect(relay).toBe('https://relay.example.org');
 });
 
-test('a relay that fails with Settings closed is said on the first page', async ({ page }) => {
+test('a relay that fails with Settings closed is said on Home and in the sheet', async ({
+  page,
+}) => {
   await startWithoutDestinations(page);
   await page.goto('/');
   await page.getByRole('button', { name: 'Settings' }).click();
@@ -67,16 +73,24 @@ test('a relay that fails with Settings closed is said on the first page', async 
   await page.getByRole('button', { name: 'Connect', exact: true }).click();
   await page.keyboard.press('Escape');
   await expect(page.getByText('Connecting…')).toBeVisible();
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
+  const sheet = page.getByRole('dialog');
+  await expect(sheet.getByText('Connecting…')).toBeVisible();
   await page.getByRole('button', { name: /^Mine/ }).click();
   await page.evaluate(() => window.dispatchEvent(new Event('no-relay')));
-  await expect(page.getByText(/Homeflight’s will be used/)).toBeVisible();
+  await expect(sheet.getByText(/Homeflight’s will be used/)).toBeVisible();
   await expectLayout(page);
   await expect(page.locator('.qr')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(sheet).toHaveCount(0);
+  await expect(page.getByText(/Homeflight’s will be used/)).toBeVisible();
+  await expectLayout(page);
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
   await page.getByRole('button', { name: /^Mine/ }).click();
   await expect(page.locator('.qr svg')).toBeVisible();
 });
 
-test('the gear of the first page is level with the bird and its ring is whole', async ({
+test('the gear of the first Home is level with the bird and its ring is whole', async ({
   page,
 }) => {
   await startWithoutDestinations(page);
@@ -102,4 +116,32 @@ test('the gear of the first page is level with the bird and its ring is whole', 
   expect(Math.abs(off)).toBeLessThanOrEqual(1);
   expect(over).toBeLessThanOrEqual(0);
   expect(top).toBeGreaterThanOrEqual(0);
+});
+
+test('files wait for the first device, and the focus goes back where it was', async ({ page }) => {
+  await startWithoutDestinations(page);
+  await page.goto('/');
+  const add = page.getByRole('button', { name: 'Add', exact: true });
+  await expect(add).toBeVisible();
+  await page.evaluate(() => window.__fake.sendToApp(['/home/me/a.jpg', '/home/me/b.jpg']));
+  const where = page.getByRole('heading', { name: 'Add the device you want to send it to.' });
+  await expect(where).toBeVisible();
+  await expect(page.getByText('2 photos').last()).toBeVisible();
+  await expectLayout(page);
+  for (const opener of [add, page.getByRole('button', { name: 'I have been invited' })]) {
+    await opener.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expectLayout(page);
+    await page.keyboard.press('Escape');
+    await expect(opener).toBeFocused();
+  }
+  await add.click();
+  await page.getByRole('button', { name: /^Mine/ }).click();
+  await page.getByRole('button', { name: 'Yes, the same' }).click();
+  await expect(page.getByRole('heading', { name: 'Where does it go?' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Send to Kitchen PC' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Where does it go?' })).toHaveCount(0);
+  await expect(page.getByText(/2 photos/).first()).toBeVisible();
 });
