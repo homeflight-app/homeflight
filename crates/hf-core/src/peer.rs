@@ -7,6 +7,7 @@ use hf_proto::identity::card::SignedCard;
 use hf_proto::identity::prekey::{Prekey, SignedPrekey};
 
 use crate::error::Error;
+use crate::names;
 use crate::state::{self, Device, State};
 
 /// A paired device, read from its card.
@@ -57,7 +58,7 @@ impl Peer {
         let card = verify::card(card.clone(), now)?;
         let prekey = verify::prekey(card.prekey.clone(), now)?;
         Ok(Peer {
-            name: card.name.clone(),
+            name: names::shown(&card.name),
             node: card.iroh.node_id,
             prekey,
             token,

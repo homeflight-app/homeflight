@@ -7,6 +7,7 @@ use std::path::Path;
 use std::sync::Arc;
 use std::time::Duration;
 
+use common::people::people;
 use common::{Relay, device, fake_receiver, paired_cores};
 use hf_core::api::Core;
 use hf_core::card::replace_card;
@@ -138,6 +139,39 @@ async fn a_peer_that_was_off_gets_the_card_when_it_starts() {
     assert_eq!(peer_name(&b), "a");
     b.start().await;
     shows(&b, "kitchen").await;
+    a.stop().await;
+    b.stop().await;
+}
+
+/// Else they could call themselves what another person, or a device of the user's, is called here.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_person_keeps_the_name_they_were_paired_with() {
+    let t = people().await;
+    t.a.start().await;
+    t.b.start().await;
+    for name in ["Mum", "My laptop"] {
+        let held = t.peer("b").card;
+        t.a.set_name(name).await.unwrap();
+        let waited = async {
+            while t.peer("b").card == held {
+                tokio::time::sleep(Duration::from_millis(50)).await;
+            }
+        };
+        let waited = tokio::time::timeout(Duration::from_mins(1), waited).await;
+        assert!(waited.is_ok(), "no new card");
+        assert_eq!(peer_name(&t.b), "a");
+    }
+    t.a.stop().await;
+    t.b.stop().await;
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_new_name_of_an_own_device_is_cleaned() {
+    let (a, b, _relay) = paired_cores().await;
+    a.start().await;
+    b.start().await;
+    a.set_name("kit\u{200b}chen\n\u{202e}pc").await.unwrap();
+    shows(&b, "kitchen pc").await;
     a.stop().await;
     b.stop().await;
 }

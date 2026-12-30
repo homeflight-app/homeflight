@@ -64,57 +64,67 @@ fn nothing_is_written_without_nautilus() {
     assert!(!home.path().join(".local/share").exists());
 }
 
-/// What `homeflight` receives from the script, with this selection in the variable and `given`
-/// as the script's arguments.
-fn received(selected: &str, given: &[&str]) -> Vec<String> {
+/// What `homeflight` receives from the script in the folder `at` of a home, with this selection in the variables
+/// and `given` as the script's arguments; nothing when it is not called. `{home}` in the result is the home.
+fn received(at: &str, paths: &str, uris: &str, given: &[&str]) -> Vec<String> {
     let home = home_with_nautilus();
     nautilus_script(home.path()).unwrap();
     let bin = TempDir::new().unwrap();
     let record = home.path().join("args");
     let fake = bin.path().join("homeflight");
-    fs::write(
-        &fake,
-        format!(
-            "#!/bin/sh\nprintf '%s\\n' \"$@\" > '{}'\n",
-            record.display()
-        ),
-    )
-    .unwrap();
+    let print = format!(
+        "#!/bin/sh\nprintf '%s\\0' \"$@\" > '{}'\n",
+        record.display()
+    );
+    fs::write(&fake, print).unwrap();
     fs::set_permissions(&fake, fs::Permissions::from_mode(0o755)).unwrap();
+    let dir = home.path().join(at);
+    fs::create_dir_all(&dir).unwrap();
     // A `*` in a name must not expand to what is here.
-    fs::write(home.path().join("x1"), b"").unwrap();
+    fs::write(dir.join("x1"), b"").unwrap();
 
-    let status = Command::new(script(home.path()))
-        .current_dir(home.path())
-        .env(
-            "PATH",
-            format!(
-                "{}:{}",
-                bin.path().display(),
-                std::env::var("PATH").unwrap_or_default()
-            ),
-        )
-        .env("NAUTILUS_SCRIPT_SELECTED_FILE_PATHS", selected)
+    let path = std::env::var("PATH").unwrap_or_default();
+    Command::new(script(home.path()))
+        .current_dir(&dir)
+        .env("PATH", format!("{}:{path}", bin.path().display()))
+        .env("NAUTILUS_SCRIPT_SELECTED_FILE_PATHS", paths)
+        .env("NAUTILUS_SCRIPT_SELECTED_URIS", uris)
         .args(given)
         .status()
         .unwrap();
 
-    assert!(status.success());
-    let args = fs::read_to_string(&record).unwrap();
-    args.lines().map(str::to_owned).collect()
+    let args = fs::read_to_string(&record).unwrap_or_default();
+    let real = fs::canonicalize(home.path()).unwrap();
+    args.split_terminator('\0')
+        .map(|arg| arg.replace(real.to_str().unwrap(), "{home}"))
+        .collect()
 }
 
 #[test]
 fn a_selection_given_both_ways_arrives_once() {
     // Nautilus ends the variable with a line break.
-    let args = received("/home/me/a b.txt\n/home/me/x*\n", &["a b.txt", "x*"]);
+    let paths = "/home/me/a b.txt\n/home/me/x*\n";
+    let args = received("", paths, "", &["a b.txt", "/home/me/x*", "--to"]);
 
-    assert_eq!(args, ["send", "/home/me/a b.txt", "/home/me/x*"]);
+    assert_eq!(
+        args,
+        ["send", "{home}/a b.txt", "/home/me/x*", "{home}/--to"]
+    );
 }
 
 #[test]
-fn an_empty_variable_uses_the_arguments() {
-    let args = received("", &["a b.txt", "x*"]);
+fn a_line_break_in_a_folders_name_does_not_send_another_file() {
+    // The variable reads as two files, `/tmp/a` and `/etc/passwd`.
+    let (paths, uris) = ("/tmp/a\n/etc/passwd\n", "file:///tmp/a%0A/etc/passwd\n");
 
-    assert_eq!(args, ["send", "a b.txt", "x*"]);
+    let args = received("a\n/etc", paths, uris, &["passwd"]);
+    assert_eq!(args, ["send", "{home}/a\n/etc/passwd"]);
+    assert!(received("", paths, uris, &[]).is_empty());
+}
+
+#[test]
+fn without_arguments_the_variable_is_used() {
+    let args = received("", "/home/me/a b.txt\n/home/me/x*\n", "", &[]);
+
+    assert_eq!(args, ["send", "/home/me/a b.txt", "/home/me/x*"]);
 }

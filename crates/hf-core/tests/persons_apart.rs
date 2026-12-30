@@ -119,9 +119,10 @@ async fn a_person_never_learns_my_folders_nor_my_devices_of_them() {
     })
     .await;
     // The name goes to both, after the list: the person had time to get one.
+    let first = t.peer("b").card;
     t.a.set_name("ana").await.unwrap();
     eventually("no new card", || {
-        t.peer("b").name == "ana" && t.peer("c").name == "ana"
+        t.peer("b").card != first && t.peer("c").name == "ana"
     })
     .await;
     let a = t.peer("b");

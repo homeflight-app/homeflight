@@ -10,11 +10,11 @@ its `404.html`, and `sitemap.xml` lists the pages.
 `python3 -I site/build.py` writes them; run it after any change and commit what it writes. By hand, only:
 
 - `text/<lang>.json`: the words. **A new language is this file**, with the same keys as `en.json`, its two letters in
-  `ORDER` of `build.py`, in `check.py` and in `tongue` of `server/deploy/Caddyfile`, and its picture (below). Only
-  `signature` (approved in English, Spanish and Galician) and `home.price_country` may be empty.
+  `ORDER` of `build.py`, in `check.py` and in `tongue` of `server/deploy/Caddyfile`, and its picture (below).
 - `links.json`: shops, downloads, SHA-256, source code and contact. Its `REPLACE_` are filled in when the site is
   published (below). `price_eur` is the only place with an amount; `check.py` refuses any other, and refuses it outside
-  the home page. With `windows_signed` or `mac_signed` at `true` its warning goes away.
+  the download page. With `windows_signed` at `true` its warning goes away; with `mac_signed`, `download.mac_signed` takes the
+  place of the steps. The support page sends to the download page for both, so it is right in either state.
 - `src/`: the template, the bodies, the drawings and the one style sheet, which goes inside every page; `parts.py` has
   the small pieces. The bird comes from `brand/bird-light.svg`; the four pictures of step 2, from `i18n/pictures`.
 - `img/<lang>/step-1.png` to `step-3.png`: the real pictures of the three steps. They appear, in place of the drawing,
@@ -50,7 +50,7 @@ server/deploy/site-test.sh <caddy binary> <that folder>
 The folder holds only what is served. Dates (`2030-01-31`), periods and countries are written once and come out in
 every language with the `release.` words of `text/<lang>.json`; a new country needs its name there. `safeguards`, on what
 grounds Apple and Google handle data outside the EU, is written in each language. A shop with an empty link is not shown,
-and while both are empty the download page says that the phone app is not in the stores yet. `seller_tax_id` may be
+and while both are empty the home page and the download page say that the phone apps are not in the stores yet. `seller_tax_id` may be
 empty: then nothing is shown and `check.py` warns.
 Other keys, such as `proposals`, are notes for whoever keeps the file. `HF_SITE_FILES` (`server/deploy/env.example`)
 serves the folder.

@@ -13,7 +13,7 @@ use super::{Flow, Shell, post, wait_sent};
 use crate::api::{Core, Direction, Event};
 use crate::arrival;
 use crate::history::Record;
-use crate::notes;
+use crate::notes::{self, NoteRecord};
 use crate::replies::Finished;
 use crate::report::Report;
 use crate::service::add_record;
@@ -78,6 +78,17 @@ pub(super) fn report_note(shell: &Shell<'_>, finished: &Finished, note: Note) {
         ..record_of(shell.core, shell.state, finished, Vec::new(), bytes)
     };
     arrived(shell.core, record);
+}
+
+/// Lists a note that a notice of its own already told of: it gets its button, and nothing acts by itself later.
+pub(crate) fn told_before(core: &Core, state: &State, finished: &Finished, note: NoteRecord) {
+    let bytes = note.bytes();
+    let mut record = Record {
+        note: Some(note),
+        ..record_of(core, state, finished, Vec::new(), bytes)
+    };
+    record.action = arrival::offered(&record);
+    add_record(core, record);
 }
 
 /// Lists what arrived with what the shell may do about it, and tells the shell both.

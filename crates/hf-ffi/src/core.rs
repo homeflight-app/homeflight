@@ -11,7 +11,7 @@ use crate::callbacks::{EventCallback, Events, Surface, SurfaceCallback, Vault, V
 use crate::stream::{self, FfiFile};
 use crate::types::{
     self, Destination, DeviceInfo, Diagnostics, FfiError, Forecast, Invitation, LanAnnouncement,
-    NoteInput, PairStart, PushService, PushShown, RelayConfig, Settings, Transfer,
+    NoteInput, NoteView, PairStart, PushService, PushShown, RelayConfig, Settings, Transfer,
 };
 
 /// The engine of one home.
@@ -310,12 +310,14 @@ pub struct SmallResult {
     pub shown: PushShown,
     /// The files it stored, complete.
     pub stored: Vec<String>,
-    /// The transfer of `stored`.
+    /// The link or the text it took.
+    pub note: Option<NoteView>,
+    /// The transfer of `stored` or of `note`.
     pub id: Option<String>,
 }
 
 /// [`push_shown`] for the iPhone's notification extension, which also downloads a small send into
-/// `inbox` while the app is not running, within `seconds` and `memory_limit` bytes.
+/// `inbox`, or takes a link or a text, while the app is not running, within `seconds` and `memory_limit` bytes.
 ///
 /// # Errors
 /// `usage` for a negative `memory_limit`.
@@ -337,6 +339,7 @@ pub async fn receive_small(
     Ok(SmallResult {
         shown: done.shown.into(),
         stored: stored.map(|p| p.to_string_lossy().into_owned()).collect(),
+        note: done.note.map(Into::into),
         id: done.id,
     })
 }

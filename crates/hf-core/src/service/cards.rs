@@ -10,6 +10,7 @@ use hf_proto::identity::prekey::SignedPrekey;
 
 use crate::api::{Core, Event};
 use crate::control::Reply;
+use crate::names;
 use crate::peer;
 use crate::relations;
 use crate::service::queue::Claim;
@@ -138,7 +139,10 @@ impl Core {
                 device.prekey.clear();
             }
             device.card = hex::encode(card.signed().encode());
-            device.name.clone_from(&card.name);
+            // A person stays who the user said yes to: a new name could be another's, or that of a device here.
+            if device.is_own() {
+                device.name = names::shown(&card.name);
+            }
             device.platform = card.platform;
             // Nothing wakes it any more: what is held of it would ring the push token it took back.
             if card.wake == 0 {

@@ -6,7 +6,7 @@ use url::{Host, Url};
 
 mod text;
 
-pub use text::{clean_text, first_url};
+pub use text::{clean_text, first_url, flags};
 
 /// Longest URL that may be opened without a tap; longer ones are kept but need one.
 const MAX_AUTO_OPEN: usize = 2048;

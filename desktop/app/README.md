@@ -103,7 +103,21 @@ target directory of the workspace):
   register the autostart plugin) and the capabilities `internetClientServer`,
   `privateNetworkClientServer` and `runFullTrust`. Its version is the app's with one more in the first number
   (0.1.0 is 1.1.0.0): the Store takes none that begins with 0. Inside the package the SendTo shortcut is
-  still written at the first start.
+  still written at the first start. To pack a program that is already built and published, without Rust, open
+  `Homeflight-setup.exe` with 7-Zip and give the script `-Exe <folder>\homeflight.exe -Out <folder>` besides the three values.
+
+**Uninstalling the Store package leaves two things**, and no clean way to take them was found (30-12-2026):
+
+- `Homeflight.lnk` and `Homeflight - *.lnk` in `%APPDATA%\Microsoft\Windows\SendTo`, which then open nothing. That folder
+  is not among those that Windows keeps apart for a package and deletes with it: if it were, Explorer would not see them.
+- The credential `master.app.homeflight.desktop`, the key that reads the app's data. The data goes with the package, so the
+  key opens nothing any more, and the app takes it again if it is installed again.
+
+Windows runs nothing of a package when it is uninstalled. The one exception (`desktop6:UninstallActions`, capability
+`customInstallActions`) is for games of Microsoft's partners and asks for an administrator. Something that stayed
+outside the package to clean up would be one more thing left behind. And the credential must not go by guess: the same one is
+of the app from `Homeflight-setup.exe`, which may be there too, and without it that one's identity cannot be read. By
+hand: delete the shortcuts, and then, only with no Homeflight installed, `cmdkey /delete:master.app.homeflight.desktop`.
 
 Check on the PC, after installing `Homeflight-setup.exe`:
 

@@ -2,7 +2,7 @@ crates/hf-proto 4821
 crates/hf-crypto 2053
 crates/hf-identity 174
 crates/hf-pairing 684
-crates/hf-note 261
+crates/hf-note 262
 crates/hf-delivery 857
 crates/hf-transport-iroh 2138
 crates/hf-transport-relay 1967
@@ -11,6 +11,6 @@ server/hf-relay 4939
 desktop/hf-cli 616
 desktop/hf-malloc 7
 tools/vectorgen 3707
-crates/hf-core 20934
+crates/hf-core 21179
 desktop/app 13020
-crates/hf-ffi 1125
+crates/hf-ffi 1127

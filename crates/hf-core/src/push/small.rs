@@ -9,8 +9,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use hf_proto::common::{Hash32, Id16, PublicKey, Verified};
-use hf_proto::envelope::header::Head;
-use hf_proto::envelope::manifest::KIND_FILES;
+use hf_proto::envelope::manifest::{KIND_FILES, KIND_NOTE};
 use hf_proto::identity::card::SignedCard;
 use serde::{Deserialize, Serialize};
 
@@ -18,6 +17,7 @@ use crate::api::Core;
 use crate::error::Error;
 use crate::fsx::{create_private_dir_all, private_options, replace, sync_dir, try_lock};
 use crate::lock::Lock;
+use crate::notes::NoteRecord;
 use crate::permissions::{self, Places, Verdict};
 use crate::pipe::{self, Receiver};
 use crate::replies::{Answer, Finished, Received};
@@ -25,7 +25,10 @@ use crate::service::foreign::Foreign;
 use crate::source::Incoming;
 use crate::state::{self, State, Store};
 use crate::transfers::{Context, Outcome, Transfers, free};
+use crate::vault::KeyVault;
 use crate::{card, control, guardian, peer, receive};
+
+mod note;
 
 /// Held by the extension while it downloads; the app waits for it before it writes what arrives.
 const LOCK: &str = "small.lock";
@@ -59,6 +62,9 @@ struct Arrived {
     bytes: u64,
     /// Bytes per second, when the download measures it.
     speed: Option<u64>,
+    /// Of a note: its [`NoteRecord`], sealed as the history is, in hex.
+    #[serde(default)]
+    note: Option<String>,
 }
 
 /// What the download wants, from the notice and the call.
@@ -68,6 +74,9 @@ pub(crate) struct Wanted<'a> {
     pub(crate) transfer: Id16,
     pub(crate) sender: PublicKey,
     pub(crate) bytes: u64,
+    /// The notice counts no files: it is of a note.
+    pub(crate) note: bool,
+    pub(crate) vault: &'a dyn KeyVault,
     pub(crate) memory_limit: u64,
 }
 
@@ -75,6 +84,7 @@ pub(crate) struct Wanted<'a> {
 #[derive(Default)]
 pub(crate) struct Fetched {
     pub(crate) stored: Vec<PathBuf>,
+    pub(crate) note: Option<NoteRecord>,
 }
 
 /// The exclusive lock of `path`, or `None` when another holds it.
@@ -131,7 +141,7 @@ pub(crate) async fn fetch(
     }
 }
 
-/// Whether [`permissions::allow`] takes files from the sender without asking.
+/// Whether [`permissions::allow`] takes what is announced from the sender without asking.
 fn may_write(state: &State, wanted: &Wanted<'_>) -> bool {
     let identity = hex::encode(wanted.sender);
     let Some(device) = state.devices.iter().find(|d| d.identity == identity) else {
@@ -144,7 +154,8 @@ fn may_write(state: &State, wanted: &Wanted<'_>) -> bool {
         own: own.map_or(wanted.inbox, |p| &p.dir),
         folders: &state.folders,
     };
-    let verdict = permissions::allow(device, KIND_FILES, None, None, &places);
+    let kind = if wanted.note { KIND_NOTE } else { KIND_FILES };
+    let verdict = permissions::allow(device, kind, None, None, &places);
     matches!(verdict, Verdict::Accept(_))
 }
 
@@ -178,8 +189,8 @@ async fn download(state: &State, wanted: &Wanted<'_>, out: &mut Fetched) -> Resu
         let Some(n) = pipe.next_of(&mut bytes, &wanted.transfer, largest).await? else {
             return Ok(());
         };
-        // Only files are stored here: a note or a first send is the app's.
-        if n == 0 && !is_files(&bytes, &ctx) {
+        // A first send is the app's, which asks.
+        if n == 0 && !note::takes(&bytes, wanted, &ctx, &active, out)? {
             return Ok(());
         }
         let mut object = Incoming {
@@ -197,7 +208,7 @@ async fn download(state: &State, wanted: &Wanted<'_>, out: &mut Fetched) -> Resu
                 record(wanted, &mut active, &names, size, started.elapsed(), out)?;
                 true
             }
-            _ => false,
+            other => matches!(other, Outcome::Note { .. }),
         };
         let mut answers = active.take_answers();
         answers.append(&mut active.take_copies());
@@ -211,17 +222,6 @@ async fn download(state: &State, wanted: &Wanted<'_>, out: &mut Fetched) -> Resu
             return Ok(());
         }
     }
-}
-
-/// Whether `head` is of files whose sender may write them now.
-fn is_files(head: &[u8], ctx: &Context<'_>) -> bool {
-    let Ok(head) = Head::receive(head) else {
-        return false;
-    };
-    receive::open_head(&head, ctx).is_ok_and(|opener| {
-        let manifest = opener.manifest();
-        manifest.kind == KIND_FILES && matches!(ctx.verdict(manifest), Verdict::Accept(_))
-    })
 }
 
 /// Writes down, synced, what finished: before the `ack` leaves.
@@ -245,22 +245,28 @@ fn record(
             names: names.to_vec(),
             bytes: size,
             speed: (size >= MEASURED_MIN).then(|| size.saturating_mul(1000) / millis),
+            note: None,
         };
-        let dir = wanted.home.join(DIR);
-        create_private_dir_all(&dir)?;
-        let path = dir.join(format!("{}.json", hex::encode(arrived.transfer)));
-        let tmp = path.with_extension("tmp");
-        let mut file = private_options()
-            .write(true)
-            .create(true)
-            .truncate(true)
-            .open(&tmp)?;
-        file.write_all(&serde_json::to_vec(&arrived)?)?;
-        file.sync_all()?;
-        replace(&tmp, &path)?;
-        sync_dir(&dir)?;
+        leave(wanted.home, &arrived)?;
     }
     Ok(())
+}
+
+/// Writes `arrived` where the app takes it up, synced.
+fn leave(home: &Path, arrived: &Arrived) -> Result<(), Error> {
+    let dir = home.join(DIR);
+    create_private_dir_all(&dir)?;
+    let path = dir.join(format!("{}.json", hex::encode(arrived.transfer)));
+    let tmp = path.with_extension("tmp");
+    let mut file = private_options()
+        .write(true)
+        .create(true)
+        .truncate(true)
+        .open(&tmp)?;
+    file.write_all(&serde_json::to_vec(arrived)?)?;
+    file.sync_all()?;
+    replace(&tmp, &path)?;
+    Ok(sync_dir(&dir)?)
 }
 
 /// Sends an `ack`, a `chunk-retry` or a `decline` by the pipe.
@@ -325,7 +331,10 @@ impl Core {
                     dir: a.dir,
                 };
                 speeds.extend(a.speed);
-                receive::filed(self, &state, a.names, a.bytes, &finished);
+                match a.note {
+                    Some(sealed) => self.take_note(&state, &sealed, &finished),
+                    None => receive::filed(self, &state, a.names, a.bytes, &finished),
+                }
                 self.refill(&a.sender, true);
             }
             let _ = fs::remove_file(&path);

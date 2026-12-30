@@ -11,7 +11,8 @@ Code, comments, commits and documents are in English. What the apps say comes fr
 ## Checks
 
 - `scripts/verify changed` checks what you changed: sizes, format, clippy and the tests of the changed crates and of those
-  that depend on them. `scripts/install-hooks` makes it run before each commit.
+  that depend on them. `scripts/install-hooks` makes it run before each commit, after gitleaks (if it is installed) has
+  looked for secrets in what is staged.
 - `scripts/verify full` checks everything, as CI does. It needs Node.js 22.22.2 or later (Debian 13's builds
   the app, but does not run its tests), and it says which other tools it lacks.
 - `scripts/fuzz-all` runs every fuzz target (`fuzz/README.md`).

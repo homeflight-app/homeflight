@@ -92,6 +92,10 @@ def jump(page, text):
     return f'<nav class="jump" aria-label="{html.escape(text["nav.on_page"])}">{links}</nav>'
 
 
+def examples(items):
+    return "\n".join(f'    <li><h3>{html.escape(item["title"])}</h3><p>{html.escape(item["text"])}</p></li>' for item in items)
+
+
 def note(text):
     return f'<p class="note">{html.escape(text)}</p>' if text else ""
 
@@ -103,8 +107,8 @@ def notice(text):
 def unsigned(text, system):
     """What to do with the warning of a system about a program that is not signed yet."""
     steps = "".join(f"<li>{html.escape(step)}</li>" for step in text[f"download.{system}_steps"])
-    intro, wait = html.escape(text[f"download.{system}_unsigned"]), html.escape(text["download.unsigned_wait"])
-    return f'<div class="note">\n      <p>{intro}</p>\n      <ol>{steps}</ol>\n      <p>{wait}</p>\n    </div>'
+    intro = html.escape(text[f"download.{system}_unsigned"])
+    return f'<div class="note">\n      <p>{intro}</p>\n      <ol>{steps}</ol>\n    </div>'
 
 
 def bird_shape():
@@ -157,18 +161,20 @@ def home_shops(text, links):
     return f'<p class="stores"><span>{html.escape(text["home.phones"])}</span> {shops(links, "App Store", "Google Play")}</p>'
 
 
-def download_shops(text, links):
+def phones(text, links, lang):
+    """The phone apps on the download page: their price and their shops, or that these do not have them yet."""
+    cost = price(text, links, lang)
     if not shops_open(links):
-        return paragraphs([text["download.no_shops"]])
+        return paragraphs([text["phones.not_yet"], cost])
     small = '<span class="small">{}</span>'
     found = shops(links, "App Store " + small.format("iPhone, iPad"), "Google Play " + small.format("Android"))
-    return f'<p class="pair-of">{found}</p>'
+    return f'{paragraphs([cost])}\n    <p class="pair-of">{found}</p>'
 
 
-def price(text, links, lang, is_open):
+def price(text, links, lang):
     """What the phone app costs: the only amount of the site, from links.json."""
     amount = f"€{links['price_eur']}" if lang == "en" else f"{links['price_eur']}\u00a0€"
-    return text["home.price_phone" if is_open else "home.price_phone_later"].format(price=amount)
+    return text["download.phones_price" if shops_open(links) else "download.phones_price_later"].format(price=amount)
 
 
 def head(page, lang, languages):

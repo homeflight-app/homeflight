@@ -38,7 +38,7 @@ pub struct Device {
     /// What a person this device invited may send to; `None` for an own device and for an inviter.
     #[serde(default)]
     pub grant: Option<Grant>,
-    /// The name in its card.
+    /// The name in its card; of a person, in the one the user paired with.
     pub name: String,
     /// Its platform (§3.3 key 4).
     pub platform: u64,
@@ -74,7 +74,7 @@ pub struct Device {
     /// When it was last paired, Unix seconds; 0 when it was before this was kept.
     #[serde(default)]
     pub paired: u64,
-    /// What the user calls it here; empty for the card's name.
+    /// What the user calls it here; empty for `name`.
     #[serde(default)]
     pub label: String,
     /// When something was last sent to it, Unix seconds.
@@ -216,7 +216,7 @@ pub struct OldToken {
 }
 
 impl Device {
-    /// The user's label, else the name in its card.
+    /// The user's label, else its `name`.
     #[must_use]
     pub(crate) fn shown_name(&self) -> &str {
         match self.label.as_str() {

@@ -360,6 +360,7 @@ impl<'a> Transfers<'a> {
         now: Instant,
     ) -> Result<Outcome, Error> {
         let dir = t.dir;
+        let marked = t.sink.mark();
         let result = finish(t);
         let told = match &result {
             Ok((_, _, done)) => self.remember(done, pipe, now),
@@ -369,7 +370,9 @@ impl<'a> Transfers<'a> {
             parked::delete_finished(dir, &tid, &result);
         }
         let (names, bytes, _) = result?;
-        crate::origin_mark::mark_all(dir, &names, self.report);
+        if !marked {
+            crate::origin_mark::mark_all(dir, &names, self.report);
+        }
         Ok(Outcome::Done(names, bytes))
     }
 }

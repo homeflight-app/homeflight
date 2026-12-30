@@ -9,6 +9,7 @@ use serde::{Deserialize, Serialize};
 use super::{Core, Event, FileSource, device_of};
 use crate::error::Error;
 use crate::history::{Record, Settings, finished};
+use crate::notes::NoteRecord;
 use crate::service::queue::{TOLD, tid};
 use crate::service::set_state;
 use crate::state::{self, Device, Store};
@@ -48,6 +49,15 @@ pub struct NoteView {
     pub link_host: Option<String>,
     /// The text.
     pub text: Option<String>,
+}
+
+impl From<&NoteRecord> for NoteView {
+    fn from(note: &NoteRecord) -> Self {
+        NoteView {
+            link_host: note.host.clone(),
+            text: note.text.clone(),
+        }
+    }
 }
 
 /// A send, or something received.
@@ -130,10 +140,7 @@ impl From<&Record> for Transfer {
             updated: record.updated,
             folder: record.folder.clone(),
             path: record.path.clone(),
-            note: record.note.as_ref().map(|n| NoteView {
-                link_host: n.host.clone(),
-                text: n.text.clone(),
-            }),
+            note: record.note.as_ref().map(NoteView::from),
             action: (record.direction == Direction::Received).then_some(record.action),
             can_retry: record.direction == Direction::Sent && ended_badly(record) && kept(record),
             can_cancel: record.direction == Direction::Sent && !finished(&record.state),

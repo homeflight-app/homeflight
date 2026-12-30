@@ -11,6 +11,7 @@ use tokio::sync::oneshot;
 use crate::api::PairingStep;
 use crate::channel::{Ws, close, next, send};
 use crate::error::Error;
+use crate::names;
 use crate::state::{Used, now};
 
 /// How long what the peer said last is read for, once nothing can be sent to it.
@@ -63,7 +64,7 @@ pub async fn pump(
                     (asked, confirm) = (true, ask(session.peer()));
                     show(PairingStep::Emojis {
                         emojis: emojis.map(str::to_owned),
-                        peer_name: name,
+                        peer_name: names::shown(&name),
                         platform,
                         person,
                     });

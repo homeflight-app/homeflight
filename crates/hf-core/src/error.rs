@@ -61,9 +61,8 @@ impl fmt::Display for Error {
             Error::Closed(code) => write!(f, "the relay closed the channel: {code}"),
             Error::QuotaToday { resets, tid } => write!(
                 f,
-                "the relay's limit for today is reached; it resets at {:02}:{:02} UTC. The transfer is kept: run `send --resume {}` then, or connect both computers directly",
-                resets % 86_400 / 3_600,
-                resets % 3_600 / 60,
+                "the relay's limit for today is reached; it resets at {}. The transfer is kept: run `send --resume {}` then, or connect both computers directly",
+                at_utc(*resets),
                 hex::encode(tid),
             ),
             Error::Usage(text) | Error::Tls(text) | Error::Ws(text) => f.write_str(text),
@@ -79,6 +78,12 @@ impl fmt::Display for Error {
             }
         }
     }
+}
+
+/// The hour of `secs`, Unix seconds.
+pub(crate) fn at_utc(secs: u64) -> String {
+    let (hour, minute) = (secs % 86_400 / 3_600, secs % 3_600 / 60);
+    format!("{hour:02}:{minute:02} UTC")
 }
 
 impl std::error::Error for Error {}

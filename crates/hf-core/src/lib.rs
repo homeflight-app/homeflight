@@ -17,6 +17,7 @@ mod invitations;
 pub mod links;
 pub mod lock;
 mod mailbox_route;
+mod names;
 #[cfg(feature = "iroh")]
 pub mod net;
 mod notes;

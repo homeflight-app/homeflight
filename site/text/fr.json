@@ -1,7 +1,6 @@
 {
   "language": "Français",
   "skip": "Aller au contenu",
-  "signature": "",
 
   "nav.label": "Navigation principale",
   "nav.foot_label": "Pied de page",
@@ -14,127 +13,120 @@
   "nav.terms": "Conditions",
   "nav.source": "Code source",
 
-  "home.title": "Homeflight : photos et fichiers vers l’ordinateur",
-  "home.description": "Envoyez photos et fichiers à vos appareils et à vos proches, sans messagerie ni cloud. iPhone, iPad, Android, Windows, Mac et Linux.",
+  "home.title": "Homeflight : envoyez photos et fichiers d’un appareil à l’autre",
+  "home.description": "Envoyez des photos et des fichiers vers vos appareils et à d’autres personnes, sans passer par une messagerie ni par un cloud. Pour iPhone, iPad, Android, Windows, Mac et Linux.",
   "home.headline_1": "Partager.",
   "home.headline_2": "C’est tout.",
-  "home.lead": "Envoyez photos et fichiers à vos appareils et à vos proches, sans messagerie ni cloud.",
+  "home.lead": "Envoyez des photos et des fichiers vers vos appareils et à d’autres personnes, sans passer par une messagerie ni par un cloud.",
   "home.button": "Télécharger pour ordinateur",
-  "home.facts": "iPhone, iPad, Android, Windows, Mac et Linux. Gratuit sur l’ordinateur. Sans compte.",
-  "home.touch": "Vous êtes sur votre téléphone ? Ouvrez homeflight.app sur votre ordinateur.",
-  "home.phones": "Pour le téléphone :",
-  "phones.not_yet": "L’application pour téléphone n’est pas encore dans les boutiques. Vous pouvez déjà utiliser Homeflight entre deux ordinateurs.",
-  "home.flight_label": "Une photo va d’un seul vol du téléphone à son dossier sur l’ordinateur.",
-  "home.steps": "Pour commencer",
-  "home.step1": "Installez-le sur l’ordinateur",
-  "home.step1_text": "Windows, Mac ou Linux. Ouvrez Homeflight : un code s’affiche.",
-  "home.step1_shot": "Homeflight sur un ordinateur, avec le code affiché",
-  "home.step2": "Visez le code avec le téléphone",
-  "home.step2_text": "Ouvrez Homeflight sur le téléphone et scannez le code. Si les deux écrans montrent les mêmes quatre dessins, répondez oui sur l’ordinateur. C’est à faire une seule fois.",
-  "home.step2_shot": "Un téléphone qui vise le code de l’ordinateur",
-  "home.step3": "Touchez Partager sur une photo",
-  "home.step3_text": "Choisissez Homeflight, puis votre ordinateur. La photo arrive dans son dossier.",
-  "home.step3_shot": "Le menu Partager du téléphone, ouvert sur une photo",
-  "home.pictures_label": "Dessin d’un ordinateur et d’un téléphone avec les quatre mêmes dessins à l’écran : un renard, un voilier, un champignon et une clé.",
-  "home.why": "Pourquoi pas une messagerie ou un cloud ?",
-  "home.detour_label": "Un trait gris va du téléphone à l’ordinateur en passant par une messagerie, un cloud et un téléchargement. Un trait bleu va de l’un à l’autre en une seule courbe.",
+  "home.facts": "Pour iPhone, iPad, Android, Windows, Mac et Linux. Gratuit sur ordinateur. Sans compte.",
+  "home.touch": "Pour l’installer sur un ordinateur, ouvrez-y homeflight.app.",
+  "home.phones": "Pour téléphone ou tablette :",
+  "phones.not_yet": "Les applications pour iPhone, iPad et Android ne sont pas encore dans les boutiques. Homeflight fonctionne déjà entre ordinateurs.",
+  "home.flight_label": "Un oiseau porte une photo du téléphone vers un dossier de l’ordinateur.",
+  "home.steps": "Comment ça marche",
+  "home.step1": "Installez-le sur les deux appareils",
+  "home.step1_text": "Téléphone, tablette ou ordinateur, dans toutes les combinaisons.",
+  "home.step1_shot": "Homeflight ouvert sur deux appareils",
+  "home.step2": "Reliez-les une seule fois",
+  "home.step2_text": "Un appareil affiche un code ; sur l’autre, scannez-le ou tapez-le. Si les quatre mêmes dessins apparaissent sur les deux écrans, confirmez-le.",
+  "home.step2_shot": "Un appareil affiche le code et l’autre le lit",
+  "home.step3": "Partagez et choisissez la destination",
+  "home.step3_text": "Sur un téléphone, touchez Partager et choisissez Homeflight. Sur un ordinateur, faites glisser le fichier sur la destination. Un ordinateur le reçoit et l’enregistre tout seul ; un téléphone peut vous demander de toucher une notification.",
+  "home.step3_shot": "La liste des destinations dans Homeflight",
+  "home.pictures_label": "Un ordinateur et un téléphone affichent les quatre mêmes dessins : un renard, un voilier, un champignon et une clé.",
+  "home.examples": [
+    {"title": "Du téléphone à l’ordinateur", "text": "Partagez une photo et choisissez votre ordinateur. Elle est enregistrée dans le dossier Homeflight, dans Téléchargements, ou dans celui de votre choix."},
+    {"title": "À une autre personne", "text": "Invitez-la avec un lien ou un code, même si elle habite ailleurs. Elle devra accepter votre premier envoi ; les suivants arrivent sans confirmation."},
+    {"title": "Entre deux ordinateurs", "text": "Faites glisser des fichiers sur l’autre ordinateur ou collez un lien. C’est gratuit sur les deux."}
+  ],
+  "home.why": "La différence avec une messagerie ou un cloud",
+  "home.detour_label": "Un trait gris va du téléphone à l’ordinateur en passant par une messagerie, un cloud et un téléchargement. Un trait bleu va de l’un à l’autre sans étape.",
   "home.why_text": [
-    "Vous pouvez vous envoyer la photo par messagerie. C’est gratuit, vous l’avez déjà et une copie y reste. Mais ensuite, sur l’ordinateur, il faut la retrouver, la télécharger et la ranger.",
-    "Avec Homeflight, il n’y a rien à faire sur l’ordinateur. La photo est avec vos fichiers.",
-    "Entre un iPhone et un Mac proches l’un de l’autre, AirDrop fait déjà l’affaire. Homeflight marche aussi entre marques différentes, et à distance.",
-    "Si un cloud range déjà vos photos dans un dossier et que cela vous convient, vous n’avez peut-être pas besoin de Homeflight."
+    "Avec une messagerie ou un cloud, il faut généralement retrouver le fichier sur l’autre appareil, puis le télécharger. Homeflight l’enregistre directement dans un dossier de l’ordinateur ; sur un téléphone, les photos et les vidéos vont dans la galerie.",
+    "Il fonctionne entre appareils de marques différentes, sur le même réseau ou à distance par Internet. Les photos et les vidéos conservent leur résolution."
   ],
-  "home.limits": "Ce qu’il ne fait pas",
+  "home.limits": "Limites",
   "home.limits_list": [
-    "Il ne marche pas tout seul. Homeflight doit aussi être installé sur l’autre appareil.",
-    "Ce n’est pas une sauvegarde. Il envoie ce que vous choisissez, et nous n’en gardons pas de copie.",
-    "Il n’envoie pas de dossiers entiers.",
-    "Une grande vidéo n’arrive pas toujours dans la journée. Quand l’envoi passe par notre relais, il transporte environ 200 Mo par jour pour chaque appareil qui reçoit. Le reste suit le lendemain, pendant sept jours au plus."
+    "Homeflight doit aussi être installé sur l’autre appareil.",
+    "Il n’est pas possible d’envoyer des dossiers entiers.",
+    "Quand un envoi passe par le relais, la limite est d’environ 200 Mo par jour pour chaque appareil qui reçoit. Le reste reprend le lendemain. Ce qui n’est pas arrivé au bout de sept jours expire.",
+    "Ce n’est pas une sauvegarde : nous ne gardons aucune copie de vos envois.",
+    "Homeflight est nouveau et n’a pas encore fait l’objet d’un audit de sécurité externe."
   ],
-  "home.privacy": "Seul l’autre appareil peut ouvrir vos envois",
+  "home.privacy": "Confidentialité et chiffrement",
   "home.privacy_text": [
-    "Il n’y a pas de compte. Nous ne demandons ni nom, ni adresse e‑mail, ni numéro de téléphone.",
-    "Ce que vous envoyez est chiffré sur votre appareil. S’il n’y a pas de chemin direct, l’envoi passe, déjà chiffré, par un de nos ordinateurs, le relais. Il ne peut pas l’ouvrir et n’en garde pas de copie. Il voit en revanche les adresses IP, les tailles et les heures.",
-    "Par précaution, le chiffrement comprend aussi une méthode pensée pour les ordinateurs quantiques qui pourraient arriver un jour.",
-    "Le moteur, l’application pour ordinateur et le serveur sont open source. Les applications pour téléphone ne le sont pas. Homeflight est nouveau et n’a pas encore été audité par un tiers."
+    "Homeflight fonctionne sans compte : nous ne demandons ni nom, ni adresse e‑mail, ni numéro de téléphone.",
+    "Vos envois sont chiffrés sur votre appareil et seul l’appareil qui les reçoit peut les ouvrir. Si les deux appareils ne peuvent pas se connecter directement, l’envoi passe, déjà chiffré, par un de nos serveurs, le relais. Le relais ne peut pas l’ouvrir et n’en garde aucune copie, mais il voit les adresses IP, les tailles et les heures.",
+    "Le chiffrement comprend aussi une méthode conçue pour résister aux attaques d’ordinateurs quantiques.",
+    "Le moteur, l’application pour ordinateur et le serveur sont open source. Les applications pour téléphone ne le sont pas."
   ],
   "home.privacy_more": "Lire la page sur la confidentialité",
-  "home.price": "Ce que vous payez",
-  "home.price_computer_on": "Sur l’ordinateur",
-  "home.price_computer": "Gratuit",
-  "home.price_phone_on": "Sur le téléphone",
-  "home.price_phone_later": "Coûtera {price}, une seule fois",
-  "home.price_phone": "Coûte {price}, une seule fois",
-  "home.price_country": "Le prix peut varier selon le pays.",
-  "home.price_text": [
-    "Ni abonnement, ni publicité, ni achat intégré.",
-    "Un ami qui veut l’application sur son téléphone devra l’acheter aussi."
-  ],
 
   "download.title": "Télécharger Homeflight",
-  "download.description": "Homeflight pour Windows, Mac, Linux, iPhone, iPad et Android.",
+  "download.description": "Téléchargez Homeflight pour Windows, Mac et Linux, et informez-vous sur les applications pour iPhone, iPad et Android.",
   "download.h1": "Télécharger",
-  "download.lead": "Commencez par l’ordinateur. Là, c’est gratuit.",
-  "download.windows": "Windows 10 ou 11, 64 bits. Ouvrez le fichier et suivez les étapes.",
+  "download.lead": "Gratuit pour Windows, Mac et Linux.",
+  "download.windows": "Windows 10 ou 11, 64 bits. Ouvrez le fichier et suivez les étapes de l’installation.",
   "download.windows_button": "Télécharger pour Windows",
-  "download.windows_unsigned": "Windows affichera un avertissement, car nous n’avons pas encore signé le programme d’installation et il ne sait pas qui l’a créé. Si vous l’avez téléchargé depuis cette page :",
+  "download.windows_unsigned": "Le programme d’installation n’est pas encore signé et Windows affichera un avertissement à l’ouverture. Si vous l’avez téléchargé depuis cette page, vous pouvez continuer ainsi :",
   "download.windows_steps": [
     "Ouvrez le fichier.",
-    "Choisissez « Informations complémentaires ».",
-    "Choisissez « Exécuter quand même »."
+    "Choisissez « Informations complémentaires ».",
+    "Choisissez « Exécuter quand même »."
   ],
   "download.mac": "macOS 13 ou version ultérieure, puce Apple ou Intel. Ouvrez le fichier et faites glisser Homeflight dans Applications.",
   "download.mac_button": "Télécharger pour Mac",
-  "download.mac_unsigned": "macOS refusera de l’ouvrir la première fois, car nous ne l’avons pas encore signé auprès d’Apple et il ne sait pas qui l’a créé. Si vous l’avez téléchargé depuis cette page :",
+  "download.mac_signed": "L’application est signée et a été notariée par Apple. À la première ouverture, macOS vous demandera de confirmer.",
+  "download.mac_unsigned": "L’application n’est pas encore signée auprès d’Apple et macOS refusera de l’ouvrir la première fois. Si vous l’avez téléchargée depuis cette page, vous pouvez continuer ainsi :",
   "download.mac_steps": [
     "Ouvrez Homeflight et fermez le message.",
     "Ouvrez Réglages Système, puis Confidentialité et sécurité.",
-    "Faites défiler vers le bas et choisissez « Ouvrir quand même »."
+    "Faites défiler vers le bas et choisissez « Ouvrir quand même »."
   ],
-  "download.unsigned_wait": "Si vous préférez attendre la version signée, nous le comprenons.",
   "download.linux": "64 bits (x86-64). Choisissez le fichier de votre système.",
   "download.phones": "Téléphones et tablettes",
-  "download.phones_text": "L’application pour téléphone se paie une fois, dans la boutique du téléphone.",
-  "download.no_shops": "Elle n’est pas encore dans les boutiques.",
+  "download.phones_price_later": "Elles coûteront {price} en un seul paiement, sans abonnement, publicité ni achat intégré. Le prix peut varier selon le pays.",
+  "download.phones_price": "L’application coûte {price} en un seul paiement, sans abonnement, publicité ni achat intégré. Le prix peut varier selon le pays.",
   "download.check": "Vérifier le fichier",
-  "download.check_text": "Si vous le souhaitez, comparez le SHA-256 du fichier téléchargé avec celui de cette page. Ils doivent être identiques, caractère par caractère.",
-  "download.source_text": "Vous pouvez aussi lire le code du moteur, de l’application pour ordinateur et du serveur.",
+  "download.check_text": "Pour vérifier le téléchargement, comparez son SHA-256 avec celui de cette page. Ils doivent être identiques.",
+  "download.source_text": "Le code du moteur, de l’application pour ordinateur et du serveur est public :",
 
   "support.title": "Homeflight : aide",
-  "support.description": "Questions fréquentes sur Homeflight, et comment nous écrire.",
+  "support.description": "Questions fréquentes sur Homeflight et adresse de contact.",
   "support.h1": "Aide",
-  "support.lead": "Les questions les plus courantes. Si la vôtre n’y est pas, écrivez-nous.",
+  "support.lead": "Questions fréquentes. Si vous ne trouvez pas la réponse, écrivez-nous.",
   "support.sections": [
     { "heading": "Relier deux appareils", "items": [
-      {"title": "Comment relier deux ordinateurs ?", "text": ["Sur l’un, ajoutez une destination et choisissez d’afficher un code : des chiffres apparaissent dessous. Sur l’autre, ajoutez une destination et tapez ces chiffres."]},
-      {"title": "Mon téléphone n’arrive pas à scanner le code", "text": ["Servez-vous des neuf chiffres affichés sous le code. Sur le téléphone, choisissez de taper les chiffres au lieu de scanner."]},
-      {"title": "Les quatre dessins ne sont pas les mêmes", "text": ["Répondez « Non » et recommencez avec un nouveau code. S’ils sont différents, n’allez pas plus loin."]},
-      {"title": "Comment ajouter quelqu’un qui est loin ?", "text": ["Ajoutez une destination, choisissez « Inviter une autre personne » et envoyez-lui le lien. Il sert une seule fois, pendant 24 heures. Cette personne doit avoir Homeflight sur son appareil."]}
+      {"title": "Comment relier deux ordinateurs ?", "text": ["Ouvrez Homeflight sur les deux et choisissez « À moi » ; si vous avez déjà d’autres appareils, choisissez d’abord « Ajouter ». Sur l’un, affichez un code. Sur l’autre, tapez les neuf chiffres qui apparaissent dessous."]},
+      {"title": "Le téléphone n’arrive pas à scanner le code", "text": ["Utilisez les neuf chiffres affichés dessous. Sur le téléphone, choisissez l’option qui permet de taper les chiffres."]},
+      {"title": "Les quatre dessins ne sont pas identiques", "text": ["Répondez « Non » et recommencez avec un nouveau code. Les dessins servent à détecter si quelqu’un intercepte la connexion."]},
+      {"title": "Comment ajouter quelqu’un qui est loin ?", "text": ["Choisissez « Ajouter » et « À une autre personne », puis envoyez-lui le lien d’invitation. Il sert une seule fois et expire au bout de 24 heures. Cette personne doit aussi avoir Homeflight."]}
     ] },
     { "heading": "Envoyer et recevoir", "items": [
-      {"title": "Homeflight n’apparaît pas quand je touche Partager", "text": ["Ouvrez Homeflight une fois. Ensuite, dans Partager, faites glisser la rangée d’applications jusqu’au bout. Sur un iPhone, touchez « Plus » et choisissez-le là."]},
-      {"title": "Où est ce que j’ai reçu ?", "text": ["Sur l’ordinateur, dans le dossier Homeflight, à l’intérieur de Téléchargements, sauf si vous en avez choisi un autre dans Réglages.", "Sur le téléphone, les photos et les vidéos sont dans la galerie. Le reste est dans le dossier Homeflight : dans Fichiers sur un iPhone, dans Téléchargements sur Android."]},
-      {"title": "Il est écrit « En attente »", "text": ["L’autre appareil est éteint ou n’a pas Internet. Allumez-le et ouvrez-y Homeflight. L’envoi attend jusqu’à sept jours ; ensuite, il faudra le refaire.", "Il attend sur l’appareil qui envoie, ou sur un autre de vos ordinateurs resté allumé. Tant que tout n’est pas arrivé, ne l’éteignez pas. Il faudra peut-être toucher une notification sur votre téléphone pour terminer."]},
-      {"title": "Pourquoi dois-je toucher une notification ?", "text": ["L’iPhone ne laisse une application fermée recevoir que très peu de choses : quelques photos, pas une vidéo. Touchez la notification et le reste arrivera."]},
-      {"title": "Qu’est-ce que le relais ?", "text": ["Un de nos ordinateurs. Quand deux appareils n’ont pas de chemin direct, l’envoi passe par lui, déjà chiffré. Il ne peut pas l’ouvrir et n’en garde pas de copie. Il transporte environ 200 Mo par jour pour chaque appareil qui reçoit."]},
-      {"title": "J’ai atteint la limite du jour", "text": ["C’est la limite de notre relais, qui sert quand il n’y a pas de chemin direct. Essayez avec les deux appareils sur le même réseau Wi‑Fi, ou laissez faire : le reste suit demain, en plusieurs fois si c’est très gros. Ce qui n’est pas arrivé en sept jours expire."]},
-      {"title": "Les photos et les vidéos arrivent-elles telles quelles ?", "text": ["Elles ne sont jamais réduites. Vers Windows, les photos de l’iPhone partent en JPEG, pour qu’elles s’ouvrent ; une très grande photo peut garder son format d’origine.", "Windows 10 ne lit pas les vidéos HEVC de l’iPhone. Utilisez un lecteur qui les accepte ou, pour les prochaines, choisissez sur l’iPhone Réglages, Appareil photo, Formats, « Le plus compatible »."]}
+      {"title": "Homeflight n’apparaît pas dans le menu Partager", "text": ["Ouvrez Homeflight au moins une fois. Ensuite, dans le menu Partager, faites défiler la rangée d’applications jusqu’au bout. Sur un iPhone, touchez « Plus » et choisissez-le dans la liste."]},
+      {"title": "Où est ce que j’ai reçu ?", "text": ["Sur un ordinateur, dans le dossier Homeflight, à l’intérieur de Téléchargements, sauf si vous en avez choisi un autre dans Réglages.", "Sur un téléphone, les photos et les vidéos sont dans la galerie. Les autres fichiers sont dans le dossier Homeflight : dans Fichiers sur un iPhone, dans Téléchargements sur Android."]},
+      {"title": "Un envoi est indiqué « En attente »", "text": ["L’autre appareil est éteint ou n’a pas de connexion. Allumez-le et ouvrez-y Homeflight. L’envoi attend jusqu’à sept jours ; ensuite, il expire et il faut le refaire.", "En attendant, il est conservé sur l’appareil qui envoie ou sur un autre de vos ordinateurs resté allumé. N’éteignez pas celui-ci avant l’arrivée de l’envoi. Il faudra peut-être toucher une notification sur votre téléphone pour terminer."]},
+      {"title": "Pourquoi dois-je toucher une notification ?", "text": ["Sur un iPhone, une application fermée ne peut recevoir que de petits envois, comme quelques photos. Si l’envoi est plus gros, par exemple une vidéo, touchez la notification pour recevoir le reste."]},
+      {"title": "Qu’est-ce que le relais ?", "text": ["C’est un de nos serveurs. Si deux appareils ne peuvent pas se connecter directement, l’envoi passe par lui, déjà chiffré. Le relais ne peut pas l’ouvrir et n’en garde aucune copie. Il accepte environ 200 Mo par jour pour chaque appareil qui reçoit."]},
+      {"title": "J’ai atteint la limite du jour", "text": ["La limite ne concerne que les envois qui passent par le relais. Essayez de connecter les deux appareils au même réseau Wi‑Fi. Si ce n’est pas possible, le reste reprend le lendemain, en plusieurs fois s’il est très gros. Ce qui n’est pas arrivé au bout de sept jours expire."]},
+      {"title": "Les photos et les vidéos arrivent-elles telles quelles ?", "text": ["Elles conservent toujours leur résolution. Les photos de l’iPhone sont envoyées à Windows en JPEG pour pouvoir y être ouvertes ; une très grande photo peut garder son format d’origine.", "Windows 10 ne lit pas les vidéos HEVC de l’iPhone. Utilisez un lecteur compatible ou, pour les prochaines vidéos, choisissez sur l’iPhone Réglages, Appareil photo, Formats, « Le plus compatible »."]}
     ] },
     { "heading": "Autres questions", "items": [
-      {"title": "Windows ne me laisse pas l’ouvrir", "text": ["Le programme d’installation pour Windows n’est pas encore signé. Les étapes sont à la page [Télécharger](download), sous son bouton."]},
-      {"title": "Mon ami doit-il l’acheter ?", "text": ["Sur un téléphone, oui, une fois. Sur un ordinateur, non."]},
-      {"title": "J’ai perdu un appareil", "text": ["Retirez-le dans Homeflight sur chacun de vos autres appareils. Ils ne lui enverront plus rien et ne recevront plus rien de lui. Ce qu’il avait déjà reçu y reste."]},
-      {"title": "Gardez-vous une copie de ce que j’envoie ?", "text": ["Non. Si vous supprimez un fichier sur les deux appareils, nous ne pouvons pas vous le rendre."]}
+      {"title": "Windows ou macOS affiche un message à l’ouverture de Homeflight", "text": ["La page [Télécharger](download) explique comment continuer, sous le bouton de votre système."]},
+      {"title": "Faut-il payer sur les deux appareils ?", "text": ["Sur un ordinateur, Homeflight est gratuit. Sur un téléphone ou une tablette, il faut acheter l’application, même si l’appareil est à quelqu’un d’autre. Elle se paie une fois."]},
+      {"title": "J’ai perdu un appareil", "text": ["Retirez-le de Homeflight sur chacun de vos autres appareils. Ils ne lui enverront plus de fichiers et n’en recevront plus de lui. Ce qu’il avait déjà reçu reste sur cet appareil."]},
+      {"title": "Gardez-vous une copie de ce que j’envoie ?", "text": ["Non. Si vous supprimez un fichier des deux appareils, nous ne pouvons pas le récupérer."]}
     ] }
   ],
-  "support.contact": "Écrivez-nous",
-  "support.contact_text": "Dites-nous quels appareils vous utilisez et ce que vous voyez à l’écran. Ne nous envoyez pas de lien d’invitation, ni les chiffres d’une invitation.",
+  "support.contact": "Contact",
+  "support.contact_text": "Indiquez quels appareils vous utilisez et ce qui s’affiche à l’écran. N’envoyez pas de lien d’invitation ni les chiffres d’une invitation.",
 
   "invite.title": "Vous avez reçu une invitation à Homeflight",
-  "invite.what": "Homeflight envoie photos et fichiers d’un appareil à l’autre, sans messagerie ni cloud.",
-  "invite.computer": "Installez-le, ouvrez-le et choisissez « J’ai reçu une invitation ». Copiez l’adresse de cette page et collez-la dans Homeflight.",
-  "invite.phone_later": "L’application pour téléphone n’est pas encore dans les boutiques. Ouvrez ce lien sur un ordinateur.",
-  "invite.phone": "Sur un téléphone : installez-le, revenez et touchez à nouveau le lien.",
+  "invite.what": "Homeflight envoie des photos et des fichiers d’un appareil à l’autre, sans passer par une messagerie ni par un cloud.",
+  "invite.computer": "Sur un ordinateur : installez Homeflight, ouvrez-le et choisissez « J’ai reçu une invitation ». Copiez l’adresse de cette page et collez-la à cet endroit.",
+  "invite.phone_later": "Les applications pour téléphone ne sont pas encore dans les boutiques. Ouvrez ce lien sur un ordinateur.",
+  "invite.phone": "Sur un téléphone : installez Homeflight, revenez et touchez à nouveau le lien.",
   "invite.valid": "L’invitation sert une fois et expire au bout de 24 heures.",
 
   "missing.title": "Cette page n’existe pas",
@@ -145,8 +137,8 @@
   "privacy.h1": "Homeflight et vos données personnelles",
   "privacy.lead": "Date : REPLACE_DATE. Responsable du traitement : REPLACE_SELLER_ADDRESS_EMAIL.",
   "privacy.sections": [
-    { "heading": "En quelques mots", "items": [
-      {"text": ["Homeflight transporte des photos, des fichiers, des liens et des textes d’un appareil à un autre. Il n’y a pas de compte : nous ne demandons ni nom, ni adresse e‑mail, ni numéro de téléphone. Nous ne pouvons pas ouvrir ce que vous envoyez. Il n’y a ni publicité ni suivi, et nous ne vendons pas de données.", "Pour remettre vos envois, nous traitons tout de même quelques données techniques. Les voici."]}
+    { "heading": "Résumé", "items": [
+      {"text": ["Homeflight transporte des photos, des fichiers, des liens et des textes d’un appareil à un autre. Il n’y a pas de compte : nous ne demandons ni nom, ni adresse e‑mail, ni numéro de téléphone. Nous ne pouvons pas ouvrir ce que vous envoyez. Il n’y a ni publicité ni suivi, et nous ne vendons pas de données.", "Pour remettre vos envois, nous traitons quelques données techniques, détaillées ci-dessous."]}
     ] },
     { "heading": "Ce que voit notre serveur, le relais", "items": [
       {"text": ["Le relais aide vos appareils à se trouver et, faute de chemin direct, transporte les envois déjà chiffrés. Il n’en garde pas de copie. Il se trouve ici : REPLACE_HOST_AND_COUNTRY."]},

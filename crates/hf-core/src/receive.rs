@@ -36,8 +36,8 @@ use heard::{heard, lost};
 pub(crate) use open::{
     finish, head_is_mine, names_of, open_head, open_stored, parked_sender, tokens_of,
 };
-pub(crate) use record::filed;
 use record::{announce, ask_half_done, drain, end_once, report, report_note, start, tell_waiting};
+pub(crate) use record::{filed, told_before};
 use rest::serve_one;
 
 /// How long `--once` waits for its `ack` to go out.
@@ -112,6 +112,8 @@ impl Core {
         messages: &tokio::sync::mpsc::UnboundedSender<String>,
         last: &mut Option<(Kept, State)>,
     ) -> Result<(Arc<Links>, Source, Replier, Puller), Error> {
+        // Listed at once: a tap on its notice may be waiting for it, and connecting may take long.
+        drop(self.writing_turn(&self.home().dir).await?);
         // A new endpoint is found by nobody for a while, and what is being sent to the old one is cut.
         let kept = match last.take() {
             Some((kept, old)) => kept.serve(&old, state).await,
@@ -158,7 +160,7 @@ impl Core {
     pub async fn receive(&self, report: &dyn Report, once: bool) -> Result<(), Error> {
         self.inner.aside.open();
         let (home, dir) = (self.home(), self.inner.options.inbox.as_path());
-        let (messages_tx, mut messages_rx) = tokio::sync::mpsc::unbounded_channel::<String>();
+        let (messages_tx, mut messages_rx) = tokio::sync::mpsc::unbounded_channel();
         let (mut announced, mut last) = (false, None);
         loop {
             let since = self.inner.changed.subscribe();

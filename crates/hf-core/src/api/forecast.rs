@@ -15,6 +15,7 @@ use super::{Core, Phrase, Platform};
 use crate::card::GUARDS;
 use crate::error::Error;
 use crate::guardian::{guardian_card, persons};
+use crate::names;
 use crate::peer::{self, Peer};
 use crate::pipe;
 use crate::push::registration;
@@ -156,7 +157,7 @@ impl Core {
             let found = listed.filter_map(|(id, signed)| {
                 let peer = Peer::of_card(&signed, target.token, now).ok()?;
                 let card = signed.unverified().clone();
-                let name = card.name.clone();
+                let name = names::shown(&card.name);
                 Some((id, card, peer, name))
             });
             found.collect()

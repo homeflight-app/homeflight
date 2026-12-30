@@ -1,5 +1,13 @@
 # Changes
 
+## 0.1.1
+
+- A person you are paired with cannot change the name you see them under.
+- The names of received files keep no hidden characters, runs of spaces or endings that Windows takes for its own objects.
+- Received files are marked as coming from outside before they have their name, on Windows and macOS.
+- Linux: the Nautilus menu sends the right file when a folder's name has a line break.
+- `hf-cli send` says when the relay's limit for today is spent.
+
 ## 0.1.0
 
 The first version.

@@ -310,11 +310,12 @@ async fn who_ended_the_relation_gets_no_newer_card() {
     end(true).await.unwrap();
     t.a.set_name("kitchen").await.unwrap();
     // `b`, who here did not end it, would take the card.
+    let first = t.peer("b").card;
     tokio::time::sleep(Duration::from_secs(8)).await;
-    assert_eq!(t.peer("b").name, "a");
+    assert_eq!(t.peer("b").card, first);
     end(false).await.unwrap();
     t.a.start().await;
-    eventually("no card", || t.peer("b").name == "kitchen").await;
+    eventually("no card", || t.peer("b").card != first).await;
     stop(&t).await;
 }
 

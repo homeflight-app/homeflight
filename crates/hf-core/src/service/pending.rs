@@ -77,7 +77,10 @@ fn inherit(device: &mut Device, before: &mut Device) {
     if seq(before) > seq(device) {
         device.card = std::mem::take(&mut before.card);
         device.prekey = std::mem::take(&mut before.prekey);
-        device.name = std::mem::take(&mut before.name);
+        // A person's is the one just said yes to.
+        if device.is_own() {
+            device.name = std::mem::take(&mut before.name);
+        }
         device.platform = before.platform;
     }
 }

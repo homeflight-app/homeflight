@@ -16,6 +16,7 @@ use super::guardian_card;
 use crate::api::Core;
 use crate::control::Reply;
 use crate::error::Error;
+use crate::names;
 use crate::peer::{self, Peer};
 use crate::push::registration::mobile;
 use crate::service::queue::Claim;
@@ -88,7 +89,7 @@ fn outsiders(state: &State, now: u64) -> Vec<Outsider> {
             found.extend(hears.iter().map(|hear| Outsider {
                 identity: *identity,
                 card: card.clone(),
-                name: card.unverified().name.clone(),
+                name: names::shown(&card.unverified().name),
                 send,
                 hear: *hear,
                 guardian: true,
@@ -106,7 +107,7 @@ fn outsiders(state: &State, now: u64) -> Vec<Outsider> {
                 let verified = verify::card(card.clone(), now).ok()?;
                 Some(Outsider {
                     identity: verified.identity,
-                    name: verified.name.clone(),
+                    name: names::shown(&verified.name),
                     card,
                     send: state::token(&shared.token_to_peer).ok()?,
                     hear: state::token(&shared.token_from_peer).ok()?,
@@ -207,7 +208,7 @@ pub(crate) fn listed(state: &State, of: &str) -> Vec<(String, SignedCard)> {
 pub(crate) fn name_of_listed(state: &State, guardian: &str, of: &str) -> Option<String> {
     let mut found = listed(state, of).into_iter();
     let (_, card) = found.find(|(id, _)| id == guardian)?;
-    Some(card.unverified().name.clone())
+    Some(names::shown(&card.unverified().name))
 }
 
 /// The people who are told which PCs hold for them.

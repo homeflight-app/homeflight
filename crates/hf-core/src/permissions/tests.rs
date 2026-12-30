@@ -141,6 +141,17 @@ fn a_persons_directory_has_the_name_the_user_gave() {
     assert_eq!(state.devices[0].old_inbox_dirs, [named]);
 }
 
+/// 0.1.0 kept runs of spaces and U+034F in the names of directories.
+#[test]
+fn a_directory_that_an_older_version_made_goes_on() {
+    let old = "Ana  L\u{34f}pez";
+    let state = follow(vec![called("0a", old, old), called("0b", old, "")]);
+    for device in &state.devices {
+        assert_eq!(super::inbox_dir(device), old);
+        assert!(device.old_inbox_dirs.is_empty());
+    }
+}
+
 #[test]
 fn a_name_the_user_gave_is_cleaned_and_never_takes_the_directory_of_another() {
     let state = follow(vec![

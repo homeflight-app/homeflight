@@ -15,11 +15,14 @@
 <section class="wrap steps" aria-labelledby="steps">
   <h2 id="steps">${home.steps}</h2>
   <ol role="list"${class.shots}>
-    <li>${shot.1}<h3>${home.step1}</h3><p>${home.step1_text}</p></li>
-    <li>${shot.2}<h3>${home.step2}</h3><p>${home.step2_text}</p>${block.not_yet}</li>
+    <li>${shot.1}<h3>${home.step1}</h3><p>${home.step1_text}</p>${block.not_yet}</li>
+    <li>${shot.2}<h3>${home.step2}</h3><p>${home.step2_text}</p></li>
     <li>${shot.3}<h3>${home.step3}</h3><p>${home.step3_text}</p></li>
   </ol>
   ${block.pair}
+  <ul class="examples" role="list">
+${block.examples}
+  </ul>
 </section>
 
 <div class="field">
@@ -31,17 +34,6 @@
   </div>
 </section>
 </div>
-
-<section class="wrap price" aria-labelledby="price">
-  <h2 id="price">${home.price}</h2>
-  <dl>
-    <div><dt>${home.price_computer_on}</dt><dd>${home.price_computer}</dd></div>
-    <div><dt>${home.price_phone_on}</dt><dd>${block.price}</dd>${block.price_country}</div>
-  </dl>
-  <div>
-    ${list.home.price_text}
-  </div>
-</section>
 
 <section class="wrap split" aria-labelledby="privacy">
   <h2 id="privacy">${home.privacy}</h2>

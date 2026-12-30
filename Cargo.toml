@@ -5,7 +5,7 @@ exclude = ["desktop/app", "server/deploy", "third_party"]
 
 # The version of the app and of `hf-cli`; `scripts/release-version` checks the files that must repeat it.
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

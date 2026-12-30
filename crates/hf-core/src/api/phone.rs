@@ -11,7 +11,7 @@ use hf_delivery::SendState;
 use hf_proto::common::Id16;
 use tokio::sync::oneshot;
 
-use super::{Core, Direction};
+use super::{Core, Direction, NoteView};
 use crate::card;
 use crate::error::Error;
 use crate::push::{PushIdentity, incoming, small};
@@ -104,7 +104,9 @@ pub struct SmallResult {
     pub shown: PushShown,
     /// The files it stored, complete.
     pub stored: Vec<PathBuf>,
-    /// The transfer of `stored`.
+    /// The link or the text it took.
+    pub note: Option<NoteView>,
+    /// The transfer of `stored` or of `note`.
     pub id: Option<String>,
 }
 
@@ -112,7 +114,7 @@ pub struct SmallResult {
 const MARGIN: u32 = 3;
 
 /// [`push_shown`] for an iPhone's notification extension, which also downloads a small send by the
-/// relay pipe into `inbox`, when the app does not hold `home` and the sender may write. It returns
+/// relay pipe into `inbox`, or takes a link or a text, when the app does not hold `home` and the sender may write. It returns
 /// within `seconds`, stopping 3 s before to leave what is half done for the app; `memory_limit` is
 /// the memory the process may use. It never writes the state or the history: the next
 /// [`Core::start`] or [`Core::receive_now`] lists what it stored.
@@ -129,24 +131,27 @@ pub async fn receive_small(
     let mut result = SmallResult {
         shown,
         stored: Vec::new(),
+        note: None,
         id: None,
     };
     let limit = Duration::from_secs(seconds.saturating_sub(MARGIN).into());
     let limit = limit.saturating_sub(started.elapsed());
     let PushShown::Notice {
         fetch: true,
-        count: 1..,
+        count,
         bytes,
         ..
     } = result.shown
     else {
         return result;
     };
-    if limit.is_zero() {
+    // Neither files nor bytes: only the app is asked to look.
+    if limit.is_zero() || (count, bytes) == (0, 0) {
         return result;
     }
     let store = FileStore::new(home.clone(), Arc::clone(&vault));
-    let Some(announced) = incoming::announced(&store, vault, &payload, state::now()) else {
+    let Some(announced) = incoming::announced(&store, Arc::clone(&vault), &payload, state::now())
+    else {
         return result;
     };
     let transfer = announced.transfer;
@@ -156,12 +161,16 @@ pub async fn receive_small(
         transfer,
         sender: announced.sender,
         bytes,
+        note: count == 0,
+        vault: vault.as_ref(),
         memory_limit,
     };
     let mut fetched = small::Fetched::default();
     small::fetch(&store, &wanted, limit, &mut fetched).await;
-    result.id = (!fetched.stored.is_empty()).then(|| hex::encode(transfer));
+    let came = !fetched.stored.is_empty() || fetched.note.is_some();
+    result.id = came.then(|| hex::encode(transfer));
     result.stored = fetched.stored;
+    result.note = fetched.note.as_ref().map(NoteView::from);
     // Here now, it can be counted, and named with its count.
     if let (Some(name), PushShown::Notice { from, count, .. }) = (announced.held, &mut result.shown)
         && !result.stored.is_empty()

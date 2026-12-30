@@ -14,12 +14,13 @@ use hf_proto::Error as ProtoError;
 
 use crate::error::Error;
 use crate::fsx::{self, create_private_dir_all, hidden_options, sync_dir};
+use crate::origin_mark;
 use name::names_for;
 
 mod name;
 
 pub use name::sanitise;
-pub(crate) use name::{split, unique_name};
+pub(crate) use name::{split, unique_name, visible};
 
 /// The hidden folder of `--dir` where partial files live, mode 0700.
 pub const PARTIAL_DIR: &str = ".homeflight-partial";
@@ -194,6 +195,16 @@ impl Partial {
             .ok_or(ProtoError::Internal)
     }
 
+    /// Marks every partial file as coming from outside, before it has a name to be opened by; `false` when one is
+    /// gone, having its name already, or cannot be marked.
+    pub(crate) fn mark(&self) -> bool {
+        let open = self.files.iter().map(|open| &open.partial);
+        let all = open.chain(self.recovery.iter().flatten());
+        // One that is gone must not be made again. The rest are marked all the same.
+        let unmarked = all.filter(|p| !p.exists() || origin_mark::mark(p).is_err());
+        unmarked.count() == 0
+    }
+
     /// Flushes and links every partial file to a fresh name in the receive directory.
     ///
     /// # Errors
@@ -334,6 +345,10 @@ pub(crate) mod fixture;
 
 #[cfg(test)]
 mod disk_tests;
+
+#[cfg(test)]
+#[path = "partial/name_tests.rs"]
+mod name_tests;
 
 #[cfg(all(test, windows))]
 #[allow(clippy::unwrap_used)]

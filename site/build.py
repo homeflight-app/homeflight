@@ -76,7 +76,6 @@ def values_of(page, lang, languages, links):
     values |= {
         "block.head": '<meta name="robots" content="noindex">' if page == "missing" else parts.head(page, lang, languages),
         "block.landed": "" if page == "missing" else drawing("landed", values),
-        "block.signature": f'<p class="signature">{values["signature"]}</p>' if text["signature"] else "",
         "block.again": again if page == "home" else "",
         "block.languages": parts.language_links(PAGES.get(page, ""), lang, languages),
     }
@@ -88,18 +87,17 @@ def values_of(page, lang, languages, links):
             "block.pair": "" if shots["shot.1"] else drawn,
             "class.shots": ' class="shots"' if shots["shot.1"] else "",
             "block.home_shops": parts.home_shops(text, links),
-            "block.price": html.escape(parts.price(text, links, lang, is_open)),
-            "block.price_country": f'<dd class="small">{values["home.price_country"]}</dd>' if text["home.price_country"] else "",
+            "block.examples": parts.examples(text["home.examples"]),
         }
     if page == "missing":
         values["block.lost"] = drawing("lost", values)
     return values | {
         "block.not_yet": "" if is_open else parts.notice(text["phones.not_yet"]),
         "block.windows_unsigned": "" if links["windows_signed"] else parts.unsigned(text, "windows"),
-        "block.mac_unsigned": "" if links["mac_signed"] else parts.unsigned(text, "mac"),
+        "block.mac_opening": parts.paragraphs([text["download.mac_signed"]]) if links["mac_signed"] else parts.unsigned(text, "mac"),
         "block.sections": parts.article_sections(page, text, links, root),
         "block.jump": parts.jump(page, text),
-        "block.download_shops": parts.download_shops(text, links),
+        "block.phones": parts.phones(text, links, lang),
         "block.draft": parts.note(text.get(f"{page}.draft", "")),
     }
 

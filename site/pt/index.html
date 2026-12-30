@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Homeflight: fotos e ficheiros no computador</title>
-<meta name="description" content="Envie fotos e ficheiros para os seus aparelhos e para pessoas de confiança, sem chats nem nuvens. iPhone, iPad, Android, Windows, Mac e Linux.">
+<title>Homeflight: envie fotos e ficheiros entre aparelhos</title>
+<meta name="description" content="Envie fotos e ficheiros para os seus aparelhos e para outras pessoas, sem usar um chat nem uma nuvem. Para iPhone, iPad, Android, Windows, Mac e Linux.">
 <link rel="canonical" href="https://homeflight.app/pt/">
 <link rel="alternate" hreflang="en" href="https://homeflight.app/">
 <link rel="alternate" hreflang="es" href="https://homeflight.app/es/">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Homeflight">
 <meta property="og:title" content="Partilhar. E já está.">
-<meta property="og:description" content="Envie fotos e ficheiros para os seus aparelhos e para pessoas de confiança, sem chats nem nuvens. iPhone, iPad, Android, Windows, Mac e Linux.">
+<meta property="og:description" content="Envie fotos e ficheiros para os seus aparelhos e para outras pessoas, sem usar um chat nem uma nuvem. Para iPhone, iPad, Android, Windows, Mac e Linux.">
 <meta property="og:image" content="https://homeflight.app/img/pt/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -126,13 +126,13 @@ main:has(.title) section.wrap { margin-block: clamp(3rem, 5vw, 4.5rem); }
 }
 @media (max-width: 55.99em) { .split > h2 { margin-bottom: 1.25rem; } }
 section > div > :first-child { margin-top: 0; }
-.steps > h2, .why > h2, .price > h2 { font-size: min(clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem), 9vw); letter-spacing: -0.025em; }
+.steps > h2, .why > h2 { font-size: min(clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem), 9vw); letter-spacing: -0.025em; }
 .split > ul > li { padding: 1rem 0; border-top: 1px solid var(--line); }
 .split > ul > li:first-child { border: 0; padding-top: 0; }
 
 .steps ol { counter-reset: step; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; margin-top: 2.25rem; }
-.steps li { counter-increment: step; position: relative; padding-left: 3.25rem; }
-.steps li::before { content: counter(step); position: absolute; left: 0; top: -0.35rem; color: var(--sky); font-size: 2.4rem;
+.steps ol > li { counter-increment: step; position: relative; padding-left: 3.25rem; }
+.steps ol > li::before { content: counter(step); position: absolute; left: 0; top: -0.35rem; color: var(--sky); font-size: 2.4rem;
   font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
 .steps h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
 .steps p { margin-top: 0.4rem; }
@@ -144,16 +144,13 @@ section > div > :first-child { margin-top: 0; }
   .steps .pair { grid-area: 1 / 2 / 3; align-self: center; justify-self: end; margin: 0; }
   .steps .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+.examples { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 3rem; margin-top: 3.5rem; }
+.examples > li { border-top: 3px solid var(--sky); padding-top: 1rem; }
+@media (min-width: 56em) { .examples { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .field { background: var(--card); padding-block: 1px; }
 .detour { display: block; width: 100%; height: auto; margin: 1.5rem 0 2rem; }
 @media (min-width: 56em) { .why > div { columns: 2; column-gap: 4rem; } .why p { break-inside: avoid; margin: 0 0 1rem; } }
-
-.price dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 4rem; margin: 2rem 0; }
-.price dl > div { border-top: 3px solid var(--sky); padding-top: 1rem; }
-.price dt { font-size: 1rem; }
-.price dd { color: var(--ink); font-size: min(clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem), 9vw); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; text-wrap: balance; }
-@media (min-width: 48em) { .price dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .icon { width: 36px; height: 36px; margin: -0.1rem 0; flex: none; fill: none; stroke: var(--sky); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 h2:has(.icon) { display: flex; align-items: flex-start; gap: 0.75rem; align-self: start; }
@@ -186,7 +183,6 @@ main details > summary { display: inline-flex; align-items: center; min-height: 
 
 footer { text-align: center; padding-block: clamp(3rem, 7vw, 5rem) 2rem; }
 .landed { display: block; width: min(16rem, 70vw); height: auto; margin: 0 auto; }
-.signature { font-size: min(clamp(1.9rem, 1.4rem + 2vw, 2.9rem), 9vw); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-top: 1.5rem; }
 footer .button { margin-top: 1rem; }
 footer nav { justify-content: center; margin-top: 2.25rem; }
 footer nav a { max-width: 100%; justify-content: center; overflow-wrap: anywhere; }
@@ -295,13 +291,13 @@ footer .tongues { margin-top: 0.75rem; }
   <div class="wrap hero">
     <div>
       <h1>Partilhar. <span>E já está.</span></h1>
-      <p class="lead">Envie fotos e ficheiros para os seus aparelhos e para pessoas de confiança, sem chats nem nuvens.</p>
-      <p class="touch">Está no telemóvel? Abra homeflight.app no seu computador.</p>
-      <p class="stores"><span>Para o telemóvel:</span> <a href="REPLACE_LINK_APP_STORE">App Store</a> <a href="REPLACE_LINK_GOOGLE_PLAY">Google Play</a></p>
+      <p class="lead">Envie fotos e ficheiros para os seus aparelhos e para outras pessoas, sem usar um chat nem uma nuvem.</p>
+      <p class="touch">Para o instalar num computador, abra lá homeflight.app.</p>
+      <p class="stores"><span>Para o telemóvel ou o tablet:</span> <a href="REPLACE_LINK_APP_STORE">App Store</a> <a href="REPLACE_LINK_GOOGLE_PLAY">Google Play</a></p>
       <p><a class="button" href="/pt/download/">Transferir para o computador</a></p>
-      <p class="facts">iPhone, iPad, Android, Windows, Mac e Linux. Grátis no computador. Sem conta.</p>
+      <p class="facts">Para iPhone, iPad, Android, Windows, Mac e Linux. Grátis no computador. Sem conta.</p>
     </div>
-    <svg class="flight" viewBox="0 -90 640 690" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="Uma foto vai num só voo do telemóvel para a sua pasta no computador.">
+    <svg class="flight" viewBox="0 -90 640 690" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="Um pássaro leva uma foto do telemóvel para uma pasta do computador.">
   <path class="ahead" d="M86 300Q262 -180 430 300"/>
   <path class="flown" pathLength="100" d="M86 300Q262 -180 430 300"/>
   <circle class="dot" cx="86" cy="300" r="7"/>
@@ -322,13 +318,13 @@ footer .tongues { margin-top: 0.75rem; }
 </div>
 
 <section class="wrap steps" aria-labelledby="steps">
-  <h2 id="steps">Como começar</h2>
+  <h2 id="steps">Como funciona</h2>
   <ol role="list">
-    <li><h3>Instale-o no computador</h3><p>Windows, Mac ou Linux. Abra o Homeflight e verá um código.</p></li>
-    <li><h3>Aponte o telemóvel ao código</h3><p>Abra o Homeflight no telemóvel e leia o código. Se nos dois ecrãs aparecerem os mesmos quatro desenhos, diga que sim no computador. Faz-se uma só vez.</p></li>
-    <li><h3>Toque em Partilhar numa foto</h3><p>Escolha o Homeflight e o seu computador. A foto chega à pasta certa.</p></li>
+    <li><h3>Instale-o nos dois aparelhos</h3><p>Telemóvel, tablet ou computador, em qualquer combinação.</p></li>
+    <li><h3>Junte-os uma única vez</h3><p>Um aparelho mostra um código; no outro, leia-o com a câmara ou escreva-o. Se nos dois ecrãs aparecerem os mesmos quatro desenhos, confirme.</p></li>
+    <li><h3>Partilhe e escolha o destino</h3><p>No telemóvel, toque em Partilhar e escolha o Homeflight. No computador, arraste o ficheiro para o destino. Um computador recebe-o e guarda-o sozinho; um telemóvel pode pedir-lhe que toque numa notificação.</p></li>
   </ol>
-  <svg class="pair" viewBox="0 0 520 400" role="img" aria-label="Desenho de um computador e de um telemóvel com os mesmos quatro desenhos no ecrã: uma raposa, um veleiro, um cogumelo e uma chave.">
+  <svg class="pair" viewBox="0 0 520 400" role="img" aria-label="Um computador e um telemóvel mostram os mesmos quatro desenhos: uma raposa, um veleiro, um cogumelo e uma chave.">
   <defs><path id="picture-5" d="M 26 154 L 19 150 Q 26 141 29 132 Q 33 124 36 116 Q 39 108 44 100 Q 41 94 40 86 Q 39 78 39 70 Q 39 54 42 42 Q 44 30 49 23 Q 54 16 61 16 Q 66 16 72 20 Q 78 23 85 30 Q 91 37 97 45 Q 103 53 107 62 Q 110 62 113 62 Q 116 62 120 62 Q 124 62 127 62 Q 130 62 133 62 Q 137 53 143 45 Q 149 37 155 30 Q 162 23 168 20 Q 174 16 179 16 Q 186 16 191 23 Q 196 30 198 42 Q 201 54 201 70 Q 201 78 200 86 Q 199 94 196 100 Q 201 108 204 116 Q 207 124 211 132 Q 214 141 221 150 L 214 154 Q 206 144 202 134 Q 198 124 195 116 Q 192 108 187 101 Q 190 95 191 90 Q 193 84 193 79 Q 193 70 189 62 Q 185 55 179 50 Q 173 46 166 46 Q 162 46 157 48 Q 153 50 149 54 Q 145 58 141 64 L 137 72 Q 136 71 131 71 Q 127 70 120 70 Q 114 70 109 71 Q 104 71 103 72 L 99 64 Q 95 58 91 54 Q 87 50 83 48 Q 78 46 74 46 Q 67 46 61 50 Q 55 55 51 62 Q 47 70 47 79 Q 47 84 49 90 Q 50 95 53 101 Q 48 108 45 116 Q 42 124 38 134 Q 34 144 26 154 Z M 72 192 L 50 183 Q 47 182 48 180 Q 49 177 52 178 L 75 186 Q 77 186 77 188 Q 77 190 76 192 Q 74 193 72 192 Z M 76 179 L 54 166 Q 51 164 53 162 Q 54 160 57 162 L 79 173 Q 82 174 82 176 Q 82 179 80 180 Q 78 181 76 179 Z M 106 204 Q 101 204 96 202 Q 91 200 87 196 L 93 190 Q 99 196 106 196 Q 111 196 113 193 Q 116 190 116 186 L 124 186 Q 124 190 127 193 Q 129 196 134 196 Q 141 196 147 190 L 153 196 Q 149 200 144 202 Q 139 204 134 204 Q 125 204 120 198 Q 115 204 106 204 Z M 120 224 Q 114 224 108 223 Q 103 223 96 221 Q 90 219 81 215 Q 72 211 60 205 L 24 189 Q 15 184 10 181 Q 6 177 6 173 Q 6 169 10 166 Q 8 165 8 163 Q 7 162 7 160 Q 7 156 12 152 Q 16 149 25 147 Q 34 145 46 145 Q 65 145 80 152 Q 95 158 107 171 L 104 180 Q 95 168 80 161 Q 65 154 46 154 Q 36 154 29 155 Q 22 156 19 157 Q 15 159 15 161 Q 15 162 16 164 Q 18 165 21 167 Q 14 169 14 172 Q 14 174 17 175 Q 20 177 28 181 L 63 198 Q 75 203 84 207 Q 92 211 98 212 Q 104 214 109 215 Q 114 216 120 216 Q 126 216 131 215 Q 136 214 142 212 Q 148 211 156 207 Q 165 203 177 198 L 212 181 Q 220 177 223 175 Q 226 174 226 172 Q 226 169 219 167 Q 222 165 224 164 Q 225 162 225 161 Q 225 159 221 157 Q 218 156 211 155 Q 204 154 194 154 Q 176 154 160 161 Q 145 168 136 180 L 133 171 Q 145 158 160 152 Q 175 145 194 145 Q 206 145 215 147 Q 224 149 228 152 Q 233 156 233 160 Q 233 162 232 163 Q 232 165 230 166 Q 234 169 234 173 Q 234 177 230 181 Q 225 184 216 189 L 180 205 Q 168 211 159 215 Q 150 219 144 221 Q 137 223 132 223 Q 126 224 120 224 Z M 120 188 Q 111 188 107 184 Q 102 181 102 175 Q 102 171 107 168 Q 111 166 120 166 Q 129 166 133 168 Q 138 171 138 175 Q 138 181 133 184 Q 129 188 120 188 Z M 88 144 Q 84 144 81 141 Q 78 137 78 133 Q 78 128 81 124 Q 84 121 88 121 Q 92 121 95 124 Q 98 128 98 133 Q 98 137 95 141 Q 92 144 88 144 Z M 190 183 L 168 192 Q 166 193 164 192 Q 163 190 163 188 Q 163 186 165 186 L 188 178 Q 191 177 192 180 Q 193 182 190 183 Z M 186 166 L 164 179 Q 162 181 160 180 Q 158 179 158 176 Q 158 174 161 173 L 183 162 Q 186 160 187 162 Q 189 164 186 166 Z M 63 85 Q 61 82 60 76 Q 59 71 59 65 Q 59 60 60 55 Q 61 50 63 46 Q 64 43 66 43 Q 69 43 73 47 Q 77 51 81 57 Q 85 63 87 69 Q 80 72 74 76 Q 68 80 63 85 Z M 152 144 Q 148 144 145 141 Q 142 137 142 133 Q 142 128 145 124 Q 148 121 152 121 Q 156 121 159 124 Q 162 128 162 133 Q 162 137 159 141 Q 156 144 152 144 Z M 177 85 Q 172 80 166 76 Q 160 72 153 69 Q 155 63 159 57 Q 163 51 167 47 Q 171 43 174 43 Q 176 43 177 46 Q 179 50 180 55 Q 181 60 181 65 Q 181 71 180 76 Q 179 82 177 85 Z"/><path id="picture-62" d="M 27 184 Q 31 164 37 147 Q 42 130 50 114 Q 59 99 70 83 Q 82 67 98 50 Q 114 32 136 11 Q 129 43 125 69 Q 122 96 122 121 Q 122 133 123 146 Q 124 158 125 172 Q 111 171 99 171 Q 81 171 64 174 Q 47 177 27 184 Z M 48 225 L 202 225 Q 204 225 205 224 L 209 217 L 28 203 Q 32 214 37 220 Q 42 225 48 225 Z M 202 234 L 48 234 Q 36 234 28 224 Q 20 213 17 193 L 223 209 L 212 228 Q 209 234 202 234 Z M 164 194 L 168 208 L 65 202 Q 67 194 70 189 Q 73 185 77 183 L 98 182 L 158 189 Q 163 190 164 194 Z M 115 198 Q 117 198 118 196 Q 119 195 119 193 Q 119 191 118 189 Q 117 188 115 188 Q 113 188 112 189 Q 110 191 110 193 Q 110 195 112 196 Q 113 198 115 198 Z M 135 200 Q 137 200 138 198 Q 139 197 139 195 Q 139 193 138 192 Q 137 190 135 190 Q 133 190 132 192 Q 130 193 130 195 Q 130 197 132 198 Q 133 200 135 200 Z M 153 201 Q 155 201 156 200 Q 157 199 157 197 Q 157 195 156 194 Q 155 193 153 193 Q 152 193 151 194 Q 149 195 149 197 Q 149 199 151 200 Q 152 201 153 201 Z M 39 172 Q 53 167 68 164 Q 83 162 99 162 Q 103 162 107 162 Q 111 162 115 162 Q 113 141 113 120 Q 113 99 115 79 Q 117 58 122 37 Q 103 56 90 72 Q 76 89 66 105 Q 56 121 50 137 Q 43 154 39 172 Z M 131 189 L 122 189 L 135 6 Q 135 6 136 6 Q 137 6 137 6 Q 140 6 143 7 L 131 189 Z M 204 171 L 128 173 L 128 164 L 191 163 L 136 25 L 140 12 L 204 171 Z"/><path id="picture-37" d="M 118 154 Q 81 154 58 148 Q 35 142 24 130 Q 13 117 13 96 Q 13 77 21 61 Q 29 45 44 32 Q 58 20 77 13 Q 96 6 118 6 Q 140 6 160 13 Q 180 20 195 33 Q 210 45 218 62 Q 227 78 227 96 Q 227 117 215 129 Q 204 142 180 148 Q 156 154 118 154 Z M 118 234 Q 91 234 77 226 Q 63 217 63 202 Q 63 198 64 192 Q 65 185 67 178 L 68 173 Q 69 169 70 165 Q 70 161 70 155 Q 71 150 71 141 L 79 142 Q 79 152 79 158 Q 79 164 78 168 Q 78 172 77 175 L 75 181 Q 74 187 73 193 Q 72 198 72 202 Q 72 213 84 219 Q 96 225 118 225 Q 140 225 152 219 Q 164 213 164 202 Q 164 198 163 193 Q 162 187 160 181 L 159 175 Q 158 172 157 168 Q 157 163 156 157 Q 156 151 156 142 L 165 140 Q 165 150 165 156 Q 165 162 166 166 Q 166 170 167 173 L 169 178 Q 171 185 172 192 Q 173 198 173 202 Q 173 217 159 226 Q 144 234 118 234 Z M 48 122 Q 61 122 68 113 Q 76 103 76 90 Q 76 80 71 73 Q 66 65 56 65 Q 47 65 41 70 Q 34 74 31 82 Q 27 89 27 98 Q 27 109 33 115 Q 39 122 48 122 Z M 53 54 Q 57 54 61 51 Q 66 48 69 44 Q 73 40 73 36 Q 73 34 70 32 Q 68 30 65 30 Q 60 30 56 32 Q 51 35 48 39 Q 45 43 45 47 Q 45 50 47 52 Q 50 54 53 54 Z M 125 135 Q 133 135 140 131 Q 147 127 152 120 Q 156 113 156 105 Q 156 96 152 89 Q 147 82 140 78 Q 133 74 125 74 Q 117 74 110 78 Q 103 82 98 89 Q 94 96 94 105 Q 94 113 98 120 Q 103 127 110 131 Q 117 135 125 135 Z M 115 55 Q 123 55 130 52 Q 137 50 141 45 Q 145 41 145 35 Q 145 29 141 25 Q 137 20 130 18 Q 123 15 115 15 Q 107 15 100 18 Q 94 20 90 25 Q 86 29 86 35 Q 86 41 90 45 Q 94 50 100 52 Q 107 55 115 55 Z M 200 120 Q 204 120 207 117 Q 209 114 209 110 Q 209 105 206 100 Q 202 96 198 96 Q 194 96 191 99 Q 188 102 188 106 Q 188 111 192 116 Q 196 120 200 120 Z M 183 84 Q 192 84 197 78 Q 202 72 202 65 Q 202 57 197 51 Q 193 44 186 40 Q 179 35 172 35 Q 163 35 158 41 Q 152 47 152 55 Q 152 63 157 69 Q 162 76 169 80 Q 176 84 183 84 Z"/><path id="picture-63" d="M 53 233 L 6 233 L 6 188 L 91 104 Q 87 93 87 80 Q 87 65 93 52 Q 99 38 109 28 Q 119 18 132 13 Q 146 7 161 7 Q 176 7 189 13 Q 202 18 213 28 Q 223 38 228 52 Q 234 65 234 80 Q 234 95 228 109 Q 223 122 213 132 Q 202 142 189 148 Q 176 153 161 153 Q 148 153 137 150 L 117 170 L 99 170 L 92 193 L 69 194 L 67 219 L 53 233 Z M 121 119 L 15 224 L 50 224 L 59 215 L 61 186 L 86 185 L 92 161 L 113 161 L 135 139 Q 147 145 161 145 Q 174 145 186 140 Q 197 135 206 126 Q 215 117 220 105 Q 225 94 225 80 Q 225 67 220 55 Q 215 43 206 35 Q 198 26 186 21 Q 174 16 161 16 Q 147 16 136 21 Q 124 26 115 35 Q 106 43 101 55 Q 96 67 96 80 Q 96 94 101 106 L 15 192 L 15 216 L 117 114 L 121 119 Z M 172 92 Q 165 92 160 89 Q 155 86 152 81 Q 148 76 148 69 Q 148 63 152 58 Q 155 53 160 49 Q 165 46 172 46 Q 178 46 183 49 Q 188 53 192 58 Q 195 63 195 69 Q 195 76 192 81 Q 189 86 183 89 Q 178 92 172 92 Z M 172 84 Q 178 84 182 80 Q 186 75 186 69 Q 186 63 182 59 Q 177 55 172 55 Q 166 55 161 59 Q 157 63 157 69 Q 157 75 161 80 Q 166 84 172 84 Z"/></defs>
   <rect class="body" x="112" y="10" width="396" height="312" rx="18"/>
   <rect class="glass" x="122" y="20" width="376" height="292" rx="10"/>
@@ -338,12 +334,17 @@ footer .tongues { margin-top: 0.75rem; }
   <rect class="glass" x="12" y="124" width="134" height="264" rx="19"/>
   <g transform="translate(22 199) scale(.4453)"><g transform="translate(0 0)"><rect class="tile" width="118" height="118" rx="20"/><use class="picture" href="#picture-5" transform="translate(23 23) scale(.3)"/></g><g transform="translate(128 0)"><rect class="tile" width="118" height="118" rx="20"/><use class="picture" href="#picture-62" transform="translate(23 23) scale(.3)"/></g><g transform="translate(0 128)"><rect class="tile" width="118" height="118" rx="20"/><use class="picture" href="#picture-37" transform="translate(23 23) scale(.3)"/></g><g transform="translate(128 128)"><rect class="tile" width="118" height="118" rx="20"/><use class="picture" href="#picture-63" transform="translate(23 23) scale(.3)"/></g></g>
 </svg>
+  <ul class="examples" role="list">
+    <li><h3>Do telemóvel para o computador</h3><p>Partilhe uma foto e escolha o seu computador. Fica guardada na pasta Homeflight, dentro de Transferências, ou na pasta que indicar.</p></li>
+    <li><h3>Para outra pessoa</h3><p>Convide-a com uma ligação ou um código, mesmo que esteja noutra casa. Terá de aceitar o seu primeiro envio; os seguintes chegam sem perguntar.</p></li>
+    <li><h3>Entre dois computadores</h3><p>Arraste ficheiros para o outro computador ou cole uma ligação. É grátis nos dois.</p></li>
+  </ul>
 </section>
 
 <div class="field">
 <section class="wrap why" aria-labelledby="why">
-  <h2 id="why">Porque não um chat ou uma nuvem?</h2>
-  <svg class="detour" viewBox="0 0 960 300" role="img" aria-label="Uma linha cinzenta vai do telemóvel ao computador passando por um chat, uma nuvem e uma transferência. Uma linha azul vai de um ao outro numa só curva.">
+  <h2 id="why">A diferença em relação a um chat ou a uma nuvem</h2>
+  <svg class="detour" viewBox="0 0 960 300" role="img" aria-label="Uma linha cinzenta vai do telemóvel ao computador passando por um chat, uma nuvem e uma transferência. Uma linha azul vai de um ao outro sem paragens.">
   <path class="round" d="M66 92C100 20 190 14 250 62S360 176 470 142S600 26 690 66S850 40 880 104"/>
   <g class="stop"><path d="M222 28h76q18 0 18 18v36q0 18-18 18h-46l-22 20v-20h-8q-18 0-18-18V46q0-18 18-18z"/></g>
   <path class="stop" d="M434 172a28 28 0 0 1 2-56a40 40 0 0 1 77-8a32 32 0 0 1 5 64z"/>
@@ -357,44 +358,31 @@ footer .tongues { margin-top: 0.75rem; }
   <g transform="translate(476 262) rotate(8) scale(.17) translate(-338 -536.5)"><polygon points="352,453 410,478 457,524 323,664 318,630 332,597 322,520" class="b2"/><polygon points="455,383 519,448.5 455.98,452 440,452.9 440,420" class="b4"/><polygon points="157,421.3 211,430 290,425 352,453 332,597 305,585 286,550.8" class="b3"/><polygon points="184.8,349.4 287.7,383.5 352,453 211,430.1" class="b1"/><polygon points="380,398.4 455,383 457,524 352,453" class="b1"/><polygon points="286,550.8 332,597 323,664 180.2,723.5" class="b1"/></g>
 </svg>
   <div>
-    <p>Pode enviar a foto para si por um chat. É grátis, já o tem e fica lá uma cópia. Mas depois, no computador, tem de a procurar, transferir e arrumar.</p>
-    <p>Com o Homeflight, não há nada a fazer no computador. A foto está junto dos seus ficheiros.</p>
-    <p>Entre um iPhone e um Mac que estejam perto, o AirDrop já funciona bem. O Homeflight também serve entre marcas diferentes e à distância.</p>
-    <p>Se uma nuvem já lhe põe as fotos numa pasta e isso lhe chega, talvez não precise do Homeflight.</p>
+    <p>Com um chat ou uma nuvem, normalmente é preciso procurar o ficheiro no outro aparelho e transferi-lo. O Homeflight guarda-o diretamente numa pasta do computador; no telemóvel, as fotos e os vídeos vão para a galeria.</p>
+    <p>Funciona entre aparelhos de marcas diferentes, na mesma rede ou à distância pela Internet. As fotos e os vídeos mantêm a resolução.</p>
   </div>
 </section>
 </div>
 
-<section class="wrap price" aria-labelledby="price">
-  <h2 id="price">O que se paga</h2>
-  <dl>
-    <div><dt>No computador</dt><dd>Grátis</dd></div>
-    <div><dt>No telemóvel</dt><dd>Custa 5 €, uma única vez</dd><dd class="small">O preço pode variar consoante o país.</dd></div>
-  </dl>
-  <div>
-    <p>Sem subscrição, sem anúncios e sem compras dentro da aplicação.</p>
-    <p>Se um amigo quiser a aplicação no telemóvel, também terá de a comprar.</p>
-  </div>
-</section>
-
 <section class="wrap split" aria-labelledby="privacy">
-  <h2 id="privacy">Só o outro aparelho pode abrir os seus envios</h2>
+  <h2 id="privacy">Privacidade e cifragem</h2>
   <div>
-    <p>Não há conta. Não lhe pedimos nome, e‑mail nem número de telefone.</p>
-    <p>O que envia é cifrado no seu aparelho. Se não houver caminho direto, passa, já cifrado, por um computador nosso, o relé. O relé não o consegue abrir nem guarda cópia. Mas vê endereços IP, tamanhos e horas.</p>
-    <p>Por precaução, a cifragem inclui também um método pensado para os computadores quânticos que possam vir a existir.</p>
-    <p>O motor, a aplicação de computador e o servidor são de código aberto. As aplicações de telemóvel, não. O Homeflight é novo e ainda ninguém de fora o auditou.</p>
+    <p>O Homeflight não tem contas: não lhe pedimos nome, e‑mail nem número de telefone.</p>
+    <p>O que envia é cifrado no seu aparelho e só o aparelho que o recebe o pode abrir. Se os dois aparelhos não conseguirem ligar-se diretamente, o envio passa, já cifrado, por um servidor nosso, o relé. O relé não o pode abrir nem guarda cópia, mas vê endereços IP, tamanhos e horas.</p>
+    <p>A cifragem inclui também um método concebido para resistir a ataques de computadores quânticos.</p>
+    <p>O motor, a aplicação de computador e o servidor são de código aberto. As aplicações de telemóvel não o são.</p>
     <p><a href="/pt/privacy/">Ler a página de privacidade</a></p>
   </div>
 </section>
 
 <section class="wrap split" aria-labelledby="limits">
-  <h2 id="limits">O que não faz</h2>
+  <h2 id="limits">Limites</h2>
   <ul role="list">
-    <li>Não funciona sozinho. O outro aparelho também precisa de ter o Homeflight.</li>
-    <li>Não é uma cópia de segurança. Envia o que escolher, e nós não guardamos cópia.</li>
-    <li>Não envia pastas inteiras.</li>
-    <li>Nem sempre leva um vídeo grande num só dia. Quando o envio passa pelo nosso relé, cabem cerca de 200 MB por dia para cada aparelho que recebe. O resto segue no dia seguinte, até sete dias.</li>
+    <li>O Homeflight também tem de estar instalado no outro aparelho.</li>
+    <li>Não é possível enviar pastas inteiras.</li>
+    <li>Quando um envio passa pelo relé, o limite é de cerca de 200 MB por dia para cada aparelho que recebe. O resto continua no dia seguinte. O que não chegar em sete dias expira.</li>
+    <li>Não é uma cópia de segurança: não guardamos cópia do que envia.</li>
+    <li>O Homeflight é novo e ainda não passou por uma auditoria de segurança externa.</li>
   </ul>
 </section>
 </main>
@@ -405,7 +393,6 @@ footer .tongues { margin-top: 0.75rem; }
   <path class="folder" d="M32 138q0-9 9-9h180q9 0 9 9v60q0 12-12 12H44q-12 0-12-12z"/>
   <g transform="translate(136 72) scale(.36) translate(-338 -536.5)"><polygon points="352,453 410,478 457,524 323,664 318,630 332,597 322,520" class="b2"/><polygon points="455,383 519,448.5 455.98,452 440,452.9 440,420" class="b4"/><polygon points="157,421.3 211,430 290,425 352,453 332,597 305,585 286,550.8" class="b3"/><polygon points="184.8,349.4 287.7,383.5 352,453 211,430.1" class="b1"/><polygon points="380,398.4 455,383 457,524 352,453" class="b1"/><polygon points="286,550.8 332,597 323,664 180.2,723.5" class="b1"/></g>
 </svg>
-    
     <p><a class="button" href="/pt/download/">Transferir para o computador</a></p>
     <nav aria-label="Rodapé">
       <a href="/pt/download/">Transferir</a>

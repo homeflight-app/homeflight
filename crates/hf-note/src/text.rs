@@ -46,8 +46,9 @@ fn is_tag(c: char) -> bool {
 /// The flags written with tags after a black flag: England, Scotland and Wales.
 const FLAGS: [&str; 3] = ["gbeng", "gbsct", "gbwls"];
 
-/// `word` without the tags that write none of [`FLAGS`].
-fn flags(word: &[char]) -> Vec<char> {
+/// `word` without the tags that write none of the three flags that take them.
+#[must_use]
+pub fn flags(word: &[char]) -> Vec<char> {
     let tags = |flag: &str| -> Vec<char> {
         let letters = flag.bytes().map(|b| 0xE0000 + u32::from(b));
         letters

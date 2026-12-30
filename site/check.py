@@ -26,7 +26,7 @@ PAGE_MAX = 100 * 1024
 # A page whose `draft` line is not empty is not for publishing yet.
 DRAFTS = ("privacy.draft", "terms.draft")
 SELLER_PAGES = ("privacy/index.html", "terms/index.html")
-MAY_BE_EMPTY = {"signature", "home.price_country", *DRAFTS}
+MAY_BE_EMPTY = {*DRAFTS}
 # The word of the texts is "dispositivo".
 REFUSED_WORDS = {"es": re.compile(r"\baparatos?\b", re.I)}
 WELL_KNOWN = ("assetlinks.json", "apple-app-site-association")
@@ -47,7 +47,7 @@ ACTIVE_RE = re.compile(r"<[^>]*\son\w+\s*=|javascript:|<\s*(?:form|iframe|base)\
 SECTION_RE = re.compile(r'<section lang="(\w\w)">(.*?)</section>', re.S)
 LANGUAGES = ["en", "es", "gl", "fr", "de", "pt", "it"]
 INVITATION_PAGES = {"i/index.html": "en", **{f"i/{lang}.html": lang for lang in LANGUAGES if lang != "en"}}
-# The amount is said by the stores and, once in each home page, by links.json.
+# The amount is said by the stores and, once in each download page, by links.json.
 AMOUNT_RE = re.compile(r"[€$£]|\b(?:EUR|USD|euros?|dollars?|dólares)\b|\d+[.,]\d{2}\b", re.I)
 # The page of an invitation does not even say whether there is a price.
 PRICE_RE = re.compile(
@@ -101,14 +101,14 @@ def check_invitation(errors, rel, text):
 
 
 def prices_said(errors, rel, text):
-    """The amounts of a page, but for the one that its home page says once."""
+    """The amounts of a page, but for the one that the download page says once."""
     if rel in INVITATION_PAGES:
         return PRICE_RE.findall(text)
-    folder, _, name = rel.rpartition("/")
-    lang = folder or "en"
-    if name == "index.html" and lang in LANGUAGES:
+    if rel.endswith("download/index.html"):
+        lang = rel.split("/")[0] if rel.count("/") == 2 else "en"
         links = json.loads((ROOT / "links.json").read_text(encoding="utf-8"))
-        said = {parts.price(build.read_languages()[lang], links, lang, is_open) for is_open in (True, False)}
+        shops = ("", links["app_store"])
+        said = {parts.price(build.read_languages()[lang], links | {"app_store": shop, "play": shop}, lang) for shop in shops}
         if sum(text.count(price) for price in said) != 1:
             errors.append(f"{rel}: wants the price of links.json once")
         for price in said:

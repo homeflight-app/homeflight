@@ -324,8 +324,9 @@ async fn it_still_waits_after_a_restart_and_a_new_card() {
     asked(&mut t).await;
     t.b.stop().await;
     t.b.start().await;
+    let first = t.peer("b").card;
     t.a.set_name("../renamed").await.unwrap();
-    eventually("no new card", || t.peer("b").name == "../renamed").await;
+    eventually("no new card", || t.peer("b").card != first).await;
     assert_eq!(received(&t.b, &id), WAITS);
     t.b.accept_first(&id, true).await.unwrap();
     until(&t.a, &id, delivered).await;

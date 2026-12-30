@@ -9,7 +9,7 @@ use hf_proto::control::Control;
 use hf_proto::envelope::manifest::{KIND_CONTROL, KIND_FILES, KIND_NOTE};
 
 use crate::api::Folder;
-use crate::partial::sanitise;
+use crate::partial::{sanitise, visible};
 use crate::state::{Device, State};
 
 /// The control types a person may always send: the answers, `card-update`, `revoked`, `guardians` and
@@ -72,9 +72,11 @@ pub(crate) fn people(state: &State, inbox: &Path) -> Vec<Person> {
         .collect()
 }
 
-/// The name of a person's directory in the inbox: the one kept, so that a new card moves nothing.
+/// The name of a person's directory in the inbox: the one kept, so that a new card moves nothing. 0.1.0 made some
+/// with what [`visible`] takes out now.
 fn inbox_dir(device: &Device) -> String {
-    let kept = Some(device.inbox_dir.as_str()).filter(|d| sanitise(d).as_deref() == Some(*d));
+    let kept = Some(device.inbox_dir.as_str());
+    let kept = kept.filter(|d| sanitise(d).is_some_and(|safe| safe == visible(d)));
     kept.map_or_else(
         || dir_name(&device.name, &device.identity, &[]),
         str::to_owned,
@@ -93,7 +95,7 @@ pub(crate) fn follow_labels(state: &mut State) -> bool {
         let named = |taken: &[&str]| dir_name(&device.label, &device.identity, taken);
         let (alone, before) = (named(&[]), inbox_dir(device));
         // Theirs already, also when another has the name alone.
-        if before == alone || before == named(&[&alone]) {
+        if [&alone, &named(&[&alone])].contains(&&visible(&before)) {
             continue;
         }
         let dir = named(&dirs_of_others(state, &device.identity));

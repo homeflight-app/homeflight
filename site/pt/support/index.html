@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Homeflight: ajuda</title>
-<meta name="description" content="Perguntas frequentes sobre o Homeflight e como nos escrever.">
+<meta name="description" content="Perguntas frequentes sobre o Homeflight e endereço de contacto.">
 <link rel="canonical" href="https://homeflight.app/pt/support/">
 <link rel="alternate" hreflang="en" href="https://homeflight.app/support/">
 <link rel="alternate" hreflang="es" href="https://homeflight.app/es/support/">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Homeflight">
 <meta property="og:title" content="Homeflight: ajuda">
-<meta property="og:description" content="Perguntas frequentes sobre o Homeflight e como nos escrever.">
+<meta property="og:description" content="Perguntas frequentes sobre o Homeflight e endereço de contacto.">
 <meta property="og:image" content="https://homeflight.app/img/pt/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -126,13 +126,13 @@ main:has(.title) section.wrap { margin-block: clamp(3rem, 5vw, 4.5rem); }
 }
 @media (max-width: 55.99em) { .split > h2 { margin-bottom: 1.25rem; } }
 section > div > :first-child { margin-top: 0; }
-.steps > h2, .why > h2, .price > h2 { font-size: min(clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem), 9vw); letter-spacing: -0.025em; }
+.steps > h2, .why > h2 { font-size: min(clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem), 9vw); letter-spacing: -0.025em; }
 .split > ul > li { padding: 1rem 0; border-top: 1px solid var(--line); }
 .split > ul > li:first-child { border: 0; padding-top: 0; }
 
 .steps ol { counter-reset: step; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; margin-top: 2.25rem; }
-.steps li { counter-increment: step; position: relative; padding-left: 3.25rem; }
-.steps li::before { content: counter(step); position: absolute; left: 0; top: -0.35rem; color: var(--sky); font-size: 2.4rem;
+.steps ol > li { counter-increment: step; position: relative; padding-left: 3.25rem; }
+.steps ol > li::before { content: counter(step); position: absolute; left: 0; top: -0.35rem; color: var(--sky); font-size: 2.4rem;
   font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
 .steps h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
 .steps p { margin-top: 0.4rem; }
@@ -144,16 +144,13 @@ section > div > :first-child { margin-top: 0; }
   .steps .pair { grid-area: 1 / 2 / 3; align-self: center; justify-self: end; margin: 0; }
   .steps .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+.examples { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 3rem; margin-top: 3.5rem; }
+.examples > li { border-top: 3px solid var(--sky); padding-top: 1rem; }
+@media (min-width: 56em) { .examples { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .field { background: var(--card); padding-block: 1px; }
 .detour { display: block; width: 100%; height: auto; margin: 1.5rem 0 2rem; }
 @media (min-width: 56em) { .why > div { columns: 2; column-gap: 4rem; } .why p { break-inside: avoid; margin: 0 0 1rem; } }
-
-.price dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 4rem; margin: 2rem 0; }
-.price dl > div { border-top: 3px solid var(--sky); padding-top: 1rem; }
-.price dt { font-size: 1rem; }
-.price dd { color: var(--ink); font-size: min(clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem), 9vw); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; text-wrap: balance; }
-@media (min-width: 48em) { .price dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .icon { width: 36px; height: 36px; margin: -0.1rem 0; flex: none; fill: none; stroke: var(--sky); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 h2:has(.icon) { display: flex; align-items: flex-start; gap: 0.75rem; align-self: start; }
@@ -186,7 +183,6 @@ main details > summary { display: inline-flex; align-items: center; min-height: 
 
 footer { text-align: center; padding-block: clamp(3rem, 7vw, 5rem) 2rem; }
 .landed { display: block; width: min(16rem, 70vw); height: auto; margin: 0 auto; }
-.signature { font-size: min(clamp(1.9rem, 1.4rem + 2vw, 2.9rem), 9vw); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-top: 1.5rem; }
 footer .button { margin-top: 1rem; }
 footer nav { justify-content: center; margin-top: 2.25rem; }
 footer nav a { max-width: 100%; justify-content: center; overflow-wrap: anywhere; }
@@ -294,8 +290,8 @@ footer .tongues { margin-top: 0.75rem; }
 <div class="band">
   <div class="wrap title">
     <h1>Ajuda</h1>
-    <p class="lead">As dúvidas mais comuns. Se a sua não estiver aqui, escreva-nos.</p>
-    <nav class="jump" aria-label="Nesta página"><a href="#part-1">Juntar dois aparelhos</a> <a href="#part-2">Enviar e receber</a> <a href="#part-3">Outras dúvidas</a> <a href="#contact">Escreva-nos</a></nav>
+    <p class="lead">Perguntas frequentes. Se não encontrar a resposta, escreva-nos.</p>
+    <nav class="jump" aria-label="Nesta página"><a href="#part-1">Juntar dois aparelhos</a> <a href="#part-2">Enviar e receber</a> <a href="#part-3">Outras perguntas</a> <a href="#contact">Contacto</a></nav>
   </div>
 </div>
 
@@ -303,58 +299,58 @@ footer .tongues { margin-top: 0.75rem; }
   <h2 id="part-1">Juntar dois aparelhos</h2>
   <div>
     <h3 id="part-1-1">Como junto dois computadores?</h3>
-    <p>Num, adicione um destino e escolha mostrar um código: por baixo aparecem uns números. No outro, adicione um destino e escreva esses números.</p>
-    <h3 id="part-1-2">O meu telemóvel não consegue ler o código</h3>
-    <p>Use os nove números que estão por baixo do código. No telemóvel, escolha escrever os números em vez de ler o código.</p>
-    <h3 id="part-1-3">Os quatro desenhos não são iguais</h3>
-    <p>Responda «Não» e comece de novo com outro código. Se não coincidirem, não continue.</p>
+    <p>Abra o Homeflight nos dois e escolha «Meu»; se já tiver outros aparelhos, escolha primeiro «Adicionar». Num, mostre um código. No outro, escreva os nove números que aparecem por baixo.</p>
+    <h3 id="part-1-2">O telemóvel não consegue ler o código</h3>
+    <p>Use os nove números que aparecem por baixo. No telemóvel, escolha a opção de escrever os números.</p>
+    <h3 id="part-1-3">Os quatro desenhos não coincidem</h3>
+    <p>Responda «Não» e comece de novo com outro código. Os desenhos servem para detetar se alguém está a intercetar a ligação.</p>
     <h3 id="part-1-4">Como adiciono alguém que está longe?</h3>
-    <p>Adicione um destino, escolha «Convidar outra pessoa» e mande-lhe a ligação. Serve uma vez e durante 24 horas. Essa pessoa precisa de ter o Homeflight no aparelho dela.</p>
+    <p>Escolha «Adicionar» e «De outra pessoa», e envie-lhe a ligação de convite. Serve uma vez e expira ao fim de 24 horas. Essa pessoa também precisa do Homeflight.</p>
   </div>
 </section>
 
 <section class="wrap split" aria-labelledby="part-2">
   <h2 id="part-2">Enviar e receber</h2>
   <div>
-    <h3 id="part-2-1">O Homeflight não aparece quando toco em Partilhar</h3>
-    <p>Abra o Homeflight uma vez. Depois, em Partilhar, deslize a fila de aplicações até ao fim. Num iPhone, toque em «Mais» e escolha-o aí.</p>
+    <h3 id="part-2-1">O Homeflight não aparece no menu Partilhar</h3>
+    <p>Abra o Homeflight pelo menos uma vez. Depois, no menu Partilhar, deslize a fila de aplicações até ao fim. Num iPhone, toque em «Mais» e escolha-o na lista.</p>
     <h3 id="part-2-2">Onde está o que recebi?</h3>
-    <p>No computador, na pasta Homeflight, dentro de Transferências, se não tiver escolhido outra nas Definições.</p>
-    <p>No telemóvel, as fotos e os vídeos estão na galeria. O resto está na pasta Homeflight: em Ficheiros num iPhone, em Transferências no Android.</p>
-    <h3 id="part-2-3">Diz que está «À espera»</h3>
-    <p>O outro aparelho está desligado ou não tem Internet. Ligue-o e abra lá o Homeflight. O envio espera até sete dias; depois, será preciso enviar de novo.</p>
-    <p>Espera no aparelho que envia, ou noutro computador seu que fique ligado. Até chegar, não o desligue. Talvez tenha de tocar numa notificação no telemóvel para terminar.</p>
+    <p>No computador, na pasta Homeflight, dentro de Transferências, a não ser que tenha escolhido outra nas Definições.</p>
+    <p>No telemóvel, as fotos e os vídeos estão na galeria. Os outros ficheiros estão na pasta Homeflight: em Ficheiros num iPhone, em Transferências no Android.</p>
+    <h3 id="part-2-3">Um envio aparece como «À espera»</h3>
+    <p>O outro aparelho está desligado ou sem ligação. Ligue-o e abra lá o Homeflight. O envio espera até sete dias; depois expira e é preciso repeti-lo.</p>
+    <p>Entretanto, fica guardado no aparelho que o envia ou noutro computador seu que esteja ligado. Não o desligue até o envio chegar. Pode ter de tocar numa notificação no telemóvel para terminar.</p>
     <h3 id="part-2-4">Porque tenho de tocar numa notificação?</h3>
-    <p>O iPhone deixa que uma aplicação fechada receba muito pouco: algumas fotos, não um vídeo. Toque na notificação e o resto chega.</p>
+    <p>Num iPhone, uma aplicação fechada só pode receber envios pequenos, como algumas fotos. Se o envio for maior, por exemplo um vídeo, toque na notificação para receber o resto.</p>
     <h3 id="part-2-5">O que é o relé?</h3>
-    <p>Um computador nosso. Se dois aparelhos não tiverem caminho direto, o envio passa por ele, já cifrado. Não o consegue abrir nem guarda cópia. Leva cerca de 200 MB por dia para cada aparelho que recebe.</p>
+    <p>É um servidor nosso. Se dois aparelhos não conseguirem ligar-se diretamente, o envio passa por ele, já cifrado. O relé não o pode abrir nem guarda cópia. Aceita cerca de 200 MB por dia para cada aparelho que recebe.</p>
     <h3 id="part-2-6">Atingi o limite de hoje</h3>
-    <p>É o limite do nosso relé, que se usa quando não há caminho direto. Experimente com os dois aparelhos na mesma rede Wi‑Fi, ou deixe estar: o resto segue amanhã, por partes se for muito grande. O que não chegar em sete dias expira.</p>
+    <p>O limite só se aplica aos envios que passam pelo relé. Experimente ligar os dois aparelhos à mesma rede Wi‑Fi. Se não for possível, o resto continua no dia seguinte, por partes se for muito grande. O que não chegar em sete dias expira.</p>
     <h3 id="part-2-7">As fotos e os vídeos chegam tal como estão?</h3>
-    <p>Nunca são reduzidos. Para o Windows, as fotos do iPhone vão em JPEG, para que se possam abrir; uma foto muito grande pode ir no formato original.</p>
-    <p>O Windows 10 não reproduz os vídeos HEVC do iPhone. Use um leitor que os aceite ou, para os novos, escolha no iPhone Definições, Câmara, Formatos, «Mais compatível».</p>
+    <p>Mantêm sempre a resolução. As fotos do iPhone são enviadas para o Windows em JPEG, para que se possam abrir; uma foto muito grande pode ir no formato original.</p>
+    <p>O Windows 10 não reproduz os vídeos HEVC do iPhone. Use um leitor compatível ou, para os próximos vídeos, escolha no iPhone Definições, Câmara, Formatos, «Mais compatível».</p>
   </div>
 </section>
 
 <section class="wrap split" aria-labelledby="part-3">
-  <h2 id="part-3">Outras dúvidas</h2>
+  <h2 id="part-3">Outras perguntas</h2>
   <div>
-    <h3 id="part-3-1">O Windows não me deixa abri-lo</h3>
-    <p>O instalador para Windows ainda não está assinado. Os passos estão em <a href="/pt/download/">Transferir</a>, por baixo do seu botão.</p>
-    <h3 id="part-3-2">O meu amigo tem de o comprar?</h3>
-    <p>No telemóvel, sim, uma vez. No computador, não.</p>
+    <h3 id="part-3-1">O Windows ou o macOS mostra um aviso ao abrir o Homeflight</h3>
+    <p>Na página <a href="/pt/download/">Transferir</a>, por baixo do botão do seu sistema, explica-se como continuar.</p>
+    <h3 id="part-3-2">É preciso pagar nos dois aparelhos?</h3>
+    <p>No computador, o Homeflight é grátis. Num telemóvel ou num tablet é preciso comprar a aplicação, mesmo que o aparelho seja de outra pessoa. Paga-se uma vez.</p>
     <h3 id="part-3-3">Perdi um aparelho</h3>
-    <p>Remova-o no Homeflight em cada um dos seus outros aparelhos. Deixam de lhe enviar e de receber dele. O que já tinha recebido continua lá.</p>
+    <p>Remova-o do Homeflight em cada um dos seus outros aparelhos. Deixarão de lhe enviar ficheiros e de os receber dele. O que já tinha recebido continua nesse aparelho.</p>
     <h3 id="part-3-4">Guardam uma cópia do que envio?</h3>
-    <p>Não. Se apagar um ficheiro nos dois aparelhos, não lho podemos devolver.</p>
+    <p>Não. Se apagar um ficheiro dos dois aparelhos, não o podemos recuperar.</p>
   </div>
 </section>
 
 <section class="wrap split" aria-labelledby="contact">
-  <h2 id="contact">Escreva-nos</h2>
+  <h2 id="contact">Contacto</h2>
   <div>
     <p><a href="mailto:toxolabs@protonmail.com">toxolabs@protonmail.com</a></p>
-    <p>Diga-nos que aparelhos usa e o que vê no ecrã. Não nos mande uma ligação de convite nem os números dela.</p>
+    <p>Indique que aparelhos usa e o que aparece no ecrã. Não inclua ligações de convite nem os números delas.</p>
   </div>
 </section>
 </main>
@@ -365,7 +361,6 @@ footer .tongues { margin-top: 0.75rem; }
   <path class="folder" d="M32 138q0-9 9-9h180q9 0 9 9v60q0 12-12 12H44q-12 0-12-12z"/>
   <g transform="translate(136 72) scale(.36) translate(-338 -536.5)"><polygon points="352,453 410,478 457,524 323,664 318,630 332,597 322,520" class="b2"/><polygon points="455,383 519,448.5 455.98,452 440,452.9 440,420" class="b4"/><polygon points="157,421.3 211,430 290,425 352,453 332,597 305,585 286,550.8" class="b3"/><polygon points="184.8,349.4 287.7,383.5 352,453 211,430.1" class="b1"/><polygon points="380,398.4 455,383 457,524 352,453" class="b1"/><polygon points="286,550.8 332,597 323,664 180.2,723.5" class="b1"/></g>
 </svg>
-    
     
     <nav aria-label="Rodapé">
       <a href="/pt/download/">Transferir</a>

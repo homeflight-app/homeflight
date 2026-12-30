@@ -25,10 +25,12 @@ use crate::pipe;
 use crate::push::ask::{self, Asked};
 use crate::renew;
 use crate::report::Report;
-use crate::route::{self, Patience, Route, SendPlan};
+use crate::route::{Patience, Route, SendPlan};
 use crate::service::links::{Links, Own};
 use crate::source_file::FileSource;
 use crate::state::{self, Home, State, Store};
+
+mod spent;
 
 /// The three ways to send files.
 #[derive(Debug, Clone, Copy)]
@@ -108,8 +110,7 @@ pub async fn send(home: &Home, report: &dyn Report, request: SendRequest) -> Res
     };
     let (transfer, mut spool) = seal(home, &state, &peer, folder, &files, now, &watch)?;
     let plan = plan(patience, &own);
-    let route =
-        route::push_transfer(&via, &state, &peer, transfer, &mut spool, report, plan).await?;
+    let route = spent::push(&via, &state, &peer, transfer, &mut spool, report, plan).await?;
     own.close().await;
     done(spool, report, &peer.name, route);
     Ok(())
@@ -241,8 +242,7 @@ async fn resume_send(
     let peer = peer::find(&state, spool.device(), now)?;
     let own = Own::open(&state, *via).await?;
     let plan = plan(patience, &own);
-    let route =
-        route::push_transfer(via, &state, &peer, transfer, &mut spool, report, plan).await?;
+    let route = spent::push(via, &state, &peer, transfer, &mut spool, report, plan).await?;
     own.close().await;
     done(spool, report, &peer.name, route);
     Ok(())

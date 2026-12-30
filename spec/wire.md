@@ -191,6 +191,8 @@ Rules:
 3. (reserved)
 4. Version 1 keeps the iroh node id for the life of the identity. A device MUST accept connections from a peer's node
    id in its newest card, and from the previous node id for 48 hours after it learnt the newer card.
+5. Key 3 of a newer card renames an own device where it is shown. A person's device MUST go on being shown under the
+   name it had when the user paired with it, or the one the user gave it: a new one could be that of someone else.
 
 ### 3.4 (reserved)
 
@@ -278,7 +280,7 @@ prekey is not rotated, as the removed device only had its public half.
      a `wake-notice` of a random transfer id, 0 files, 0 bytes and key 5 = 2, and then put `token-rotate` in the
      pipe. It wakes at most 4 times until the person has used a new token, however many rotations that takes, at
      least 10 minutes, 1 hour and 24 hours apart. It does not wake a phone or tablet whose `platform` is 4 or 5
-     (iOS, iPadOS): the notification extension there takes only files of the transfer its notice names, so
+     (iOS, iPadOS): the notification extension there takes only the transfer its notice names, so
      `token-rotate` reaches it only while the app is open.
    - The token before: the sender stops registering a replaced token at once, so a person who was away finds it absent at
      the relay until `token-rotate` reaches them, and once the wake tokens they hold are over their sends wait for

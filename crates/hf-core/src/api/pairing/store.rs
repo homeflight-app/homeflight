@@ -5,6 +5,7 @@ use hf_pairing::{Outcome, Relation};
 use super::{Core, Event};
 use crate::api::ending::keep_replaced;
 use crate::error::Error;
+use crate::names;
 use crate::relations;
 use crate::service::pending;
 use crate::state::{self, Device, PairKind, Store};
@@ -110,7 +111,7 @@ fn device_from(outcome: &Outcome, stored: &Stored) -> Device {
             Relation::Person => PairKind::Person,
         },
         grant: stored.grant.clone(),
-        name: peer.card.name.clone(),
+        name: names::shown(&peer.card.name),
         label: stored.label.clone(),
         platform: peer.card.platform,
         card: hex::encode(peer.card.signed().encode()),

@@ -23,11 +23,13 @@ fuzz_target!(|name: &str| {
         assert!(!out.chars().any(char::is_control));
         let invisible = |c| {
             matches!(c,
-                '\u{ad}' | '\u{61c}' | '\u{180e}' | '\u{200b}' | '\u{200e}' | '\u{200f}'
+                '\u{ad}' | '\u{34f}' | '\u{61c}' | '\u{180e}' | '\u{200b}' | '\u{200e}' | '\u{200f}'
                 | '\u{2028}'..='\u{202e}' | '\u{2060}'..='\u{206f}' | '\u{feff}'
                 | '\u{fff9}'..='\u{fffb}')
         };
         assert!(!out.chars().any(invisible));
+        assert!(!out.contains("  "));
+        assert!(!out.rsplit_once('.').is_some_and(|(_, end)| end.contains(['{', '}'])));
         assert!(!reserved(&out));
         assert_eq!(sanitise(&out).as_deref(), Some(out.as_str()));
     }

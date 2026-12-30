@@ -1,7 +1,6 @@
 {
   "language": "Galego",
   "skip": "Ir ao contido",
-  "signature": "Todo voa á casa.",
 
   "nav.label": "Principal",
   "nav.foot_label": "Pé de páxina",
@@ -14,70 +13,63 @@
   "nav.terms": "Condicións",
   "nav.source": "Código fonte",
 
-  "home.title": "Homeflight: fotos e ficheiros ao ordenador",
-  "home.description": "Envía fotos e ficheiros aos teus aparellos e aos da túa xente, sen chats nin nubes. iPhone, iPad, Android, Windows, Mac e Linux.",
+  "home.title": "Homeflight: envía fotos e ficheiros entre aparellos",
+  "home.description": "Envía fotos e ficheiros aos teus aparellos e a outras persoas, sen usar un chat nin unha nube. Para iPhone, iPad, Android, Windows, Mac e Linux.",
   "home.headline_1": "Compartir.",
   "home.headline_2": "E xa está.",
-  "home.lead": "Envía fotos e ficheiros aos teus aparellos e aos da túa xente, sen chats nin nubes.",
+  "home.lead": "Envía fotos e ficheiros aos teus aparellos e a outras persoas, sen usar un chat nin unha nube.",
   "home.button": "Descargar para o ordenador",
-  "home.facts": "iPhone, iPad, Android, Windows, Mac e Linux. De balde no ordenador. Sen conta.",
-  "home.touch": "Estás no teléfono? Abre homeflight.app no teu ordenador.",
-  "home.phones": "Para o teléfono:",
-  "phones.not_yet": "A aplicación do teléfono aínda non está nas tendas. Xa podes usar Homeflight entre dous ordenadores.",
-  "home.flight_label": "Unha foto vai nun só voo do teléfono ao seu cartafol do ordenador.",
-  "home.steps": "Como se empeza",
-  "home.step1": "Instálao no ordenador",
-  "home.step1_text": "Windows, Mac ou Linux. Abre Homeflight e verás un código.",
-  "home.step1_shot": "Homeflight nun ordenador, co código á vista",
-  "home.step2": "Apunta co teléfono ao código",
-  "home.step2_text": "Abre Homeflight no teléfono e escanea o código. Se nas dúas pantallas saen os mesmos catro debuxos, di que si no ordenador. Faise unha soa vez.",
-  "home.step2_shot": "Un teléfono que apunta ao código do ordenador",
-  "home.step3": "Toca Compartir nunha foto",
-  "home.step3_text": "Escolle Homeflight e o teu ordenador. A foto chega ao seu cartafol.",
-  "home.step3_shot": "O menú Compartir do teléfono, aberto nunha foto",
-  "home.pictures_label": "Debuxo dun ordenador e un teléfono cos mesmos catro debuxos na pantalla: un raposo, un veleiro, un cogomelo e unha chave.",
-  "home.why": "Por que non un chat ou unha nube?",
-  "home.detour_label": "Unha liña gris vai do teléfono ao ordenador pasando por un chat, unha nube e unha descarga. Unha liña azul vai dun ao outro nunha soa curva.",
+  "home.facts": "Para iPhone, iPad, Android, Windows, Mac e Linux. De balde no ordenador. Sen conta.",
+  "home.touch": "Para instalalo nun ordenador, abre nel homeflight.app.",
+  "home.phones": "Para o teléfono ou a tableta:",
+  "phones.not_yet": "As aplicacións de iPhone, iPad e Android aínda non están nas tendas. Homeflight xa funciona entre ordenadores.",
+  "home.flight_label": "Un paxaro leva unha foto do teléfono a un cartafol do ordenador.",
+  "home.steps": "Como funciona",
+  "home.step1": "Instálao nos dous aparellos",
+  "home.step1_text": "Teléfono, tableta ou ordenador, en calquera combinación.",
+  "home.step1_shot": "Homeflight aberto en dous aparellos",
+  "home.step2": "Úneos unha soa vez",
+  "home.step2_text": "Un aparello amosa un código; no outro, escanéao ou escríbeo. Se nas dúas pantallas saen os mesmos catro debuxos, confírmao.",
+  "home.step2_shot": "Un aparello amosa o código e o outro escanéao",
+  "home.step3": "Comparte e escolle o destino",
+  "home.step3_text": "No teléfono, toca Compartir e escolle Homeflight. No ordenador, arrastra o ficheiro ata o destino. Un ordenador recíbeo e gárdao só; un teléfono pode pedirche que toques unha notificación.",
+  "home.step3_shot": "A lista de destinos de Homeflight",
+  "home.pictures_label": "Un ordenador e un teléfono amosan os mesmos catro debuxos: un raposo, un veleiro, un cogomelo e unha chave.",
+  "home.examples": [
+    {"title": "Do teléfono ao ordenador", "text": "Comparte unha foto e escolle o teu ordenador. Gárdase no cartafol Homeflight, dentro de Descargas, ou no que ti indiques."},
+    {"title": "A outra persoa", "text": "Convídaa cunha ligazón ou cun código, aínda que estea noutra casa. Terá que aceptar o teu primeiro envío; os seguintes chegan sen preguntar."},
+    {"title": "Entre dous ordenadores", "text": "Arrastra ficheiros ata o outro ordenador ou pega unha ligazón. É de balde nos dous."}
+  ],
+  "home.why": "En que se diferencia dun chat ou dunha nube",
+  "home.detour_label": "Unha liña gris vai do teléfono ao ordenador pasando por un chat, unha nube e unha descarga. Unha liña azul vai dun ao outro sen paradas.",
   "home.why_text": [
-    "Podes enviarche a foto por un chat. É de balde, xa o tes e garda unha copia. Pero despois, no ordenador, tes que buscala, descargala e poñela no seu sitio.",
-    "Con Homeflight, no ordenador non hai que facer nada. A foto está cos teus ficheiros.",
-    "Entre un iPhone e un Mac que están preto, AirDrop xa vai ben. Homeflight serve tamén entre marcas distintas e a distancia.",
-    "Se unha nube xa che deixa as fotos nun cartafol e estás a gusto con ela, pode que isto non che faga falta."
+    "Cun chat ou cunha nube, normalmente hai que buscar o ficheiro no outro aparello e descargalo. Homeflight gárdao directamente nun cartafol do ordenador; no teléfono, as fotos e os vídeos van á galería.",
+    "Funciona entre aparellos de distintas marcas, na mesma rede ou a distancia por Internet. As fotos e os vídeos conservan a súa resolución."
   ],
-  "home.limits": "O que non fai",
+  "home.limits": "Límites",
   "home.limits_list": [
-    "Non funciona só. O outro aparello tamén precisa Homeflight.",
-    "Non é unha copia de seguranza. Envía o que ti escolles, e nós non gardamos copia.",
-    "Non envía cartafoles enteiros.",
-    "Non sempre leva un vídeo grande nun día. Cando o envío pasa polo noso relé, caben uns 200 MB ao día para cada aparello que recibe. O resto segue ao día seguinte, ata sete días."
+    "Homeflight ten que estar instalado tamén no outro aparello.",
+    "Non se poden enviar cartafoles enteiros.",
+    "Cando un envío pasa polo relé, o límite é duns 200 MB ao día por cada aparello que recibe. O resto continúa ao día seguinte. O que non chega en sete días caduca.",
+    "Non é unha copia de seguranza: non gardamos copia do que envías.",
+    "Homeflight é novo e aínda non pasou unha auditoría de seguranza externa."
   ],
-  "home.privacy": "Só o abre o outro aparello",
+  "home.privacy": "Privacidade e cifrado",
   "home.privacy_text": [
-    "Non hai conta. Non che pedimos nome, correo nin teléfono.",
-    "O que envías cífrase no teu aparello. Se non hai camiño directo, pasa xa cifrado por un ordenador noso, o relé. Non pode abrilo nin garda copia. Si ve enderezos IP, tamaños e horas.",
-    "Como precaución, o cifrado inclúe tamén un método pensado para os ordenadores cuánticos que poidan vir.",
-    "O motor, a aplicación de ordenador e o servidor son de código aberto. As aplicacións de teléfono, non. Homeflight é novo e ninguén de fóra o auditou aínda."
+    "Homeflight non ten contas: non che pedimos nome, correo nin teléfono.",
+    "O que envías cífrase no teu aparello e só o pode abrir o aparello que o recibe. Se os dous aparellos non poden conectarse directamente, o envío pasa, xa cifrado, por un servidor noso, o relé. O relé non pode abrilo nin garda copia, pero si ve enderezos IP, tamaños e horas.",
+    "O cifrado inclúe tamén un método deseñado para resistir ataques de ordenadores cuánticos.",
+    "O motor, a aplicación de ordenador e o servidor son de código aberto. As aplicacións de teléfono non o son."
   ],
   "home.privacy_more": "Ler a páxina de privacidade",
-  "home.price": "Que se paga",
-  "home.price_computer_on": "No ordenador",
-  "home.price_computer": "De balde",
-  "home.price_phone_on": "No teléfono",
-  "home.price_phone_later": "Custará {price}, unha soa vez",
-  "home.price_phone": "Custa {price}, unha soa vez",
-  "home.price_country": "",
-  "home.price_text": [
-    "Sen subscrición, sen anuncios e sen nada que mercar dentro.",
-    "Se alguén da túa xente quere a aplicación no seu teléfono, tamén terá que mercala."
-  ],
 
   "download.title": "Descargar Homeflight",
-  "download.description": "Homeflight para Windows, Mac, Linux, iPhone, iPad e Android.",
+  "download.description": "Descarga Homeflight para Windows, Mac e Linux, e información sobre as aplicacións de iPhone, iPad e Android.",
   "download.h1": "Descargar",
-  "download.lead": "Empeza polo ordenador. Aí é de balde.",
-  "download.windows": "Windows 10 ou 11, de 64 bits. Abre o ficheiro e segue os pasos.",
+  "download.lead": "De balde para Windows, Mac e Linux.",
+  "download.windows": "Windows 10 ou 11, de 64 bits. Abre o ficheiro e segue os pasos do instalador.",
   "download.windows_button": "Descargar para Windows",
-  "download.windows_unsigned": "Windows amosará unha advertencia, porque aínda non asinamos o instalador e non sabe quen o fixo. Se o descargaches desta páxina:",
+  "download.windows_unsigned": "O instalador aínda non está asinado e Windows amosará unha advertencia ao abrilo. Se o descargaches desta páxina, podes continuar así:",
   "download.windows_steps": [
     "Abre o ficheiro.",
     "Escolle «Máis información».",
@@ -85,56 +77,56 @@
   ],
   "download.mac": "macOS 13 ou posterior, con chip de Apple ou Intel. Abre o ficheiro e arrastra Homeflight a Aplicacións.",
   "download.mac_button": "Descargar para Mac",
-  "download.mac_unsigned": "macOS non o abrirá a primeira vez, porque aínda non o asinamos con Apple e non sabe quen o fixo. Se o descargaches desta páxina:",
+  "download.mac_signed": "A aplicación está asinada e foi notarizada por Apple. A primeira vez que a abras, macOS pedirache que o confirmes.",
+  "download.mac_unsigned": "A aplicación aínda non está asinada con Apple e macOS non a abrirá a primeira vez. Se a descargaches desta páxina, podes continuar así:",
   "download.mac_steps": [
     "Abre Homeflight e pecha a mensaxe.",
     "Co Mac en castelán, abre Ajustes del Sistema e entra en Privacidad y seguridad.",
     "Baixa e escolle «Abrir igualmente»."
   ],
-  "download.unsigned_wait": "Se prefires agardar polo asinado, entendémolo.",
   "download.linux": "De 64 bits (x86-64). Escolle o ficheiro do teu sistema.",
   "download.phones": "Teléfonos e tabletas",
-  "download.phones_text": "A aplicación do teléfono págase unha vez, na súa propia tenda.",
-  "download.no_shops": "Aínda non está nas tendas.",
+  "download.phones_price_later": "Custarán {price} nun só pagamento, sen subscrición, anuncios nin compras dentro da aplicación. O prezo pode variar segundo o país.",
+  "download.phones_price": "A aplicación custa {price} nun só pagamento, sen subscrición, anuncios nin compras dentro dela. O prezo pode variar segundo o país.",
   "download.check": "Comprobar o ficheiro",
-  "download.check_text": "Se queres, compara o SHA-256 do que descargaches co desta páxina. Teñen que ser iguais, letra por letra.",
-  "download.source_text": "Tamén podes ler o código do motor, da aplicación de ordenador e do servidor.",
+  "download.check_text": "Para comprobar a descarga, compara o seu SHA-256 co desta páxina. Teñen que ser idénticos.",
+  "download.source_text": "O código do motor, da aplicación de ordenador e do servidor é público:",
 
   "support.title": "Homeflight: axuda",
-  "support.description": "Preguntas frecuentes sobre Homeflight e como escribirnos.",
+  "support.description": "Preguntas frecuentes sobre Homeflight e enderezo de contacto.",
   "support.h1": "Axuda",
-  "support.lead": "As dúbidas máis habituais. Se a túa non está, escríbenos.",
+  "support.lead": "Preguntas frecuentes. Se non atopas a resposta, escríbenos.",
   "support.sections": [
     { "heading": "Unir dous aparellos", "items": [
-      {"title": "Como uno dous ordenadores?", "text": ["Nun, engade un destino e escolle que amose un código: debaixo saen uns números. No outro, engade un destino e escribe eses números."]},
-      {"title": "O meu teléfono non pode escanear o código", "text": ["Usa os nove números que hai debaixo do código. No teléfono, escolle escribir os números en vez de escanear."]},
-      {"title": "Os catro debuxos non son iguais", "text": ["Responde «Non» e empeza outra vez cun código novo. Se non coinciden, non sigas."]},
-      {"title": "Como engado a alguén que está lonxe?", "text": ["Engade un destino, escolle «Convidar outra persoa» e mándalle a ligazón. Serve unha vez e durante 24 horas. Precisa Homeflight no seu aparello."]}
+      {"title": "Como uno dous ordenadores?", "text": ["Abre Homeflight nos dous e escolle «Meu»; se xa tes outros aparellos, escolle antes «Engadir». Nun, amosa un código. No outro, escribe os nove números que aparecen debaixo."]},
+      {"title": "O teléfono non pode escanear o código", "text": ["Usa os nove números que aparecen debaixo. No teléfono, escolle a opción de escribir os números."]},
+      {"title": "Os catro debuxos non coinciden", "text": ["Responde «Non» e empeza outra vez cun código novo. Os debuxos serven para detectar se alguén está interceptando a conexión."]},
+      {"title": "Como engado a alguén que está lonxe?", "text": ["Escolle «Engadir» e «Doutra persoa», e envíalle a ligazón de convite. Serve unha vez e caduca ás 24 horas. Esa persoa tamén precisa Homeflight."]}
     ] },
     { "heading": "Enviar e recibir", "items": [
-      {"title": "Homeflight non sae ao tocar Compartir", "text": ["Abre Homeflight unha vez. Despois, en Compartir, despraza a fila de aplicacións ata o final. Nun iPhone, toca «Más» e escólleo alí."]},
-      {"title": "Onde está o que recibín?", "text": ["No ordenador, no cartafol Homeflight, dentro de Descargas, se non escolliches outro en Axustes.", "No teléfono, as fotos e os vídeos están na galería. O demais, no cartafol Homeflight: en Ficheiros nun iPhone (Archivos, se o tes en castelán), en Descargas en Android."]},
-      {"title": "Di que está agardando", "text": ["O outro aparello está apagado ou non ten Internet. Acéndeo e abre alí Homeflight. O envío agarda ata sete días; despois haberá que envialo outra vez.", "Agarda no aparello que o envía, ou noutro ordenador teu que deixes aceso. Ata que chegue, non o apagues. Quizais teñas que tocar unha notificación no teu teléfono para rematalo."]},
-      {"title": "Por que teño que tocar unha notificación?", "text": ["O iPhone deixa que unha aplicación pechada reciba moi pouco: unhas fotos, non un vídeo. Toca a notificación e chegará o resto."]},
-      {"title": "Que é o relé?", "text": ["Un ordenador noso. Se dous aparellos non teñen camiño directo, o envío pasa por el, xa cifrado. Non pode abrilo nin garda copia. Leva uns 200 MB ao día para cada aparello que recibe."]},
-      {"title": "Cheguei ao límite de hoxe", "text": ["É o límite do noso relé, que se usa cando non hai camiño directo. Proba cos dous aparellos na mesma wifi, ou déixao estar: o resto segue mañá, por partes se é moi grande. O que non chegou en sete días caduca."]},
-      {"title": "Chegan as fotos e os vídeos tal como están?", "text": ["Nunca se reducen. A Windows, as fotos do iPhone van en JPEG, para que se abran; unha moi grande pode ir no seu formato orixinal.", "Windows 10 non reproduce os vídeos HEVC do iPhone. Usa un reprodutor que os admita ou, para os novos, escolle no iPhone (en castelán) Ajustes, Cámara, Formatos, «El más compatible»."]}
+      {"title": "Homeflight non aparece no menú Compartir", "text": ["Abre Homeflight polo menos unha vez. Despois, no menú Compartir, despraza a fila de aplicacións ata o final. Nun iPhone, toca «Más» e escólleo na lista."]},
+      {"title": "Onde está o que recibín?", "text": ["No ordenador, no cartafol Homeflight, dentro de Descargas, agás que escolleses outro en Axustes.", "No teléfono, as fotos e os vídeos están na galería. Os demais ficheiros están no cartafol Homeflight: en Ficheiros nun iPhone (Archivos, se o tes en castelán), en Descargas en Android."]},
+      {"title": "Un envío aparece como «Agardando»", "text": ["O outro aparello está apagado ou sen conexión. Acéndeo e abre Homeflight nel. O envío agarda ata sete días; despois caduca e hai que repetilo.", "Mentres tanto, gárdase no aparello que o envía ou noutro ordenador teu que estea aceso. Non o apagues ata que o envío chegue. É posible que teñas que tocar unha notificación no teu teléfono para rematalo."]},
+      {"title": "Por que teño que tocar unha notificación?", "text": ["Nun iPhone, unha aplicación pechada só pode recibir envíos pequenos, como unhas fotos. Se o envío é maior, por exemplo un vídeo, toca a notificación para recibir o resto."]},
+      {"title": "Que é o relé?", "text": ["É un servidor noso. Se dous aparellos non poden conectarse directamente, o envío pasa por el, xa cifrado. O relé non pode abrilo nin garda copia. Admite uns 200 MB ao día por cada aparello que recibe."]},
+      {"title": "Cheguei ao límite de hoxe", "text": ["O límite só se aplica aos envíos que pasan polo relé. Proba a conectar os dous aparellos á mesma wifi. Se non é posible, o resto continúa ao día seguinte, por partes se é moi grande. O que non chega en sete días caduca."]},
+      {"title": "As fotos e os vídeos chegan tal como están?", "text": ["Conservan sempre a súa resolución. As fotos do iPhone envíanse a Windows en JPEG para que se poidan abrir; unha moi grande pode ir no seu formato orixinal.", "Windows 10 non reproduce os vídeos HEVC do iPhone. Usa un reprodutor compatible ou, para os próximos vídeos, escolle no iPhone (en castelán) Ajustes, Cámara, Formatos, «El más compatible»."]}
     ] },
-    { "heading": "Outras dúbidas", "items": [
-      {"title": "Windows non me deixa abrilo", "text": ["O instalador para Windows aínda non está asinado. Os pasos están en [Descargar](download), debaixo do seu botón."]},
-      {"title": "As miñas amizades teñen que mercalo?", "text": ["No teléfono si, unha vez. No ordenador, non."]},
-      {"title": "Perdín un aparello", "text": ["Quítao en Homeflight en cada un dos teus outros aparellos. Deixarán de enviarlle e de recibir del. O que xa recibira segue nel."]},
-      {"title": "Gardades unha copia do que envío?", "text": ["Non. Se borras un ficheiro nos dous aparellos, non podemos devolvercho."]}
+    { "heading": "Outras preguntas", "items": [
+      {"title": "Windows ou macOS amosa un aviso ao abrir Homeflight", "text": ["Na páxina [Descargar](download), debaixo do botón do teu sistema, explícase como continuar."]},
+      {"title": "Hai que pagar nos dous aparellos?", "text": ["No ordenador, Homeflight é de balde. Nun teléfono ou nunha tableta hai que mercar a aplicación, tamén se é doutra persoa. Págase unha vez."]},
+      {"title": "Perdín un aparello", "text": ["Quítao de Homeflight en cada un dos teus outros aparellos. Deixarán de enviarlle ficheiros e de recibilos del. O que xa recibira segue nese aparello."]},
+      {"title": "Gardades unha copia do que envío?", "text": ["Non. Se borras un ficheiro dos dous aparellos, non podemos recuperalo."]}
     ] }
   ],
-  "support.contact": "Escríbenos",
-  "support.contact_text": "Dinos que aparellos usas e que ves na pantalla. Non nos mandes unha ligazón de convite nin os seus números.",
+  "support.contact": "Contacto",
+  "support.contact_text": "Indica que aparellos usas e que aparece na pantalla. Non inclúas ligazóns de convite nin os seus números.",
 
   "invite.title": "Convidáronte a Homeflight",
-  "invite.what": "Homeflight envía fotos e ficheiros dun aparello a outro, sen chats nin nubes.",
-  "invite.computer": "Instálao, ábreo e escolle «Convidáronme». Copia o enderezo desta páxina e pégao alí.",
-  "invite.phone_later": "A aplicación do teléfono aínda non está nas tendas. Abre esta ligazón nun ordenador.",
-  "invite.phone": "No teléfono: instálao, volve e toca outra vez a ligazón.",
+  "invite.what": "Homeflight envía fotos e ficheiros dun aparello a outro, sen usar un chat nin unha nube.",
+  "invite.computer": "No ordenador: instala Homeflight, ábreo e escolle «Convidáronme». Copia o enderezo desta páxina e pégao aí.",
+  "invite.phone_later": "As aplicacións de teléfono aínda non están nas tendas. Abre esta ligazón nun ordenador.",
+  "invite.phone": "No teléfono: instala Homeflight, volve e toca outra vez a ligazón.",
   "invite.valid": "O convite serve unha vez e caduca ás 24 horas.",
 
   "missing.title": "Esta páxina non existe",
@@ -145,8 +137,8 @@
   "privacy.h1": "Homeflight e os teus datos persoais",
   "privacy.lead": "Data: REPLACE_DATE. Responsable do tratamento: REPLACE_SELLER_ADDRESS_EMAIL.",
   "privacy.sections": [
-    { "heading": "En poucas palabras", "items": [
-      {"text": ["Homeflight leva fotos, ficheiros, ligazóns e textos dun aparello a outro. Non hai conta: non che pedimos nome, correo nin teléfono. Non podemos abrir o que envías. Non hai anuncios nin seguimento, e non vendemos datos.", "Pero, para entregar os teus envíos, tratamos algúns datos técnicos. Son estes."]}
+    { "heading": "Resumo", "items": [
+      {"text": ["Homeflight leva fotos, ficheiros, ligazóns e textos dun aparello a outro. Non hai conta: non che pedimos nome, correo nin teléfono. Non podemos abrir o que envías. Non hai anuncios nin seguimento, e non vendemos datos.", "Para entregar os teus envíos tratamos algúns datos técnicos, que se detallan a continuación."]}
     ] },
     { "heading": "O que ve o noso servidor, o relé", "items": [
       {"text": ["O relé axuda aos teus aparellos a atoparse e, se non hai camiño directo, leva os envíos xa cifrados. Non garda copia deles. Está en REPLACE_HOST_AND_COUNTRY."]},
@@ -158,7 +150,7 @@
       {"text": ["O contido da notificación vai cifrado e non poden lelo. Poden tratar datos fóra da Unión Europea: REPLACE_SAFEGUARDS.", "A tenda onde mercas cobra e trata os teus datos de compra segundo a súa propia política. Non recibimos a túa tarxeta."]}
     ] },
     { "heading": "O que ven outros", "items": [
-      {"list": ["**Os aparellos que uniches** reciben o que lles envías, o teu nome e o do teu aparello. Se a conexión é directa, tamén ven a túa IP.", "**Un ordenador teu ou de quen recibe** pode gardar un envío, cifrado, ata entregalo: 7 días como máximo.", "**Os teus propios ordenadores**, os que uniches ao teu teléfono, gardan o seu enderezo de notificacións, para avisalo cando teñen algo para el. Bórrano se desactivas as notificacións de Homeflight ou quitas alí o teléfono. Os aparellos doutras persoas só o reciben cifrado.", "**Na rede wifi onde esteas**, outros aparellos poden ver o número fixo do teu. Non o teu nome nin os teus ficheiros."]}
+      {"list": ["**Os aparellos que uniches** reciben o que lles envías, o teu nome e o do teu aparello. Se a conexión é directa, tamén ven a túa IP.", "**Un ordenador teu ou de quen recibe** pode gardar un envío, cifrado, ata entregalo: 7 días como máximo.", "**Os teus propios ordenadores**, os que uniches ao teu teléfono, gardan o seu enderezo de notificacións, para avisalo cando teñen algo para el. Bórrano se desactivas as notificacións de Homeflight ou quitas alí o teléfono. Os aparellos doutras persoas só o reciben cifrado.", "**Na rede wifi onde esteas**, outros aparellos poden ver o número fixo do teu, pero non o teu nome nin os teus ficheiros."]}
     ] },
     { "heading": "O que queda no teu aparello", "items": [
       {"text": ["A lista de envíos dura 30 días e, en teléfonos e tabletas, tamén as súas miniaturas das fotos e dos vídeos. Podes borrala ou desactivala.", "A cámara só le o código do outro aparello, sen gardar imaxes. En iPhone, o permiso de fotos só serve para gardar as que recibes. Podes negar os permisos."]}

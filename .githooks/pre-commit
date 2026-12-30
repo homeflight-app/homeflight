@@ -1,2 +1,8 @@
 #!/bin/sh
+set -e
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --pre-commit --staged --redact --no-banner .
+else
+  echo "pre-commit: gitleaks is not installed, so nobody looked for secrets in this commit (CI does, after the push)" >&2
+fi
 HF_STAGED=1 exec scripts/verify changed

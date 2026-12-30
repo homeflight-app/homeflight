@@ -71,6 +71,21 @@ pub(crate) fn decide_for(core: &Core, state: &State, record: &Record) -> Action 
     action
 }
 
+/// What the shell may offer to do with the received `record`, and never does by itself.
+pub(crate) fn offered(record: &Record) -> Action {
+    content(record).map_or(Action::Show, |content| {
+        decide(&Input {
+            origin: Origin::Person,
+            prefs: ReceivePrefs::default(),
+            content,
+            actions_last_minute: 0,
+            locked: true,
+            clipboard_without_focus: false,
+            surface: Surface::Mobile { in_front: false },
+        })
+    })
+}
+
 /// How long the device has been paired; a pairing with no date is new, never old.
 fn age(device: &Device) -> Duration {
     if device.paired == 0 {

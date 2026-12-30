@@ -108,13 +108,13 @@ main:has(.title) section.wrap { margin-block: clamp(3rem, 5vw, 4.5rem); }
 }
 @media (max-width: 55.99em) { .split > h2 { margin-bottom: 1.25rem; } }
 section > div > :first-child { margin-top: 0; }
-.steps > h2, .why > h2, .price > h2 { font-size: min(clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem), 9vw); letter-spacing: -0.025em; }
+.steps > h2, .why > h2 { font-size: min(clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem), 9vw); letter-spacing: -0.025em; }
 .split > ul > li { padding: 1rem 0; border-top: 1px solid var(--line); }
 .split > ul > li:first-child { border: 0; padding-top: 0; }
 
 .steps ol { counter-reset: step; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; margin-top: 2.25rem; }
-.steps li { counter-increment: step; position: relative; padding-left: 3.25rem; }
-.steps li::before { content: counter(step); position: absolute; left: 0; top: -0.35rem; color: var(--sky); font-size: 2.4rem;
+.steps ol > li { counter-increment: step; position: relative; padding-left: 3.25rem; }
+.steps ol > li::before { content: counter(step); position: absolute; left: 0; top: -0.35rem; color: var(--sky); font-size: 2.4rem;
   font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
 .steps h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
 .steps p { margin-top: 0.4rem; }
@@ -126,16 +126,13 @@ section > div > :first-child { margin-top: 0; }
   .steps .pair { grid-area: 1 / 2 / 3; align-self: center; justify-self: end; margin: 0; }
   .steps .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+.examples { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 3rem; margin-top: 3.5rem; }
+.examples > li { border-top: 3px solid var(--sky); padding-top: 1rem; }
+@media (min-width: 56em) { .examples { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .field { background: var(--card); padding-block: 1px; }
 .detour { display: block; width: 100%; height: auto; margin: 1.5rem 0 2rem; }
 @media (min-width: 56em) { .why > div { columns: 2; column-gap: 4rem; } .why p { break-inside: avoid; margin: 0 0 1rem; } }
-
-.price dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 4rem; margin: 2rem 0; }
-.price dl > div { border-top: 3px solid var(--sky); padding-top: 1rem; }
-.price dt { font-size: 1rem; }
-.price dd { color: var(--ink); font-size: min(clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem), 9vw); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; text-wrap: balance; }
-@media (min-width: 48em) { .price dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .icon { width: 36px; height: 36px; margin: -0.1rem 0; flex: none; fill: none; stroke: var(--sky); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 h2:has(.icon) { display: flex; align-items: flex-start; gap: 0.75rem; align-self: start; }
@@ -168,7 +165,6 @@ main details > summary { display: inline-flex; align-items: center; min-height: 
 
 footer { text-align: center; padding-block: clamp(3rem, 7vw, 5rem) 2rem; }
 .landed { display: block; width: min(16rem, 70vw); height: auto; margin: 0 auto; }
-.signature { font-size: min(clamp(1.9rem, 1.4rem + 2vw, 2.9rem), 9vw); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-top: 1.5rem; }
 footer .button { margin-top: 1rem; }
 footer nav { justify-content: center; margin-top: 2.25rem; }
 footer nav a { max-width: 100%; justify-content: center; overflow-wrap: anywhere; }
@@ -289,7 +285,6 @@ footer .tongues { margin-top: 0.75rem; }
 </main>
 <footer class="band">
   <div class="wrap">
-    
     
     
     <nav aria-label="Fußzeile">

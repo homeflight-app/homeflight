@@ -126,13 +126,13 @@ main:has(.title) section.wrap { margin-block: clamp(3rem, 5vw, 4.5rem); }
 }
 @media (max-width: 55.99em) { .split > h2 { margin-bottom: 1.25rem; } }
 section > div > :first-child { margin-top: 0; }
-.steps > h2, .why > h2, .price > h2 { font-size: min(clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem), 9vw); letter-spacing: -0.025em; }
+.steps > h2, .why > h2 { font-size: min(clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem), 9vw); letter-spacing: -0.025em; }
 .split > ul > li { padding: 1rem 0; border-top: 1px solid var(--line); }
 .split > ul > li:first-child { border: 0; padding-top: 0; }
 
 .steps ol { counter-reset: step; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; margin-top: 2.25rem; }
-.steps li { counter-increment: step; position: relative; padding-left: 3.25rem; }
-.steps li::before { content: counter(step); position: absolute; left: 0; top: -0.35rem; color: var(--sky); font-size: 2.4rem;
+.steps ol > li { counter-increment: step; position: relative; padding-left: 3.25rem; }
+.steps ol > li::before { content: counter(step); position: absolute; left: 0; top: -0.35rem; color: var(--sky); font-size: 2.4rem;
   font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
 .steps h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
 .steps p { margin-top: 0.4rem; }
@@ -144,16 +144,13 @@ section > div > :first-child { margin-top: 0; }
   .steps .pair { grid-area: 1 / 2 / 3; align-self: center; justify-self: end; margin: 0; }
   .steps .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+.examples { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 3rem; margin-top: 3.5rem; }
+.examples > li { border-top: 3px solid var(--sky); padding-top: 1rem; }
+@media (min-width: 56em) { .examples { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .field { background: var(--card); padding-block: 1px; }
 .detour { display: block; width: 100%; height: auto; margin: 1.5rem 0 2rem; }
 @media (min-width: 56em) { .why > div { columns: 2; column-gap: 4rem; } .why p { break-inside: avoid; margin: 0 0 1rem; } }
-
-.price dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 4rem; margin: 2rem 0; }
-.price dl > div { border-top: 3px solid var(--sky); padding-top: 1rem; }
-.price dt { font-size: 1rem; }
-.price dd { color: var(--ink); font-size: min(clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem), 9vw); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; text-wrap: balance; }
-@media (min-width: 48em) { .price dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .icon { width: 36px; height: 36px; margin: -0.1rem 0; flex: none; fill: none; stroke: var(--sky); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 h2:has(.icon) { display: flex; align-items: flex-start; gap: 0.75rem; align-self: start; }
@@ -186,7 +183,6 @@ main details > summary { display: inline-flex; align-items: center; min-height: 
 
 footer { text-align: center; padding-block: clamp(3rem, 7vw, 5rem) 2rem; }
 .landed { display: block; width: min(16rem, 70vw); height: auto; margin: 0 auto; }
-.signature { font-size: min(clamp(1.9rem, 1.4rem + 2vw, 2.9rem), 9vw); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-top: 1.5rem; }
 footer .button { margin-top: 1rem; }
 footer nav { justify-content: center; margin-top: 2.25rem; }
 footer nav a { max-width: 100%; justify-content: center; overflow-wrap: anywhere; }
@@ -300,10 +296,10 @@ footer .tongues { margin-top: 0.75rem; }
 </div>
 <p class="note">DRAFT: a lawyer has to read it before it is published.</p>
 <section class="wrap split" aria-labelledby="part-1">
-  <h2 id="part-1">In a few words</h2>
+  <h2 id="part-1">Summary</h2>
   <div>
     <p>Homeflight carries photos, files, links and texts from one device to another. There is no account: we do not ask for your name, e-mail or telephone. We cannot open what you send. There are no advertisements and no tracking, and we do not sell data.</p>
-    <p>To deliver what you send, we do handle some technical data. Here they are.</p>
+    <p>To deliver what you send, we handle some technical data, which are set out below.</p>
   </div>
 </section>
 
@@ -324,7 +320,7 @@ footer .tongues { margin-top: 0.75rem; }
 </table>
     <p>All this is only in the server&#x27;s memory: a restart deletes it. The record of errors lasts 7 days and holds no IP addresses and none of those numbers.</p>
     <p>Another service of ours opens the address for notifications only to send you each one. It does not keep the address, but it holds in memory a fingerprint of it and the time of the latest notifications, to limit how many are sent. This is deleted one hour after the latest one.</p>
-    <p>If you choose another relay in Settings, whoever runs it sees these data, not we.</p>
+    <p>If you choose another relay in Settings, whoever runs it sees these data, not us.</p>
   </div>
 </section>
 
@@ -340,7 +336,7 @@ footer .tongues { margin-top: 0.75rem; }
 <section class="wrap split" aria-labelledby="part-4">
   <h2 id="part-4">What others see</h2>
   <div>
-    <ul><li><strong>The devices you have joined</strong> receive what you send them, your name and your device&#x27;s name. When the connection is direct, they also see your IP address.</li><li><strong>A computer of yours, or of the person who receives,</strong> may keep something you sent, encrypted, until it is delivered: 7 days at most.</li><li><strong>Your own computers</strong>, those you have joined with your phone, keep its address for notifications, to tell it when they have something for it. They delete it when you turn off Homeflight&#x27;s notifications or remove the phone there. Other people&#x27;s devices only get it encrypted.</li><li><strong>On the Wi-Fi network where you are</strong>, other devices can see your device&#x27;s number, the one that does not change. Not your name or your files.</li></ul>
+    <ul><li><strong>The devices you have connected</strong> receive what you send them, your name and your device&#x27;s name. When the connection is direct, they also see your IP address.</li><li><strong>A computer of yours, or of the person who receives,</strong> may keep something you sent, encrypted, until it is delivered: 7 days at most.</li><li><strong>Your own computers</strong>, those you have connected to your phone, keep its address for notifications, to tell it when they have something for it. They delete it when you turn off Homeflight&#x27;s notifications or remove the phone there. Other people&#x27;s devices only get it encrypted.</li><li><strong>On the Wi-Fi network where you are</strong>, other devices can see your device&#x27;s number, the one that does not change, but not your name or your files.</li></ul>
   </div>
 </section>
 
@@ -406,9 +402,8 @@ footer .tongues { margin-top: 0.75rem; }
   <path class="folder" d="M32 138q0-9 9-9h180q9 0 9 9v60q0 12-12 12H44q-12 0-12-12z"/>
   <g transform="translate(136 72) scale(.36) translate(-338 -536.5)"><polygon points="352,453 410,478 457,524 323,664 318,630 332,597 322,520" class="b2"/><polygon points="455,383 519,448.5 455.98,452 440,452.9 440,420" class="b4"/><polygon points="157,421.3 211,430 290,425 352,453 332,597 305,585 286,550.8" class="b3"/><polygon points="184.8,349.4 287.7,383.5 352,453 211,430.1" class="b1"/><polygon points="380,398.4 455,383 457,524 352,453" class="b1"/><polygon points="286,550.8 332,597 323,664 180.2,723.5" class="b1"/></g>
 </svg>
-    <p class="signature">Everything flies home.</p>
     
-    <nav aria-label="Foot of the page">
+    <nav aria-label="Footer">
       <a href="/download/">Download</a>
       <a href="/support/">Support</a>
       <a href="/privacy/">Privacy</a>
