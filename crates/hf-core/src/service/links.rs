@@ -49,7 +49,8 @@ async fn bind(state: &State, core: Option<&Core>) -> Result<Endpoint, Error> {
     // Read at each connection: a device may have been removed since.
     let inner = Arc::downgrade(&core.inner);
     let current = move || inner.upgrade()?.store.load().ok();
-    Ok(Arc::new(net::bind_for(state, current).await?))
+    let bound = net::bind_for(state, current, core.inner.round.subscribe());
+    bound.await.map(Arc::new)
 }
 
 #[cfg(not(feature = "iroh"))]

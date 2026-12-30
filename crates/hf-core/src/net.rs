@@ -20,21 +20,17 @@ use crate::state::{self, IrohRelay, State};
 /// A device whose card or node id does not read is left out: it simply cannot connect.
 #[must_use]
 pub fn allowed(state: &State) -> Vec<EndpointId> {
+    #[cfg(test)]
+    tests::READ.set(tests::READ.get() + 1);
     let now = state::now();
-    let mut ids = Vec::new();
     let paired = state
         .devices
         .iter()
         .filter_map(|d| SignedCard::decode(&hex::decode(&d.card).ok()?).ok());
-    for signed in paired.chain(persons::cards(state)) {
-        let Ok(card) = verify::card(signed, now) else {
-            continue;
-        };
-        if let Ok(id) = EndpointId::from_bytes(&card.iroh.node_id) {
-            ids.push(id);
-        }
-    }
-    ids
+    let signed = paired.chain(persons::cards(state));
+    let cards = signed.filter_map(|signed| verify::card(signed, now).ok());
+    let ids = cards.map(|card| EndpointId::from_bytes(&card.iroh.node_id));
+    ids.filter_map(Result::ok).collect()
 }
 
 /// Whether `node` is in the newest card of a paired device whose relation has not ended.
@@ -52,19 +48,25 @@ pub(crate) fn paired(state: &State, node: &EndpointId) -> bool {
 /// # Errors
 /// `Usage` when the node seed or the stored relay is not readable; `Iroh` when the endpoint cannot be bound.
 pub async fn bind(state: &State) -> Result<IrohTransport, Error> {
-    let kept = state.clone();
-    bind_for(state, move || Some(kept.clone())).await
+    let (kept, round) = (state.clone(), tokio::sync::watch::channel(allowed(state)).1);
+    bind_for(state, move || Some(kept.clone()), round).await
 }
 
-/// [`bind`], greeting the devices of the state `current` gives when each connects.
+/// Lets in who the last round has, told once a round: it is asked at each announcement on the network, and reading
+/// the cards is slow.
+fn letting_in(round: tokio::sync::watch::Receiver<Vec<EndpointId>>) -> Allow {
+    Allow(Arc::new(move |id| round.borrow().contains(id)))
+}
+
+/// [`bind`], greeting the devices of the state `current` gives when each connects. Those of the last `round` are let
+/// in, and nobody newer: whoever was let in and is removed is then missing in the next, which [`serves`] sees.
 pub(crate) async fn bind_for(
     state: &State,
     current: impl Fn() -> Option<State> + Send + Sync + 'static,
+    round: tokio::sync::watch::Receiver<Vec<EndpointId>>,
 ) -> Result<IrohTransport, Error> {
     let key = iroh::SecretKey::from_bytes(&state::seed(&state.node)?);
-    let ids = allowed(state);
-    let allow = Allow(Arc::new(move |peer: &EndpointId| ids.contains(peer)));
-    let mut config = Config::new(key, allow);
+    let mut config = Config::new(key, letting_in(round));
     config.greet = Greet(Arc::new(move |to: &EndpointId| {
         greeting::say(&current()?, to.as_bytes())
     }));
@@ -80,18 +82,20 @@ pub(crate) async fn bind_for(
         .map_err(|e| Error::Iroh(e.to_string()))
 }
 
-/// Whether the endpoint bound for `old` serves `new` as it is: the same key and relay, nobody more or less
-/// to accept, and the same card to greet with.
+/// Whether the endpoint bound for `old` serves `new` as it is: the same key and relay, nobody less to
+/// accept, and the same card to greet with. One more is let in as it is: closing it may take 3 s, which the
+/// first send to a new device would wait.
 pub(crate) fn serves(old: &State, new: &State) -> bool {
     let relay = |s: &State| {
         s.iroh_relay
             .as_ref()
             .map(|r| (r.url.clone(), r.pin_cert.clone()))
     };
+    let kept = allowed(new);
     let ended = |s: &State| s.devices.iter().filter(|d| d.ended_by_peer).count();
     (&old.node, &old.card, ended(old)) == (&new.node, &new.card, ended(new))
         && relay(old) == relay(new)
-        && allowed(old) == allowed(new)
+        && allowed(old).iter().all(|id| kept.contains(id))
 }
 
 /// Where to dial `node`: its id and, when this home has one, our relay to reach it through.
@@ -182,3 +186,6 @@ fn pinned_ca(state: &State) -> Result<Option<CaTlsConfig>, Error> {
         hex::decode(hex)?,
     )])))
 }
+
+#[cfg(test)]
+mod tests;

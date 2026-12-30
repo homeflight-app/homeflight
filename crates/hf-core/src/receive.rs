@@ -114,6 +114,8 @@ impl Core {
     ) -> Result<(Arc<Links>, Source, Replier, Puller), Error> {
         // Listed at once: a tap on its notice may be waiting for it, and connecting may take long.
         drop(self.writing_turn(&self.home().dir).await?);
+        #[cfg(feature = "iroh")]
+        self.inner.round.send_replace(crate::net::allowed(state));
         // A new endpoint is found by nobody for a while, and what is being sent to the old one is cut.
         let kept = match last.take() {
             Some((kept, old)) => kept.serve(&old, state).await,

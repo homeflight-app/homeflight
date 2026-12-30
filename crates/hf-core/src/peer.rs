@@ -11,7 +11,7 @@ use crate::names;
 use crate::state::{self, Device, State};
 
 /// A paired device, read from its card.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Peer {
     /// The name in its card, for the messages.
     pub name: String,

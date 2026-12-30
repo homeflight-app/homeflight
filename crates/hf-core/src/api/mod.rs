@@ -187,6 +187,9 @@ pub(crate) struct Inner {
     pub(crate) lease: Mutex<Lease>,
     /// Whether the receive loop has a transfer in progress.
     pub(crate) receiving: AtomicBool,
+    /// Whom the endpoint lets in: those of the last round.
+    #[cfg(feature = "iroh")]
+    pub(crate) round: watch::Sender<Vec<iroh::EndpointId>>,
     /// The relations ended since the home was opened.
     pub(crate) ends: AtomicU64,
     /// The files and notes received since the home was opened.
@@ -269,18 +272,19 @@ impl Core {
         if card::on_platform(&mut state, options.platform as u64, tablet, state::now())? {
             store.save(&state)?;
         }
-        let device = RwLock::new(device::info(&state, options.platform)?);
         Ok(Core {
             inner: Arc::new(Inner {
                 mount: crate::fsx::mount_of(&options.inbox),
+                device: RwLock::new(device::info(&state, options.platform)?),
                 options,
                 store,
                 changes: tokio::sync::Mutex::new(()),
-                device,
                 pairings: Mutex::default(),
                 service: tokio::sync::Mutex::default(),
                 lease: Mutex::default(),
                 receiving: AtomicBool::new(false),
+                #[cfg(feature = "iroh")]
+                round: watch::Sender::default(),
                 ends: AtomicU64::new(0),
                 arrivals: AtomicU64::new(0),
                 delivered: AtomicU64::new(0),
