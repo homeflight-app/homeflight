@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Fails if a tracked source file has more than 400 lines. Excluded: spec/vectors/**, third_party/**,
+# files whose first line contains @generated. With file arguments, checks only those files.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+limit=400
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+if [ $# -gt 0 ]; then
+  rc=0
+  printf '%s\0' "$@" | grep -zE '\.(rs|py|ts|svelte|swift|kt|sh)$' >"$tmp" || rc=$?
+  if [ "$rc" -gt 1 ]; then
+    echo "check-sizes: listing files failed" >&2
+    exit 1
+  fi
+else
+  git ls-files -z -- '*.rs' '*.py' '*.ts' '*.svelte' '*.swift' '*.kt' '*.sh' >"$tmp" || {
+    echo "check-sizes: git ls-files failed" >&2
+    exit 1
+  }
+fi
+bad=0
+while IFS= read -r -d '' f; do
+  [ -f "$f" ] || continue
+  case "$f" in spec/vectors/* | third_party/*) continue ;; esac
+  if head -n 1 "$f" | grep -q '@generated'; then continue; fi
+  n=$(wc -l <"$f")
+  if [ "$n" -gt "$limit" ]; then
+    echo "$f: $n lines (limit $limit)" >&2
+    bad=1
+  fi
+done <"$tmp"
+exit "$bad"

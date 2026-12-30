@@ -1,0 +1,28 @@
+# Example configuration; `cargo run -p hf-push -- --config server/hf-push/hf-push.example.toml`.
+# Production needs: at least one [[keys]], at least one of [apns] / [fcm], relay_secret_file, and a loopback listen
+# unless allow_remote_listen = true. Only dev = true makes a random key, accepts unsigned requests when there is no
+# relay_secret_file, and allows the provider URL overrides (for a fake APNs or FCM).
+dev = true
+listen = "127.0.0.1:8081" # reachable only from hf-relay (internal network)
+# allow_remote_listen = true # e.g. 0.0.0.0 in a container whose network only hf-relay joins, port not published
+# relay_secret_file = "/run/secrets/push_secret" # 64 hex digits, the same file as hf-relay's push_secret_file
+max_tracked = 100000 # keys per rate-limit table; beyond it new tokens share 256 buckets
+
+# Private wake-token keys (`AGE-SECRET-KEY-1...`), one file each; the public half is in the signed key list.
+# [[keys]]
+# id = 1
+# file = "/run/secrets/push_key_1"
+
+# [apns]
+# key_file = "/run/secrets/apns_key.p8"
+# key_id = "ABC123DEFG"
+# team_id = "TEAM123456"
+# topics = ["org.example.homeflight"]
+# production_url = "http://127.0.0.1:9001" # dev only
+# sandbox_url = "http://127.0.0.1:9001"    # dev only
+
+# [fcm]
+# service_account_file = "/run/secrets/fcm_service_account.json"
+# project = "homeflight-12345"
+# api_url = "http://127.0.0.1:9002"        # dev only
+# token_url = "http://127.0.0.1:9002/token" # dev only

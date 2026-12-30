@@ -1,0 +1,5 @@
+<svg class="landed" viewBox="0 0 260 210" aria-hidden="true" focusable="false">
+  <path class="folder-back" d="M40 104q0-10 10-10h44l14 14h104q10 0 10 10v80H40z"/>
+  <path class="folder" d="M32 138q0-9 9-9h180q9 0 9 9v60q0 12-12 12H44q-12 0-12-12z"/>
+  <g transform="translate(136 72) scale(.36) translate(-338 -536.5)">${bird}</g>
+</svg>

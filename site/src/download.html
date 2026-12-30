@@ -1,0 +1,71 @@
+<div class="band">
+  <div class="wrap title">
+    <h1>${download.h1}</h1>
+    <p class="lead">${download.lead}</p>
+    ${block.not_yet}
+    <nav class="jump" aria-label="${nav.on_page}">
+      <a href="#windows">Windows</a> <a href="#mac">Mac</a> <a href="#linux">Linux</a> <a href="#phones">${download.phones}</a>
+    </nav>
+  </div>
+</div>
+
+<section class="wrap split" aria-labelledby="windows">
+  <h2 id="windows">${icon.monitor}Windows</h2>
+  <div>
+    <p>${download.windows}</p>
+    <p><a class="button" href="${link.windows}">${download.windows_button}</a></p>
+    ${block.windows_unsigned}
+  </div>
+</section>
+
+<section class="wrap split" aria-labelledby="mac">
+  <h2 id="mac">${icon.laptop}Mac</h2>
+  <div>
+    <p>${download.mac}</p>
+    <p><a class="button" href="${link.mac}">${download.mac_button}</a></p>
+    ${block.mac_unsigned}
+  </div>
+</section>
+
+<section class="wrap split" aria-labelledby="linux">
+  <h2 id="linux">${icon.terminal}Linux</h2>
+  <div>
+    <p>${download.linux}</p>
+    <ul class="files" role="list">
+      <li><a class="button" href="${link.deb}">Debian, Ubuntu <span>.deb</span></a></li>
+      <li><a class="button" href="${link.rpm}">Fedora, openSUSE <span>.rpm</span></a></li>
+      <li><a class="button" href="${link.arch}">Arch, Manjaro <span>.pkg.tar.zst</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap split" aria-labelledby="phones">
+  <h2 id="phones">${icon.phone}${download.phones}</h2>
+  <div>
+    <p>${download.phones_text}</p>
+    ${block.download_shops}
+  </div>
+</section>
+
+<section class="wrap split last" aria-labelledby="check">
+  <h2 id="check">${download.check}</h2>
+  <div>
+    <p>${download.check_text}</p>
+    <details>
+      <summary>SHA-256</summary>
+      <dl class="sums">
+        <dt>Windows</dt><dd><code>${sum.windows}</code></dd>
+        <dt>Mac</dt><dd><code>${sum.mac}</code></dd>
+        <dt>Debian, Ubuntu (.deb)</dt><dd><code>${sum.deb}</code></dd>
+        <dt>Fedora, openSUSE (.rpm)</dt><dd><code>${sum.rpm}</code></dd>
+        <dt>Arch, Manjaro (.pkg.tar.zst)</dt><dd><code>${sum.arch}</code></dd>
+      </dl>
+      <dl class="sums">
+        <dt>Windows (PowerShell)</dt><dd><code>Get-FileHash .\Homeflight-setup.exe</code></dd>
+        <dt>Mac</dt><dd><code>shasum -a 256 Homeflight_*.dmg</code></dd>
+        <dt>Linux</dt><dd><code>sha256sum Homeflight*</code></dd>
+      </dl>
+    </details>
+    <p>${download.source_text} <a href="${link.source}">${nav.source}</a></p>
+  </div>
+</section>

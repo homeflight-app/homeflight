@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily check that iroh-relay has Caddy's current certificate for its name
+
+[Timer]
+OnCalendar=daily
+OnBootSec=2min
+
+[Install]
+WantedBy=timers.target

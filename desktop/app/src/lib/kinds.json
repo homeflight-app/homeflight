@@ -1,0 +1,4 @@
+{
+  "photos": ["jpg", "jpeg", "png", "heic", "heif", "gif", "webp"],
+  "videos": ["mp4", "mov"]
+}

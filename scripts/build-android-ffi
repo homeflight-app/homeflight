@@ -1,0 +1,109 @@
+#!/usr/bin/env bash
+# Builds the Android library of hf-ffi: three ABIs, the generated Kotlin bindings and one AAR.
+# Usage: scripts/build-android-ffi [--release]
+# Needs, and never installs: cargo-ndk, an NDK pointed to by ANDROID_NDK_HOME, java, gradle and the three
+# Rust Android targets. Prints one line per step and the path of the AAR at the end.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+. scripts/lib.sh
+. scripts/neutral-paths.sh
+
+release=0
+for arg in "$@"; do
+  case "$arg" in
+    --release) release=1 ;;
+    *) echo "usage: scripts/build-android-ffi [--release]" >&2; exit 2 ;;
+  esac
+done
+
+abis=(arm64-v8a armeabi-v7a x86_64)
+triples=(aarch64-linux-android armv7-linux-androideabi x86_64-linux-android)
+
+missing=()
+command -v cargo >/dev/null 2>&1 || missing+=("cargo (Rust 1.95)")
+command -v cargo-ndk >/dev/null 2>&1 ||
+  missing+=("cargo-ndk (cargo install cargo-ndk --version 4.1.2)")
+if [ -z "${ANDROID_NDK_HOME:-}" ]; then
+  missing+=("ANDROID_NDK_HOME is not set (point it at an NDK, e.g. ~/Android/Sdk/ndk/27.1.12297006)")
+elif [ ! -d "$ANDROID_NDK_HOME" ]; then
+  missing+=("ANDROID_NDK_HOME=$ANDROID_NDK_HOME is not a directory")
+fi
+llvm_strip=""
+if [ -n "${ANDROID_NDK_HOME:-}" ] && [ -d "$ANDROID_NDK_HOME" ]; then
+  llvm_strip=$(find "$ANDROID_NDK_HOME/toolchains/llvm/prebuilt" -maxdepth 3 \( -type f -o -type l \) \
+    -name llvm-strip -print -quit 2>/dev/null || true)
+  [ -n "$llvm_strip" ] || missing+=("llvm-strip under $ANDROID_NDK_HOME/toolchains/llvm/prebuilt")
+fi
+command -v java >/dev/null 2>&1 || missing+=("java (JDK 17 or 21)")
+command -v gradle >/dev/null 2>&1 || missing+=("gradle (8.13 for AGP 8.13.2)")
+command -v git >/dev/null 2>&1 || missing+=("git")
+if command -v rustup >/dev/null 2>&1; then
+  installed=$(rustup target list --installed 2>/dev/null || true)
+  for t in "${triples[@]}"; do
+    grep -qx "$t" <<<"$installed" || missing+=("Rust target $t (rustup target add $t)")
+  done
+else
+  missing+=("rustup (for the Rust targets: ${triples[*]})")
+fi
+if [ ${#missing[@]} -gt 0 ]; then
+  echo "missing tools:" >&2
+  printf '  - %s\n' "${missing[@]}" >&2
+  exit 1
+fi
+
+echo "== taking a build slot"
+take_slot
+neutral_paths "${triples[@]}"
+echo "== build slot ready (jobs ${CARGO_BUILD_JOBS})"
+
+version=$(sed -n 's/^version = "\(.*\)"$/\1/p' crates/hf-ffi/Cargo.toml | head -n 1)
+[ -n "$version" ] || { echo "no version in crates/hf-ffi/Cargo.toml" >&2; exit 1; }
+hash=$(git rev-parse --short HEAD)
+jni_libs=crates/hf-ffi/android/src/main/jniLibs
+kotlin=crates/hf-ffi/android/src/main/kotlin
+rm -rf "$jni_libs" "$kotlin" # generated: nothing of an older build may be packed
+mkdir -p "$jni_libs" "$kotlin"
+
+cargo_args=(build --lib --locked -p hf-ffi)
+if [ "$release" -eq 1 ]; then cargo_args+=(--release); fi
+for i in "${!abis[@]}"; do
+  echo "== cargo ndk ${abis[$i]}"
+  cargo ndk -t "${abis[$i]}" -P 26 -o "$jni_libs" "${cargo_args[@]}"
+done
+
+# cargo-ndk also copies the shared libraries of dependencies, which ours links in already.
+find "$jni_libs" -type f ! -name libhf_ffi.so -delete
+
+arm64="$jni_libs/arm64-v8a/libhf_ffi.so"
+echo "== uniffi-bindgen from the unstripped arm64 library"
+cargo run --locked -p hf-ffi --features bindgen --bin uniffi-bindgen -- \
+  generate "$arm64" --language kotlin --out-dir "$kotlin" --no-format
+
+echo "== strip the packed libraries"
+for abi in "${abis[@]}"; do
+  "$llvm_strip" --strip-unneeded "$jni_libs/$abi/libhf_ffi.so"
+done
+python3 -I scripts/check-paths "$jni_libs" "$kotlin"
+
+echo "== gradle assembleRelease"
+gradle -p crates/hf-ffi/android assembleRelease --console=plain
+
+shopt -s nullglob
+aars=(crates/hf-ffi/android/build/outputs/aar/*-release.aar)
+if [ ${#aars[@]} -ne 1 ]; then
+  echo "expected one release AAR in crates/hf-ffi/android/build/outputs/aar, found ${#aars[@]}" >&2
+  exit 1
+fi
+out_dir="$cache/artifacts"
+mkdir -p "$out_dir"
+aar="$out_dir/hf-ffi-$version-$hash.aar"
+python3 -I scripts/check-paths "${aars[0]}"
+cp "${aars[0]}" "$aar"
+echo "== packed $aar"
+
+size=$(wc -c <"$arm64")
+echo "== arm64 library: $size bytes"
+if [ "$size" -gt $((25 * 1024 * 1024)) ]; then
+  echo "== note: arm64 library is over the 25 MB budget" >&2
+fi
+echo "$aar"

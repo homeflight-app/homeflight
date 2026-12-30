@@ -1,0 +1,133 @@
+#!/usr/bin/env bash
+# The universal Mac app and its disk image, both chips. Needs both Rust targets. In two halves, so that the
+# signing secrets reach only the second, which compiles nothing:
+#   scripts/mac-dmg compile   the program for both chips
+#   scripts/mac-dmg bundle    the .app and the .dmg. Sealed ad hoc, unless APPLE_SIGNING_IDENTITY names a
+#                             Developer ID: then it also needs APPLE_ID, APPLE_PASSWORD and APPLE_TEAM_ID
+#                             (and APPLE_CERTIFICATE with its password, where the keychain lacks it).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+. scripts/neutral-paths.sh
+self="$PWD/scripts/mac-dmg"
+target=universal-apple-darwin
+out="${CARGO_TARGET_DIR:-target}/$target/release/bundle"
+
+tauri() {
+  npm --prefix desktop/app run tauri -- "$@"
+}
+
+compile() {
+  npm --prefix desktop/app ci --ignore-scripts
+  neutral_paths aarch64-apple-darwin x86_64-apple-darwin
+  tauri build --target "$target" --no-bundle -- --locked
+  python3 -I scripts/check-paths "$(dirname "$out")/homeflight"
+}
+
+# The app inside the image is what people get: both chips, and a seal that holds. Signed, it has a ticket of its
+# own besides the image's: spctl asks Apple, so only stapler tells what a Mac without internet will find.
+check() {
+  local dmg=$1 mount app chips
+  mount=$(mktemp -d)
+  hdiutil attach -quiet -readonly -nobrowse -mountpoint "$mount" "$dmg"
+  app="$mount/Homeflight.app"
+  chips=$(lipo -archs "$app/Contents/MacOS/homeflight")
+  case " $chips " in *" x86_64 "*) ;; *) echo "mac-dmg: no Intel half: $chips" >&2; exit 1 ;; esac
+  case " $chips " in *" arm64 "*) ;; *) echo "mac-dmg: no Apple chip half: $chips" >&2; exit 1 ;; esac
+  codesign --verify --deep --strict "$app"
+  if [ "$APPLE_SIGNING_IDENTITY" != - ]; then
+    xcrun stapler validate "$dmg"
+    xcrun stapler validate "$app"
+    spctl --assess --type execute "$app"
+  fi
+  hdiutil detach -quiet "$mount"
+}
+
+# Keeps Apple's password for `notarise`. It goes to notarytool's own prompt and no command line has it: it reads
+# it from a terminal, which `expect` gives it, and keeps it in a keychain that ends with this script.
+credentials() {
+  local pass
+  notary=$(mktemp -d)
+  export NOTARY_KEYCHAIN="$notary/notary.keychain-db"
+  trap 'security delete-keychain "$NOTARY_KEYCHAIN" || true; rm -rf "$notary"' EXIT
+  pass=$(uuidgen)
+  security create-keychain -p "$pass" "$NOTARY_KEYCHAIN"
+  security set-keychain-settings "$NOTARY_KEYCHAIN"
+  security unlock-keychain -p "$pass" "$NOTARY_KEYCHAIN"
+  expect -c '
+    set timeout 120
+    spawn -noecho xcrun notarytool store-credentials homeflight --apple-id $env(APPLE_ID) \
+      --team-id $env(APPLE_TEAM_ID) --keychain $env(NOTARY_KEYCHAIN)
+    expect {
+      -nocase "password" {}
+      timeout { exit 1 }
+      eof { exit 1 }
+    }
+    send -- "$env(APPLE_PASSWORD)\r"
+    expect {
+      timeout { exit 1 }
+      eof {}
+    }
+    exit [lindex [wait] 3]'
+}
+
+# Notarises an .app or a .dmg and staples its ticket to it. An .app goes up in a zip, which cannot be stapled.
+notarise() {
+  local what=$1 upload=$1
+  if [ -d "$what" ]; then
+    upload="$(dirname "$NOTARY_KEYCHAIN")/app.zip"
+    ditto -c -k --keepParent "$what" "$upload"
+  fi
+  xcrun notarytool submit "$upload" --keychain-profile homeflight --keychain "$NOTARY_KEYCHAIN" --wait
+  xcrun stapler staple "$what"
+}
+
+# tauri signs the app, makes the image and signs it in one go, and asked for the image alone it makes the app
+# again, without its ticket. The app dragged out of the image needs one of its own to start without internet, so
+# it is notarised in between: when tauri calls `hdiutil create`, it finds this one first. If one day it does not,
+# `check` fails.
+bundle_signed() {
+  mkdir "$notary/bin"
+  cat >"$notary/bin/hdiutil" <<'EOF'
+#!/bin/bash
+set -euo pipefail
+export PATH="$MAC_DMG_PATH"
+if [ "$1" = create ]; then "$MAC_DMG" notarise "$MAC_DMG_APP" >&2; fi
+exec hdiutil "$@"
+EOF
+  chmod +x "$notary/bin/hdiutil"
+  mkdir -p "$out"
+  (
+    MAC_DMG_APP="$(cd "$out" && pwd)/macos/Homeflight.app"
+    export MAC_DMG_APP MAC_DMG="$self" MAC_DMG_PATH="$PATH"
+    export PATH="$notary/bin:$PATH"
+    tauri bundle --target "$target" --bundles app,dmg
+  )
+}
+
+bundle() {
+  export APPLE_SIGNING_IDENTITY="${APPLE_SIGNING_IDENTITY:--}"
+  rm -rf "$out/dmg"
+  if [ "$APPLE_SIGNING_IDENTITY" != - ]; then credentials; fi
+  # Without the password tauri only signs: it would notarise with it on a command line.
+  unset APPLE_PASSWORD
+  if [ "$APPLE_SIGNING_IDENTITY" != - ]; then
+    bundle_signed
+  else
+    tauri bundle --target "$target" --bundles app,dmg
+  fi
+  local dmg
+  dmg=$(find "$out/dmg" -maxdepth 1 -name '*.dmg' -print -quit)
+  [ -n "$dmg" ] || { echo "mac-dmg: no disk image in $out/dmg" >&2; exit 1; }
+  if [ "$APPLE_SIGNING_IDENTITY" != - ]; then
+    notarise "$dmg"
+  fi
+  check "$dmg"
+  echo "$dmg"
+}
+
+case "${1:-}" in
+  compile) compile ;;
+  bundle) bundle ;;
+  notarise) notarise "$2" ;; # by bundle_signed
+  *) echo "usage: scripts/mac-dmg compile|bundle" >&2; exit 2 ;;
+esac

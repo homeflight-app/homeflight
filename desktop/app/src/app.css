@@ -1,0 +1,285 @@
+/* Design tokens. No other colour appears in the app. */
+:root {
+  color-scheme: light;
+  --hf-paper: #ffffff;
+  --hf-ground: #f1f4f9;
+  /* A screen of grouped rows, a group on it, and a box or a square inside a group. */
+  --hf-page: #f1f4f9;
+  --hf-row: #ffffff;
+  --hf-row-tile: #f1f4f9;
+  /* A field in a group: white in the light, a box of the row in the dark. */
+  --hf-field: var(--hf-paper);
+  --hf-ink: #0f1a33;
+  --hf-ink2: #4a556f;
+  --hf-line: #dde2ec;
+  /* The part of the flight line not flown yet: the hairline colour, lighter than it in the dark. */
+  --hf-arc: #dde2ec;
+  --hf-edge: #7c879e;
+  --hf-sky: #1f47c8;
+  --hf-sky-tint: #e7edff;
+  --hf-on-sky: #ffffff;
+  --hf-land: #0b7a72;
+  --hf-land-tint: #dff3f0;
+  --hf-fail: #b3261e;
+  --hf-fail-tint: #fdecea;
+
+  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --hf-say: 700 1.625rem/1.875rem var(--font);
+  /* The title of a page for adding. */
+  --hf-title: 1.625rem;
+  --hf-say2: 700 1.375rem/1.6875rem var(--font);
+  --hf-row-font: 600 1rem/1.3125rem var(--font);
+  --hf-body: 400 1rem/1.375rem var(--font);
+  --hf-button: 600 1rem/1.3125rem var(--font);
+  --hf-note: 400 0.875rem/1.1875rem var(--font);
+
+  --hf-s1: 0.25rem;
+  --hf-s2: 0.5rem;
+  --hf-s3: 0.75rem;
+  --hf-s4: 1.25rem;
+  --hf-s5: 1.5rem;
+  --hf-s6: 2.25rem;
+  /* A button's side padding; a quiet one pulls its text back by it. */
+  --hf-quiet-pad: 1.25rem;
+  --hf-radius-s: 0.625rem;
+  --hf-radius-button: 0.875rem;
+  --hf-shadow: rgb(15 26 51 / 28%);
+  --hf-radius-m: 1rem;
+  --hf-radius-sheet: 1.75rem;
+  --hf-radius-full: 999px;
+  --hf-quick: 120ms;
+  --hf-move: 220ms;
+  --hf-land-time: 320ms;
+  --hf-fade: 600ms;
+
+  /* Old names, for the screens not rebuilt yet. */
+  --text-body: 1rem;
+  --text-title: 1.5rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 2rem;
+  --radius: var(--hf-radius-s);
+  --border-width: 0.125rem;
+  --focus-width: 3px;
+  --duration: var(--hf-quick);
+  --bg: var(--hf-paper);
+  --text: var(--hf-ink);
+  --muted: var(--hf-ink2);
+  --surface: var(--hf-ground);
+  --border: var(--hf-edge);
+  --accent: var(--hf-sky);
+  --on-accent: var(--hf-on-sky);
+  --danger: var(--hf-sky);
+  --on-danger: var(--hf-on-sky);
+  --info-bg: var(--hf-sky-tint);
+  --info-text: var(--hf-sky);
+  --warn-bg: var(--hf-ground);
+  --warn-text: var(--hf-ink);
+  --error-bg: var(--hf-fail-tint);
+  --error-text: var(--hf-fail);
+  --focus: var(--hf-sky);
+}
+
+/* The two dark themes. `data-theme` is set by public/theme.js: the chosen theme, or the system's,
+   whose dark is `dark`, grey and black; `night` is midnight blue. First what both share. */
+:root:is([data-theme='dark'], [data-theme='night']) {
+  color-scheme: dark;
+
+  --hf-page: var(--hf-paper);
+  --hf-row: var(--hf-ground);
+  --hf-field: var(--hf-row-tile);
+  --hf-sky: #9db8ff;
+  --hf-on-sky: var(--hf-paper);
+  --hf-land: #5fd4c6;
+  --hf-fail: #ff9a8f;
+  --hf-shadow: rgb(0 0 0 / 60%);
+}
+
+:root[data-theme='dark'] {
+  --hf-paper: #111214;
+  --hf-ground: #1d1f23;
+  --hf-row-tile: #2c2f35;
+  --hf-ink: #f1f2f4;
+  --hf-ink2: #b0b4bb;
+  --hf-line: #32353b;
+  --hf-arc: #4a4e56;
+  --hf-edge: #8d929b;
+  --hf-sky-tint: #2a2f3d;
+  --hf-land-tint: #17332f;
+  --hf-fail-tint: #3f1d1a;
+}
+
+:root[data-theme='night'] {
+  --hf-paper: #0b1224;
+  --hf-ground: #151e38;
+  --hf-row-tile: #24304f;
+  --hf-ink: #eef2fb;
+  --hf-ink2: #aab4cc;
+  --hf-line: #283455;
+  --hf-arc: #3b4a75;
+  --hf-edge: #8894b0;
+  --hf-sky-tint: #1c2a52;
+  --hf-land-tint: #12393a;
+  --hf-fail-tint: #421a17;
+}
+
+/* What a sheet or a question lays over the rest. `::backdrop` is named: an older WebKit does not
+   let it inherit. */
+:root,
+::backdrop {
+  --hf-scrim: rgb(5 9 20 / 45%);
+}
+
+:root[data-theme='dark'],
+:root[data-theme='dark'] ::backdrop {
+  --hf-scrim: rgb(0 0 0 / 45%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --hf-quick: 0ms;
+    --hf-move: 0ms;
+    --hf-land-time: 0ms;
+    --hf-fade: 0ms;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+/* A control takes the system's own font unless it is told: Arial on Windows. */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+body {
+  margin: 0;
+  font: var(--hf-body);
+  overflow-wrap: anywhere;
+  color: var(--text);
+  background: var(--bg);
+}
+
+::placeholder {
+  color: var(--hf-ink2);
+  opacity: 1;
+}
+
+/* Off, an outline, as the switch; on, a ring as thick as leaves a dot inside. */
+input[type='radio'] {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  border: 2px solid var(--hf-edge);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+input[type='radio']:checked {
+  border: 0.375rem solid var(--hf-sky);
+}
+
+/* Thin bars in the colours of the theme, and none where nothing scrolls. */
+@supports (scrollbar-color: auto) {
+  * {
+    scrollbar-width: thin;
+    /* Not see-through: Chromium paints the bar solid. */
+    scrollbar-color: color-mix(in srgb, var(--hf-edge) 55%, var(--hf-page)) transparent;
+  }
+}
+
+/* An older WebKit knows only its own way. */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--hf-edge);
+    border-radius: var(--hf-radius-full);
+  }
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: 2px;
+  scroll-margin: calc(var(--focus-width) + 2px);
+}
+
+/* Large text on a narrow window (320 px of the default size): margins give their room to words,
+   and what stood side by side goes one under another. */
+@media (max-width: 20rem) {
+  :root {
+    --hf-s4: 0.5rem;
+    --hf-quiet-pad: 0.5rem;
+    --space-3: 0.5rem;
+    --space-4: 0.5rem;
+    /* Long words stay whole. */
+    --hf-say: 700 1.625rem/1.875rem var(--font);
+    --hf-title: 1.5rem;
+  }
+}
+
+/* The first start and the pages for adding: one column, the leading margin, buttons under it or,
+   in a narrow window, at the foot. */
+.page {
+  display: flex;
+  flex-direction: column;
+  max-width: 35rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--hf-s2) 0 var(--hf-s5);
+}
+
+dialog > .page {
+  min-height: 0;
+}
+
+.page > .pin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s1);
+  margin: auto var(--hf-s4) 0;
+  padding-top: var(--hf-s5);
+}
+
+.page > .back {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: flex-start;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 var(--hf-s2) var(--hf-s2);
+  padding: 0;
+  color: var(--hf-sky);
+  background: none;
+  border: 0;
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+.page > .back:hover {
+  background: var(--hf-sky-tint);
+}
+
+@media (min-width: 700px) {
+  .page > .pin {
+    margin-top: 0;
+  }
+}

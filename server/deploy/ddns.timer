@@ -1,0 +1,9 @@
+[Unit]
+Description=Keep the relay's DNS records on this machine's public addresses
+
+[Timer]
+OnCalendar=*:0/5
+OnBootSec=1min
+
+[Install]
+WantedBy=timers.target

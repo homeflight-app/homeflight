@@ -1,0 +1,57 @@
+[package]
+name = "hf-core"
+version.workspace = true
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[features]
+default = ["iroh"]
+# The direct path. Without it (the iOS extensions) every object takes the relay pipe.
+iroh = ["dep:iroh", "dep:hf-transport-iroh"]
+
+[dependencies]
+hf-crypto = { path = "../hf-crypto" }
+hf-delivery = { path = "../hf-delivery" }
+hf-identity = { path = "../hf-identity" }
+hf-note = { path = "../hf-note" }
+hf-pairing = { path = "../hf-pairing" }
+hf-proto = { path = "../hf-proto" }
+hf-transport-iroh = { path = "../hf-transport-iroh", optional = true }
+hf-transport-relay = { path = "../hf-transport-relay" }
+# The prekey's secret string is only exposed through `age::secrecy`, as `hf-crypto` keeps it.
+age = { workspace = true }
+chacha20poly1305 = { workspace = true }
+futures-util = { workspace = true }
+getrandom = { workspace = true }
+hex = { workspace = true }
+iroh = { workspace = true, optional = true }
+rustls = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true, features = ["process"] }
+tokio-tungstenite = { workspace = true }
+webpki-roots = "1"
+zeroize = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", default-features = false, features = ["std", "fs"] }
+
+[target.'cfg(windows)'.dependencies]
+# Free space (`GetDiskFreeSpaceExW`) and a move that never replaces, without `unsafe` here.
+fs4 = "1"
+tempfile = "3"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# `com.apple.quarantine` on received files.
+xattr = "1"
+
+[dev-dependencies]
+hf-relay = { path = "../../server/hf-relay" }
+iroh-relay = { workspace = true }
+reqwest = { workspace = true }
+tokio = { workspace = true, features = ["test-util"] }
+tempfile = "3"
+
+[lints]
+workspace = true

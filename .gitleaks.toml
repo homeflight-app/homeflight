@@ -1,0 +1,15 @@
+# The keys of the tests are made for them and protect nothing.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Test vectors of the wire format, and the test keys of hf-push"
+paths = [
+  '''^spec/vectors/[^/]+\.json$''',
+  '''^server/hf-push/tests/support/keys\.rs$''',
+  '''^server/hf-push/tests/keys_cli\.rs$''',
+]
+
+[[allowlists]]
+description = "The sample nonce of RFC 6455, which opens a WebSocket"
+regexes = ['''dGhlIHNhbXBsZSBub25jZQ==''']

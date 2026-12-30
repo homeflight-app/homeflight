@@ -1,0 +1,127 @@
+#!/usr/bin/env bash
+# Fuzz every target: scripts/fuzz-all [seconds-per-target, default 300] [targets-at-once, default 6]
+# Builds every target once, then runs the binaries at most <targets-at-once> at a time, each with its own
+# corpus, artifact prefix and log. A crash is copied to fuzz/regressions/<target>/ and later runs replay
+# those first. Writes one report per run (~/.cache/homeflight/fuzz/<run>.md) and exits non-zero on any
+# failure.
+set -uo pipefail
+secs="${1:-300}"
+jobs="${2:-6}"
+if ! [[ $secs =~ ^[1-9][0-9]*$ && $jobs =~ ^[1-9][0-9]*$ ]]; then
+  echo "usage: scripts/fuzz-all [seconds] [targets-at-once]" >&2
+  exit 2
+fi
+cd "$(dirname "$0")/.."
+. scripts/lib.sh
+
+date=$(date +%F)
+dir="$cache/fuzz"
+mkdir -p "$dir/corpus" "$dir/artifacts"
+run="$date"
+n=1
+while [ -e "$dir/$run.md" ] || [ -e "$dir/$run" ]; do
+  n=$((n + 1))
+  run="$date-$n"
+done
+report="$dir/$run.md"
+logdir="$dir/$run"
+mkdir -p "$logdir"
+printf '# Fuzz %s (%ss per target, %s at once)\n\n| Target | Result | Seconds |\n|---|---|---|\n' \
+  "$run" "$secs" "$jobs" >"$report"
+
+targets=()
+for f in fuzz/fuzz_targets/*.rs; do targets+=("$(basename "$f" .rs)"); done
+
+pids=()
+declare -A pid_target started rc_of secs_of
+cleanup() {
+  trap - INT TERM
+  for p in "${pids[@]}"; do kill -TERM "$p" 2>/dev/null || true; done
+  wait 2>/dev/null || true
+  echo "fuzz-all interrupted (report: $report)" >&2
+  exit 130
+}
+trap cleanup INT TERM
+
+take_slot
+start_all=$(date +%s)
+echo "== build all targets"
+if ! cargo +"$nightly" fuzz build --fuzz-dir fuzz --target-dir "$slot-fuzz" >"$logdir/build.log" 2>&1; then
+  for t in "${targets[@]}"; do printf '| fuzz %s | build failed | - |\n' "$t" >>"$report"; done
+  printf '\n**FAILED:** build\n\n## build\n\n```\n%s\n```\n' "$(tail -n 40 "$logdir/build.log")" >>"$report"
+  echo "fuzz-all FAILED: build (log: $logdir/build.log, report: $report)" >&2
+  tail -n 20 "$logdir/build.log" >&2
+  exit 1
+fi
+triple=$(rustc +"$nightly" -vV | sed -n 's/^host: //p')
+bindir="$slot-fuzz/$triple/release"
+
+launch() {
+  local t=$1 inputs
+  local corpus="$dir/corpus/$t" reg="fuzz/regressions/$t" log="$logdir/$t.log"
+  mkdir -p "$corpus"
+  inputs=("$corpus")
+  if [ -d "$reg" ] && [ -n "$(ls -A "$reg")" ]; then inputs+=("$reg"); fi
+  touch "$logdir/.$t.start"
+  "$bindir/$t" "${inputs[@]}" -max_total_time="$secs" \
+    -artifact_prefix="$dir/artifacts/$t-" -rss_limit_mb=2048 >"$log" 2>&1 &
+  pids+=("$!")
+  pid_target[$!]=$t
+  started[$t]=$(date +%s)
+  echo "== fuzz $t"
+}
+
+wait_one() {
+  local done rc t
+  if wait -n -p done; then rc=0; else rc=$?; fi
+  t=${pid_target[$done]}
+  unset 'pid_target[$done]'
+  rc_of[$t]=$rc
+  secs_of[$t]=$(( $(date +%s) - started[$t] ))
+  if [ "$rc" -ne 0 ]; then
+    mkdir -p "fuzz/regressions/$t"
+    for a in "$dir/artifacts/$t-"*; do
+      if [ -f "$a" ] && [ "$a" -nt "$logdir/.$t.start" ]; then cp -f "$a" "fuzz/regressions/$t/"; fi
+    done
+  fi
+}
+
+running=0
+for t in "${targets[@]}"; do
+  while [ "$running" -ge "$jobs" ]; do
+    wait_one
+    running=$((running - 1))
+  done
+  launch "$t"
+  running=$((running + 1))
+done
+while [ "$running" -gt 0 ]; do
+  wait_one
+  running=$((running - 1))
+done
+trap - INT TERM
+
+failed=()
+for t in "${targets[@]}"; do
+  rc=${rc_of[$t]:-1}
+  if [ "$rc" -eq 0 ]; then
+    result=ok
+  else
+    result="FAILED ($rc)"
+    failed+=("$t")
+  fi
+  printf '| fuzz %s | %s | %s |\n' "$t" "$result" "${secs_of[$t]:-0}" >>"$report"
+done
+if [ ${#failed[@]} -gt 0 ]; then
+  {
+    printf '\n**FAILED:** %s\n' "${failed[*]}"
+    for t in "${failed[@]}"; do
+      printf '\n## fuzz %s\n\n```\n%s\n```\n' "$t" "$(tail -n 40 "$logdir/$t.log")"
+    done
+  } >>"$report"
+  echo "fuzz-all FAILED: ${failed[*]} (report: $report)" >&2
+  exit 1
+fi
+total=$(($(date +%s) - start_all))
+printf '\nAll green in %ss.\n' "$total" >>"$report"
+echo "fuzz-all ok in ${total}s ($secs s per target, $jobs at once; report: $report)"

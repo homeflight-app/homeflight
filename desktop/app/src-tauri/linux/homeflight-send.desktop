@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Service
+Name=Send with Homeflight
+Name[es]=Enviar con Homeflight
+Name[gl]=Enviar con Homeflight
+Name[fr]=Envoyer avec Homeflight
+Name[de]=Mit Homeflight senden
+Name[pt]=Enviar com o Homeflight
+Name[it]=Invia con Homeflight
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=all/allfiles;
+Actions=sendWithHomeflight;
+
+[Desktop Action sendWithHomeflight]
+Name=Send with Homeflight
+Name[es]=Enviar con Homeflight
+Name[gl]=Enviar con Homeflight
+Name[fr]=Envoyer avec Homeflight
+Name[de]=Mit Homeflight senden
+Name[pt]=Enviar com o Homeflight
+Name[it]=Invia con Homeflight
+Exec=homeflight send %F

@@ -1,0 +1,18 @@
+[package]
+name = "hf-proto"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[dependencies]
+minicbor = { workspace = true }
+
+[dev-dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+hex = { workspace = true }
+proptest = { workspace = true }
+
+[lints]
+workspace = true

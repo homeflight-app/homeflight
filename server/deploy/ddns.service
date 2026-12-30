@@ -1,0 +1,7 @@
+[Unit]
+Description=Update the relay's DNS records with this machine's public addresses
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/homeflight/server/deploy
+ExecStart=%h/homeflight/server/deploy/ddns.sh

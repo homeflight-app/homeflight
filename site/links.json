@@ -1,0 +1,21 @@
+{
+  "app_store": "REPLACE_LINK_APP_STORE",
+  "play": "REPLACE_LINK_GOOGLE_PLAY",
+  "source": "https://github.com/homeflight-app/homeflight",
+  "windows": "REPLACE_LINK_WINDOWS",
+  "mac": "REPLACE_LINK_MAC",
+  "deb": "REPLACE_LINK_DEB",
+  "rpm": "REPLACE_LINK_RPM",
+  "arch": "REPLACE_LINK_ARCH",
+  "contact": "toxolabs@protonmail.com",
+  "price_eur": 5,
+  "windows_signed": false,
+  "mac_signed": true,
+  "sha256": {
+    "windows": "REPLACE_SHA256_WINDOWS",
+    "mac": "REPLACE_SHA256_MAC",
+    "deb": "REPLACE_SHA256_DEB",
+    "rpm": "REPLACE_SHA256_RPM",
+    "arch": "REPLACE_SHA256_ARCH"
+  }
+}

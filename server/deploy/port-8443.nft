@@ -1,0 +1,12 @@
+# Only while devices still have the relay's address of before, with :8443 (MIGRATION.md, step 6): what comes to
+# 8443/tcp goes to Caddy's 443/tcp, and nftables.conf then counts it and lets it in as any other. A table of its
+# own, so that it goes away alone. Loaded again, it replaces itself.
+table ip homeflight_8443
+delete table ip homeflight_8443
+
+table ip homeflight_8443 {
+    chain prerouting {
+        type nat hook prerouting priority dstnat; policy accept;
+        fib daddr type local tcp dport 8443 redirect to :443
+    }
+}

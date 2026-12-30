@@ -1,0 +1,26 @@
+[package]
+name = "hf-malloc"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[target.'cfg(all(target_os = "linux", target_env = "gnu"))'.dependencies]
+libc = "0.2"
+
+# The workspace forbids `unsafe_code`, and glibc's `mallopt` can only be called with it. That one call is all this
+# crate is for: it allows it there, and anywhere else here it is still an error.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+dbg_macro = "deny"
+print_stdout = "deny"
+too_many_lines = "deny"
+cognitive_complexity = "deny"

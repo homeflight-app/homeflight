@@ -1,0 +1,17 @@
+[package]
+name = "hf-pairing"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[dependencies]
+hf-proto = { path = "../hf-proto" }
+hf-crypto = { path = "../hf-crypto" }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+hex = { workspace = true }
+
+[lints]
+workspace = true

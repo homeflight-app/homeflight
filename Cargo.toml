@@ -1,0 +1,80 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "desktop/*", "desktop/app/src-tauri", "server/*"]
+exclude = ["desktop/app", "server/deploy", "third_party"]
+
+# The version of the app and of `hf-cli`; `scripts/release-version` checks the files that must repeat it.
+[workspace.package]
+version = "0.1.0"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+dbg_macro = "deny"
+print_stdout = "deny" # binaries allow it with #![allow] in main.rs
+too_many_lines = "deny"
+cognitive_complexity = "deny"
+
+[workspace.dependencies]
+minicbor = { version = "2.3", features = ["alloc"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hex = "0.4"
+proptest = "1"
+ed25519-dalek = "3.0"
+x25519-dalek = "3.0"
+blake3 = "1.8"
+zeroize = "1.8"
+subtle = "2.6"
+chacha20poly1305 = "0.11"
+getrandom = "0.4"
+age = { version = "0.13", default-features = false }
+snow = { version = "0.10", default-features = false, features = ["default-resolver", "use-chacha20poly1305", "use-blake2", "use-curve25519", "use-getrandom", "std"] }
+spake2 = "0.4"
+argon2 = { version = "0.5", default-features = false, features = ["alloc", "zeroize"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "ws"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync"] }
+tower = { version = "0.5", features = ["util"] }
+toml = "0.9"
+iroh = { version = "1.7", default-features = false, features = ["portmapper", "tls-ring"] }
+iroh-mdns-address-lookup = "0.6"
+iroh-relay = { version = "1.7", default-features = false, features = ["server", "tls-ring"] }
+rcgen = "0.14"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "http2", "json"] }
+jsonwebtoken = { version = "12", features = ["rust_crypto"] }
+url = "2.5"
+idna = "1.1"
+unicode-security = "0.1"
+psl = "2"
+infer = { version = "0.22", default-features = false, features = ["alloc"] }
+tracing = "0.1"
+tokio-tungstenite = { version = "0.29", features = ["rustls-tls-webpki-roots"] }
+futures-util = "0.3"
+uniffi = "0.33"
+
+# The ciphers, the hashes and QUIC, optimised in debug builds too: a test that seals, sends and opens files of some
+# blocks of 16 MiB spent half a minute of processor on them, and beside others ran out of its time.
+[profile.dev.package]
+age.opt-level = 3
+blake3.opt-level = 3
+chacha20.opt-level = 3
+chacha20poly1305.opt-level = 3
+cipher.opt-level = 3
+noq.opt-level = 3
+noq-proto.opt-level = 3
+noq-udp.opt-level = 3
+poly1305.opt-level = 3
+universal-hash.opt-level = 3
+
+# Copied to change it: third_party/README.md.
+[patch.crates-io]
+n0-dns-resolver = { path = "third_party/n0-dns-resolver" }
+tauri-plugin-single-instance = { path = "third_party/tauri-plugin-single-instance" }

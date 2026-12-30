@@ -1,0 +1,106 @@
+{
+  "family": "envelope-header",
+  "notes": "Clear header of object 0 and its sender tag.",
+  "spec": "wire.md §4.1, §4.2, §2.2",
+  "vectors": [
+    {
+      "cbor": "a6010102505a0b28ad7f844776803ab5369d7186c303190140041a6b1b3d000501065820913a9faee4423e3f494c7808d8fa4d0338eb81a16edf0f4c6a28b4c9438981b3",
+      "cddl": "envelope-header",
+      "description": "header of a kind-1 transfer of 313 bytes (padded 320) in one chunk, with its sender tag (§4.1, §4.2)",
+      "expect": "accept",
+      "inputs": {
+        "chunk_count": 1,
+        "padded_size": 320,
+        "prekey_created": 1796947200,
+        "send_token": "ee69865581d9a482c717470710854173",
+        "transfer_id": "5a0b28ad7f844776803ab5369d7186c3"
+      },
+      "name": "header-kind1",
+      "outputs": {
+        "sender_tag": "913a9faee4423e3f494c7808d8fa4d0338eb81a16edf0f4c6a28b4c9438981b3",
+        "sender_tag_key": "ab16897349e22559250902e6894abaf800f8c819fb4bd108cf847264e0893d3e"
+      }
+    },
+    {
+      "cbor": "a800811863010102505a0b28ad7f844776803ab5369d7186c303190140041a6b1b3d000501065820913a9faee4423e3f494c7808d8fa4d0338eb81a16edf0f4c6a28b4c9438981b3186301",
+      "cddl": "envelope-header",
+      "description": "header whose crit lists key 99, unknown to v1 (§2.2 rule 2)",
+      "error": "critical-unknown",
+      "expect": "reject",
+      "inputs": {},
+      "name": "crit-unknown"
+    },
+    {
+      "cbor": "a7010102505a0b28ad7f844776803ab5369d7186c303190140041a6b1b3d000501065820913a9faee4423e3f494c7808d8fa4d0338eb81a16edf0f4c6a28b4c9438981b307505a0b28ad7f844776803ab5369d7186c3",
+      "cddl": "envelope-header",
+      "description": "header carrying the reserved key 7: rejected, unlike an unknown key (§4.1)",
+      "error": "bad-request",
+      "expect": "reject",
+      "inputs": {},
+      "name": "header-key-7"
+    },
+    {
+      "cbor": "a7008102010102505a0b28ad7f844776803ab5369d7186c303190140041a6b1b3d000501065820913a9faee4423e3f494c7808d8fa4d0338eb81a16edf0f4c6a28b4c9438981b3",
+      "cddl": "envelope-header",
+      "description": "header whose crit lists key 2, which v1 knows: accepted by a decoder (senders MUST NOT do this) (§2.2 rule 2)",
+      "expect": "accept",
+      "inputs": {},
+      "name": "crit-known",
+      "outputs": {}
+    },
+    {
+      "cbor": "a6010202505a0b28ad7f844776803ab5369d7186c303190140041a6b1b3d000501065820913a9faee4423e3f494c7808d8fa4d0338eb81a16edf0f4c6a28b4c9438981b3",
+      "cddl": "envelope-header",
+      "description": "suite 2 is not defined (§4.6 step 1)",
+      "error": "unsupported-version",
+      "expect": "reject",
+      "inputs": {},
+      "name": "suite-2"
+    },
+    {
+      "cbor": "a60101024f5a0b28ad7f844776803ab5369d718603190140041a6b1b3d000501065820913a9faee4423e3f494c7808d8fa4d0338eb81a16edf0f4c6a28b4c9438981b3",
+      "cddl": "envelope-header",
+      "description": "transfer id of 15 bytes",
+      "error": "bad-request",
+      "expect": "reject",
+      "inputs": {},
+      "name": "transfer-id-15-bytes"
+    },
+    {
+      "cbor": "a5010102505a0b28ad7f844776803ab5369d7186c303190140041a6b1b3d000501",
+      "cddl": "envelope-header",
+      "description": "required key 6 missing (§2.2 rule 3)",
+      "error": "bad-request",
+      "expect": "reject",
+      "inputs": {},
+      "name": "missing-sender-tag"
+    },
+    {
+      "cbor": "a70080010102505a0b28ad7f844776803ab5369d7186c303190140041a6b1b3d000501065820913a9faee4423e3f494c7808d8fa4d0338eb81a16edf0f4c6a28b4c9438981b3",
+      "cddl": "envelope-header",
+      "description": "header with an empty crit: malformed, key 0 is omitted instead (§2.2 rule 2)",
+      "error": "bad-request",
+      "expect": "reject",
+      "inputs": {},
+      "name": "crit-empty"
+    },
+    {
+      "cbor": "a6010102505a0b28ad7f844776803ab5369d7186c303190140041a6b1b3d000502065820913a9faee4423e3f494c7808d8fa4d0338eb81a16edf0f4c6a28b4c9438981b3",
+      "cddl": "envelope-header",
+      "description": "padded_size 320 with chunk_count 2: ceil(320 / 16 MiB) = 1 (§4.1)",
+      "error": "bad-request",
+      "expect": "reject",
+      "inputs": {},
+      "name": "chunk-count-mismatch"
+    },
+    {
+      "cbor": "a6010102505a0b28ad7f844776803ab5369d7186c3031b0000004000000001041a6b1b3d0005194001065820913a9faee4423e3f494c7808d8fa4d0338eb81a16edf0f4c6a28b4c9438981b3",
+      "cddl": "envelope-header",
+      "description": "padded_size 256 GiB + 1 with its chunk_count 16385: above 16384 chunks (§4.1, §4.3)",
+      "error": "bad-request",
+      "expect": "reject",
+      "inputs": {},
+      "name": "chunk-count-16385"
+    }
+  ]
+}

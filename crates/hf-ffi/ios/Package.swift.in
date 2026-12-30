@@ -1,0 +1,29 @@
+// swift-tools-version: 5.9
+// Homeflight's engine library for iOS, version @VERSION@ (@HASH@), iOS @IOS@ and macOS 14.
+// Filled from crates/hf-ffi/ios/Package.swift.in by scripts/build-ios-ffi; do not edit the copy.
+
+import PackageDescription
+
+let package = Package(
+    name: "HomeflightCore",
+    platforms: [.iOS(.v@IOS@), .macOS(.v14)],
+    products: [
+        .library(name: "HomeflightCore", targets: ["HomeflightCore"]),
+        .library(name: "HomeflightCoreLite", targets: ["HomeflightCoreLite"]),
+    ],
+    targets: [
+        // HomeflightCoreLite has iOS slices only, so its product is valid for iOS only.
+        .binaryTarget(name: "HomeflightCoreFFI", path: "HomeflightCore.xcframework"),
+        .binaryTarget(name: "HomeflightCoreLiteFFI", path: "HomeflightCoreLite.xcframework"),
+        .target(
+            name: "HomeflightCore",
+            dependencies: ["HomeflightCoreFFI"],
+            path: "Sources/HomeflightCore"
+        ),
+        .target(
+            name: "HomeflightCoreLite",
+            dependencies: ["HomeflightCoreLiteFFI"],
+            path: "Sources/HomeflightCoreLite"
+        ),
+    ]
+)

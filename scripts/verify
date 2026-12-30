@@ -1,0 +1,183 @@
+#!/usr/bin/env bash
+# Quality gate: scripts/verify [changed|full]
+#   changed  sizes, fmt, clippy and tests of the crates changed against the integration branch (staged
+#            files with HF_STAGED=1, as in the hook) plus their reverse dependencies. Docs-only: no cargo.
+#   full     the whole workspace, vectorgen clippy and check.py, fuzz crate check, the release
+#            --ignored tests (1 GiB, relation, perf, push timing, flood memory).
+set -euo pipefail
+mode="${1:-changed}"
+case "$mode" in changed | full) ;; *) echo "usage: scripts/verify [changed|full]" >&2; exit 2 ;; esac
+cd "$(dirname "$0")/.."
+. scripts/lib.sh
+
+failed=()
+run() {
+  local label=$1
+  shift
+  echo "== $label"
+  "$@" || failed+=("$label")
+}
+finish() {
+  if [ ${#failed[@]} -gt 0 ]; then
+    echo "verify FAILED: ${failed[*]}" >&2
+    exit 1
+  fi
+  echo "verify ok ($mode)"
+}
+skip() {
+  echo "== $1 SKIPPED: $2"
+  if [ "${CI:-}" = true ]; then failed+=("$1"); fi
+}
+app_check() {
+  if ! command -v node >/dev/null 2>&1; then
+    skip app "no node"
+    return
+  fi
+  if [ ! -d desktop/app/node_modules ]; then
+    npm --prefix desktop/app ci --ignore-scripts
+  fi
+  npm --prefix desktop/app run check
+}
+e2e_check() {
+  if ! command -v node >/dev/null 2>&1; then
+    skip e2e "no node"
+    return
+  fi
+  if [ ! -d desktop/app/node_modules ]; then
+    npm --prefix desktop/app ci --ignore-scripts
+  fi
+  if ! npx --prefix desktop/app playwright install --dry-run chromium >/dev/null 2>&1 ||
+    ! (cd desktop/app && node --input-type=module -e \
+      'import { chromium } from "@playwright/test"; const b = await chromium.launch(); await b.close();' \
+      >/dev/null 2>&1); then
+    skip e2e "Playwright's Chromium does not start here"
+    return
+  fi
+  npm --prefix desktop/app run e2e
+}
+fuzz_check() {
+  if cargo +"$nightly" --version >/dev/null 2>&1; then
+    run fuzz-check env CARGO_TARGET_DIR="$slot-fuzz" \
+      cargo +"$nightly" check --locked --manifest-path fuzz/Cargo.toml --bins
+  else
+    skip fuzz-check "no $nightly toolchain (CI installs it)"
+  fi
+}
+
+if [ "$mode" = full ]; then
+  take_slot
+  run sizes scripts/check-sizes
+  run budget scripts/check-budget
+  run notices python3 -I scripts/notices.py --check
+  run i18n python3 -I tools/i18n/check.py
+  run pictures python3 -I tools/pictures/check.py
+  run i18n-test python3 -I -m unittest discover -s tools/i18n -p test_gen.py
+  run tools python3 -I -m unittest discover -s tools/release
+  run site python3 -I site/check.py
+  run sounds python3 -I tools/sounds/make.py --check
+  run fmt cargo fmt --all --check
+  run clippy cargo clippy --locked --workspace --all-targets -- -D warnings
+  run clippy-vectorgen env CARGO_TARGET_DIR="$slot-vectorgen" \
+    cargo clippy --locked --manifest-path tools/vectorgen/Cargo.toml --all-targets -- -D warnings
+  run test scripts/test-all --locked --workspace
+  run test-light cargo test --locked -p hf-core --no-default-features --test service_send --test queue_quota
+  run app app_check
+  run e2e e2e_check
+  if cargo deny --version >/dev/null 2>&1; then
+    run deny cargo deny check licenses advisories bans
+  else
+    skip deny "no cargo-deny"
+  fi
+  # The fuzz crate is outside the workspace, so only this step builds it.
+  fuzz_check
+  if [ -x "$HOME/.cache/cddl/bin/cddl" ]; then
+    run vectorgen-check python3 -I tools/vectorgen/check.py
+  else
+    skip vectorgen-check "no ~/.cache/cddl/bin/cddl"
+  fi
+  run envelope-memory cargo test --locked --release -p hf-crypto --test envelope_memory -- --ignored
+  run push-timing-ignored cargo test --locked --release -p hf-push --lib -- --ignored
+  run flood-memory cargo test --locked --release -p hf-push --test flood_memory -- --ignored
+  run receive-memory cargo test --locked --release -p hf-cli --test receive_memory -- --ignored
+  finish
+  exit 0
+fi
+
+# changed
+staged=()
+[ -n "${HF_STAGED:-}" ] && staged=(--staged)
+files=()
+targets=()
+out=$(scripts/changed-crates "${staged[@]}" --files) || { echo "verify FAILED: changed-crates" >&2; exit 1; }
+if [ -n "$out" ]; then mapfile -t files <<<"$out"; fi
+out=$(scripts/changed-crates "${staged[@]}") || { echo "verify FAILED: changed-crates" >&2; exit 1; }
+if [ -n "$out" ]; then mapfile -t targets <<<"$out"; fi
+[ ${#files[@]} -gt 0 ] && run sizes scripts/check-sizes "${files[@]}"
+run budget scripts/check-budget
+run notices python3 -I scripts/notices.py --check
+i18n=0
+app=0
+tools=0
+for f in "${files[@]}"; do
+  case "$f" in
+    i18n/* | tools/i18n/*) i18n=1 ;;
+    desktop/app/*) app=1 ;;
+    scripts/mac-dmg | .github/workflows/release.yml | tools/release/*) tools=1 ;;
+  esac
+done
+if [ "$i18n" -eq 1 ]; then
+  run i18n python3 -I tools/i18n/check.py
+  run pictures python3 -I tools/pictures/check.py
+  run i18n-test python3 -I -m unittest discover -s tools/i18n -p test_gen.py
+fi
+[ "$app" -eq 1 ] && run app app_check
+[ "$tools" -eq 1 ] && run tools python3 -I -m unittest discover -s tools/release
+case " ${files[*]} " in *" assets/sounds/"* | *" tools/sounds/"*) run sounds python3 -I tools/sounds/make.py --check ;; esac
+
+pkgs=()
+fmtargs=()
+vectorgen=0
+fuzz=0
+# The workspace crates the fuzz crate depends on (its path dependencies).
+fuzzdeps=" "
+while read -r d; do
+  fuzzdeps+="$(basename "$d") "
+done < <(sed -n 's|.*path = "\.\./\([^"]*\)".*|\1|p' fuzz/Cargo.toml)
+for t in "${targets[@]}"; do
+  case "$t" in
+    "") ;;
+    @all) pkgs=(--workspace); fmtargs=(--all); fuzz=1; break ;;
+    @vectorgen) vectorgen=1 ;;
+    @fuzz) fuzz=1 ;;
+    *)
+      if [[ $fuzzdeps == *" $t "* ]]; then fuzz=1; fi
+      pkgs+=(-p "$t")
+      fmtargs+=(-p "$t")
+      ;;
+  esac
+done
+
+if [ ${#pkgs[@]} -gt 0 ] || [ $vectorgen -eq 1 ] || [ $fuzz -eq 1 ]; then
+  take_slot
+  if [ ${#pkgs[@]} -gt 0 ]; then
+    echo "== crates: ${pkgs[*]}"
+    run fmt cargo fmt --check "${fmtargs[@]}"
+    run clippy cargo clippy "${pkgs[@]}" --all-targets -- -D warnings
+    # The iOS extensions build the engine without iroh.
+    case " ${pkgs[*]} " in *" hf-core "*) run check-light cargo clippy -p hf-core --no-default-features -- -D warnings ;; esac
+    [ $fuzz -eq 1 ] && run fuzz-lock cargo metadata --locked --format-version 1 --manifest-path fuzz/Cargo.toml >/dev/null
+    # The tests are the long part: say what is already wrong before them.
+    if [ ${#failed[@]} -gt 0 ]; then finish; fi
+    run test scripts/test-all "${pkgs[@]}"
+  fi
+  if [ $vectorgen -eq 1 ]; then
+    run clippy-vectorgen env CARGO_TARGET_DIR="$slot-vectorgen" \
+      cargo clippy --manifest-path tools/vectorgen/Cargo.toml --all-targets -- -D warnings
+  fi
+  if [ $fuzz -eq 1 ]; then
+    fuzz_check
+  fi
+else
+  echo "== no Rust changes: cargo skipped"
+fi
+finish

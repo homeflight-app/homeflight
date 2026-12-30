@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- Written by site/build.py from site/src and site/text. Do not edit it here. -->
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${page.title}</title>
+${block.head}
+<meta name="theme-color" content="#1f47c8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a37a0" media="(prefers-color-scheme: dark)">
+${block.icons}
+<style>
+${block.style}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">${skip}</a>
+<div class="band">
+<header class="wrap">
+  <a class="brand" href="${root}">${block.bird}<span>Homeflight</span></a>
+  <nav aria-label="${nav.label}">
+    <a href="${root}download/"${current.download}>${nav.download}</a>
+    <a class="help" href="${root}support/"${current.support}>${nav.support}</a>
+    <details>
+      <summary><span class="unseen">${nav.language}: </span><span class="long">${language}</span><span class="short">${code}</span></summary>
+      <ul>
+${block.languages}
+      </ul>
+    </details>
+  </nav>
+</header>
+</div>
+<main id="content">
+${block.body}
+</main>
+<footer class="band">
+  <div class="wrap">
+    ${block.landed}
+    ${block.signature}
+    ${block.again}
+    <nav aria-label="${nav.foot_label}">
+      <a href="${root}download/">${nav.download}</a>
+      <a href="${root}support/">${nav.support}</a>
+      <a href="${root}privacy/">${nav.privacy}</a>
+      <a href="${root}terms/">${nav.terms}</a>
+      <a href="${link.source}">${nav.source}</a>
+    </nav>
+    <nav class="tongues" aria-label="${nav.language}">
+      <ul role="list">
+${block.languages}
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

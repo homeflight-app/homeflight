@@ -1,0 +1,53 @@
+{
+  "family": "pow",
+  "notes": "Argon2id proof of work. Leading zero bits are counted from the most significant bit of the first output byte.",
+  "spec": "wire.md §8.5",
+  "vectors": [
+    {
+      "cbor": "a2015820eee454a8f5ce4044ad741eb0c53bcd4709565de6ad358dcbbb2f3f68ec3dd833025000000000000000000000000000000040",
+      "cddl": "pow-solution",
+      "description": "first nonce (16-byte big-endian counter from 0) reaching 7 leading zero bits with the default parameters (§8.5)",
+      "expect": "accept",
+      "inputs": {
+        "associated_data": "homeflight/v1/pow",
+        "bits": 7,
+        "challenge": "eee454a8f5ce4044ad741eb0c53bcd4709565de6ad358dcbbb2f3f68ec3dd833",
+        "iterations": 1,
+        "lanes": 1,
+        "mailbox_pk": "faef58c9495cb6e2342f30e8d74e0a3f66f9e2f4d220804cbb4b342440d47ec8",
+        "memory_kib": 4096,
+        "search": "nonce = counter as 16-byte big-endian, counter = 0, 1, 2, ..."
+      },
+      "name": "pow-default",
+      "outputs": {
+        "argon2id_output": "0153de0a8feeac0bf727e82814d0d2f1f033309f06ea83735c2e953c7c95eee2",
+        "leading_zero_bits": 7,
+        "nonce": "00000000000000000000000000000040"
+      }
+    },
+    {
+      "cbor": "a2015820eee454a8f5ce4044ad741eb0c53bcd4709565de6ad358dcbbb2f3f68ec3dd833025000000000000000000000000000000000",
+      "cddl": "pow-solution",
+      "description": "a nonce whose output has fewer than 7 leading zero bits (§8.5 rule 4)",
+      "error": "pow-invalid",
+      "expect": "reject",
+      "inputs": {
+        "argon2id_output": "70e45b0314375c23e53a242f12a43b5836ffdf574035a03c069e766026508955",
+        "leading_zero_bits": 1,
+        "nonce": "00000000000000000000000000000000"
+      },
+      "name": "pow-too-few-bits"
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "the found nonce evaluated without the associated data: a different output (§8.5 rule 2)",
+      "error": "output 322bd1a0c4ca086c4fff997921e071da103ed42459e3e370cc9531d39fc97cd6 differs",
+      "expect": "reject",
+      "inputs": {
+        "nonce": "00000000000000000000000000000040"
+      },
+      "name": "pow-no-associated-data"
+    }
+  ]
+}

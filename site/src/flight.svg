@@ -1,0 +1,17 @@
+<svg class="flight" viewBox="0 -90 640 690" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="${home.flight_label}">
+  <path class="ahead" d="M86 300Q262 -180 430 300"/>
+  <path class="flown" pathLength="100" d="M86 300Q262 -180 430 300"/>
+  <circle class="dot" cx="86" cy="300" r="7"/>
+  <circle class="ring" cx="430" cy="300" r="7"/>
+  <rect class="shell" x="16" y="326" width="140" height="274" rx="25"/>
+  <rect class="screen" x="24" y="334" width="124" height="258" rx="18"/>
+  <g transform="translate(34 380) scale(1.445)">${photo}</g>
+  <path class="glyph" d="M86 546v-26m-9 9l9-9l9 9m-16 7h-5v24h24v-24h-5"/>
+  <rect class="shell" x="240" y="326" width="380" height="242" rx="18"/>
+  <rect class="screen" x="250" y="336" width="360" height="222" rx="10"/>
+  <path class="shell" d="M196 576h444v4q0 20-22 20H218q-22 0-22-20z"/>
+  <path class="folder-back" d="M334 406q0-10 10-10h46l14 14h112q10 0 10 10v104H334z"/>
+  <g class="lands"><g transform="translate(377 366) scale(1.47)">${photo}</g></g>
+  <path class="folder" d="M326 450q0-9 9-9h190q9 0 9 9v75q0 12-12 12H338q-12 0-12-12z"/>
+  <g class="flies"><g transform="translate(342 115) rotate(10) scale(.9) translate(-338 -536.5)">${bird}</g></g>
+</svg>

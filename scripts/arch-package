@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# The Arch package from the .deb, with desktop/app/src-tauri/linux/arch. On Arch, as a user that is not root.
+#   scripts/arch-package <deb> <out dir>
+set -euo pipefail
+if [ $# -ne 2 ]; then
+  echo "usage: scripts/arch-package <deb> <out dir>" >&2
+  exit 2
+fi
+deb=$(realpath "$1")
+out=$(realpath "$2")
+arch="$(dirname "$(realpath "$0")")/../desktop/app/src-tauri/linux/arch"
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+cp "$arch/PKGBUILD" "$arch/homeflight.install" "$work/"
+cd "$work"
+version=$(sed -n 's/^pkgver=//p' PKGBUILD)
+cp "$deb" "Homeflight_${version}_amd64.deb"
+sum=$(sha256sum "Homeflight_${version}_amd64.deb" | cut -d' ' -f1)
+sed -i "s/^sha256sums=(.*)$/sha256sums=($sum)/" PKGBUILD
+grep -q "^sha256sums=($sum)$" PKGBUILD
+# Nothing is compiled: what it depends on is not needed here.
+PKGDEST="$out" PKGEXT=.pkg.tar.zst makepkg --nodeps

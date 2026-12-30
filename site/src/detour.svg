@@ -1,0 +1,13 @@
+<svg class="detour" viewBox="0 0 960 300" role="img" aria-label="${home.detour_label}">
+  <path class="round" d="M66 92C100 20 190 14 250 62S360 176 470 142S600 26 690 66S850 40 880 104"/>
+  <g class="stop"><path d="M222 28h76q18 0 18 18v36q0 18-18 18h-46l-22 20v-20h-8q-18 0-18-18V46q0-18 18-18z"/></g>
+  <path class="stop" d="M434 172a28 28 0 0 1 2-56a40 40 0 0 1 77-8a32 32 0 0 1 5 64z"/>
+  <g class="stop"><circle cx="690" cy="66" r="40"/><path class="arrow" d="M690 46v38m-15-15l15 15l15-15"/></g>
+  <path class="way" d="M66 214Q470 330 880 196"/>
+  <rect class="body" x="36" y="96" width="60" height="112" rx="13"/><rect class="glass" x="41" y="101" width="50" height="102" rx="9"/>
+  <g transform="translate(48 130) scale(.5)">${photo}</g>
+  <rect class="body" x="814" y="106" width="132" height="84" rx="9"/><rect class="glass" x="820" y="112" width="120" height="72" rx="5"/>
+  <path class="body" d="M800 193h160q0 12-12 12H812q-12 0-12-12z"/>
+  <path class="folder-back" d="M852 135q0-4 4-4h16l5 5h26q4 0 4 4v30h-55z"/><path class="folder" d="M849 146q0-4 4-4h54q4 0 4 4v24q0 5-5 5h-52q-5 0-5-5z"/>
+  <g transform="translate(476 262) rotate(8) scale(.17) translate(-338 -536.5)">${bird}</g>
+</svg>

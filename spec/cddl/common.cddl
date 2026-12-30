@@ -1,0 +1,45 @@
+; Homeflight wire format, version 1: common definitions.
+; Normative text: spec/wire.md. The files in spec/cddl/ form ONE schema and are
+; validated together, concatenated in this order: common, identity, envelope,
+; control, pairing, relay, push.
+;
+; Conventions (wire.md §2):
+; - Every extensible map uses unsigned integer keys. Key 0, when present, is the
+;   list of keys the receiver MUST understand ("crit"). Unknown keys that are not
+;   listed in crit MUST be ignored.
+; - signed<T> carries the exact encoded bytes of T; verifiers never re-encode.
+; - Every item is in the core deterministic encoding; maps have at most 64 entries
+;   (wire.md §2.1).
+
+time = uint .le 1099511627775      ; seconds since 1970-01-01T00:00:00Z, below 2^40 (wire.md §2.1)
+id16 = bstr .size 16
+hash32 = bstr .size 32             ; BLAKE3-256 unless stated otherwise
+sha256 = bstr .size 32
+ed25519-pk = bstr .size 32
+ed25519-sig = bstr .size 64
+
+device-id = id16                   ; wire.md §3.1
+transfer-id = id16
+mailbox-id = id16                  ; wire.md §8.1
+relation-id = id16
+folder-id = id16
+send-token = bstr .size 16
+
+; age 0.13 canonical recipient string: "age1pq1..." for age::pq prekeys,
+; "age1..." (X25519) only for the hf-push sealed box.
+age-recipient = tstr .size (1..4096)
+; A binary (not armored) age file.
+age-object = bstr
+
+crit = [1*16 uint]                 ; empty is malformed: no crit means key 0 absent
+; `any` is looser than the wire: unknown values still obey §2.1 (no floats or
+; tags, depth and embedding limits), so this admits only what a v1 decoder skips.
+ext = (* uint => any)
+
+signed<T> = [
+  body: bstr .cbor T,
+  sig: ed25519-sig,
+]
+
+platform = uint                    ; 1 linux, 2 windows, 3 macos, 4 ios, 5 ipados, 6 android; others kept
+push-service = 1 / 2               ; apns, fcm

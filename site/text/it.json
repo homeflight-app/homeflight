@@ -1,0 +1,229 @@
+{
+  "language": "Italiano",
+  "skip": "Vai al contenuto",
+  "signature": "",
+
+  "nav.label": "Principale",
+  "nav.foot_label": "Piè di pagina",
+  "nav.language": "Lingua",
+  "nav.home": "Pagina iniziale",
+  "nav.on_page": "In questa pagina",
+  "nav.download": "Scarica",
+  "nav.support": "Aiuto",
+  "nav.privacy": "Privacy",
+  "nav.terms": "Condizioni",
+  "nav.source": "Codice sorgente",
+
+  "home.title": "Homeflight: foto e file sul computer",
+  "home.description": "Invia foto e file ai tuoi dispositivi e alle persone di cui ti fidi, senza chat né cloud. iPhone, iPad, Android, Windows, Mac e Linux.",
+  "home.headline_1": "Condividi.",
+  "home.headline_2": "Fatto.",
+  "home.lead": "Invia foto e file ai tuoi dispositivi e alle persone di cui ti fidi, senza chat né cloud.",
+  "home.button": "Scarica per il computer",
+  "home.facts": "iPhone, iPad, Android, Windows, Mac e Linux. Gratis sul computer. Senza account.",
+  "home.touch": "Sei al telefono? Apri homeflight.app sul tuo computer.",
+  "home.phones": "Per il telefono:",
+  "phones.not_yet": "L’app per telefono non è ancora negli store. Puoi già usare Homeflight tra due computer.",
+  "home.flight_label": "Una foto va in un solo volo dal telefono alla sua cartella sul computer.",
+  "home.steps": "Per cominciare",
+  "home.step1": "Installalo sul computer",
+  "home.step1_text": "Windows, Mac o Linux. Apri Homeflight e vedrai un codice.",
+  "home.step1_shot": "Homeflight su un computer, con il codice in vista",
+  "home.step2": "Inquadra il codice con il telefono",
+  "home.step2_text": "Apri Homeflight sul telefono e scansiona il codice. Se sui due schermi vedi le stesse quattro figure, rispondi di sì sul computer. Si fa una volta sola.",
+  "home.step2_shot": "Un telefono che inquadra il codice del computer",
+  "home.step3": "Tocca Condividi su una foto",
+  "home.step3_text": "Scegli Homeflight e il tuo computer. La foto arriva nella sua cartella.",
+  "home.step3_shot": "Il menu Condividi del telefono, aperto su una foto",
+  "home.pictures_label": "Disegno di un computer e di un telefono con le stesse quattro figure sullo schermo: una volpe, una barca a vela, un fungo e una chiave.",
+  "home.why": "Perché non una chat o un cloud?",
+  "home.detour_label": "Una linea grigia va dal telefono al computer passando da una chat, un cloud e un download. Una linea blu va dall’uno all’altro in una sola curva.",
+  "home.why_text": [
+    "Puoi mandarti la foto in chat. È gratis, ce l’hai già e ne resta una copia. Poi però, al computer, devi cercarla, scaricarla e metterla a posto.",
+    "Con Homeflight, sul computer non devi fare niente. La foto è insieme ai tuoi file.",
+    "Tra un iPhone e un Mac vicini, AirDrop va già bene. Homeflight funziona anche tra marche diverse e a distanza.",
+    "Se un cloud ti mette già le foto in una cartella e ti trovi bene, forse Homeflight non ti serve."
+  ],
+  "home.limits": "Che cosa non fa",
+  "home.limits_list": [
+    "Non funziona da solo. Homeflight serve anche sull’altro dispositivo.",
+    "Non è un backup. Invia quello che scegli tu, e noi non ne conserviamo copie.",
+    "Non invia cartelle intere.",
+    "Un video grande non sempre arriva in un giorno. Quando l’invio passa dal nostro relay, ci stanno circa 200 MB al giorno per ogni dispositivo che riceve. Il resto continua il giorno dopo, fino a sette giorni."
+  ],
+  "home.privacy": "Solo l’altro dispositivo può aprire i tuoi invii",
+  "home.privacy_text": [
+    "Non c’è nessun account. Non ti chiediamo né nome, né e‑mail, né numero di telefono.",
+    "Quello che invii viene cifrato sul tuo dispositivo. Se non c’è una via diretta, passa, già cifrato, da un nostro computer, il relay. Il relay non può aprirlo e non ne conserva copie. Vede però indirizzi IP, dimensioni e orari.",
+    "Per precauzione, la cifratura comprende anche un metodo pensato per i computer quantistici che potrebbero arrivare.",
+    "Il motore, l’app per computer e il server sono open source. Le app per telefono no. Homeflight è nuovo e non è ancora stato verificato da esperti esterni."
+  ],
+  "home.privacy_more": "Leggi la pagina sulla privacy",
+  "home.price": "Che cosa si paga",
+  "home.price_computer_on": "Sul computer",
+  "home.price_computer": "Gratis",
+  "home.price_phone_on": "Sul telefono",
+  "home.price_phone_later": "Costerà {price}, una volta sola",
+  "home.price_phone": "Costa {price}, una volta sola",
+  "home.price_country": "Il prezzo può cambiare da un Paese all’altro.",
+  "home.price_text": [
+    "Niente abbonamento, niente pubblicità, nessun acquisto nell’app.",
+    "Se un amico vuole l’app sul telefono, dovrà comprarla anche lui."
+  ],
+
+  "download.title": "Scarica Homeflight",
+  "download.description": "Homeflight per Windows, Mac, Linux, iPhone, iPad e Android.",
+  "download.h1": "Scarica",
+  "download.lead": "Comincia dal computer. Lì è gratis.",
+  "download.windows": "Windows 10 o 11, a 64 bit. Apri il file e segui i passaggi.",
+  "download.windows_button": "Scarica per Windows",
+  "download.windows_unsigned": "Windows mostrerà un avviso, perché non abbiamo ancora firmato il programma di installazione e non sa chi l’ha fatto. Se l’hai scaricato da questa pagina:",
+  "download.windows_steps": [
+    "Apri il file.",
+    "Scegli «Ulteriori informazioni».",
+    "Scegli «Esegui comunque»."
+  ],
+  "download.mac": "macOS 13 o successivo, con chip Apple o Intel. Apri il file e trascina Homeflight in Applicazioni.",
+  "download.mac_button": "Scarica per Mac",
+  "download.mac_unsigned": "La prima volta macOS non lo aprirà, perché non l’abbiamo ancora firmato con Apple e non sa chi l’ha fatto. Se l’hai scaricato da questa pagina:",
+  "download.mac_steps": [
+    "Apri Homeflight e chiudi il messaggio.",
+    "Apri Impostazioni di Sistema, poi Privacy e sicurezza.",
+    "Scorri verso il basso e scegli «Apri comunque»."
+  ],
+  "download.unsigned_wait": "Se preferisci aspettare quello firmato, ti capiamo.",
+  "download.linux": "A 64 bit (x86-64). Scegli il file del tuo sistema.",
+  "download.phones": "Telefoni e tablet",
+  "download.phones_text": "L’app per telefono si paga una volta, nello store del telefono.",
+  "download.no_shops": "Non è ancora negli store.",
+  "download.check": "Verifica il file",
+  "download.check_text": "Se vuoi, confronta lo SHA-256 del file scaricato con quello di questa pagina. Devono essere uguali, carattere per carattere.",
+  "download.source_text": "Puoi anche leggere il codice del motore, dell’app per computer e del server.",
+
+  "support.title": "Homeflight: aiuto",
+  "support.description": "Domande frequenti su Homeflight e come scriverci.",
+  "support.h1": "Aiuto",
+  "support.lead": "Le domande più comuni. Se la tua non c’è, scrivici.",
+  "support.sections": [
+    { "heading": "Collegare due dispositivi", "items": [
+      {"title": "Come collego due computer?", "text": ["Su uno, aggiungi una destinazione e scegli di mostrare un codice: sotto ci sono dei numeri. Sull’altro, aggiungi una destinazione e scrivi quei numeri."]},
+      {"title": "Il telefono non riesce a leggere il codice", "text": ["Usa i nove numeri che trovi sotto il codice. Sul telefono, scegli di scrivere i numeri invece di scansionare."]},
+      {"title": "Le quattro figure non sono uguali", "text": ["Rispondi «No» e ricomincia con un codice nuovo. Se non coincidono, non andare avanti."]},
+      {"title": "Come aggiungo qualcuno che è lontano?", "text": ["Aggiungi una destinazione, scegli «Invita un’altra persona» e mandale il link. Vale una volta e per 24 ore. Sul suo dispositivo serve Homeflight."]}
+    ] },
+    { "heading": "Inviare e ricevere", "items": [
+      {"title": "Homeflight non compare quando tocco Condividi", "text": ["Apri Homeflight una volta. Poi, in Condividi, scorri la fila delle app fino in fondo. Su iPhone, tocca «Altro» e sceglilo lì."]},
+      {"title": "Dov’è quello che ho ricevuto?", "text": ["Sul computer, nella cartella Homeflight dentro Download, se non ne hai scelta un’altra nelle Impostazioni.", "Sul telefono, foto e video sono nella galleria. Il resto è nella cartella Homeflight: in File su iPhone, in Download su Android."]},
+      {"title": "C’è scritto «In attesa»", "text": ["L’altro dispositivo è spento o non ha Internet. Accendilo e apri lì Homeflight. L’invio aspetta fino a sette giorni; dopo, bisognerà rifarlo.", "Aspetta sul dispositivo che invia, o su un altro tuo computer lasciato acceso. Finché non arriva, non spegnerlo. Forse dovrai toccare una notifica sul telefono per completarlo."]},
+      {"title": "Perché devo toccare una notifica?", "text": ["L’iPhone permette a un’app chiusa di ricevere molto poco: qualche foto, non un video. Tocca la notifica e arriverà il resto."]},
+      {"title": "Che cos’è il relay?", "text": ["Un nostro computer. Se due dispositivi non hanno una via diretta, l’invio passa da lì, già cifrato. Il relay non può aprirlo e non ne conserva copie. Trasporta circa 200 MB al giorno per ogni dispositivo che riceve."]},
+      {"title": "Ho raggiunto il limite di oggi", "text": ["È il limite del nostro relay, che si usa quando non c’è una via diretta. Prova con i due dispositivi sulla stessa rete Wi‑Fi, oppure lascia fare: il resto continua domani, a pezzi se è molto grande. Quello che non arriva in sette giorni scade."]},
+      {"title": "Foto e video arrivano così come sono?", "text": ["Non vengono mai rimpiccioliti. Verso Windows, le foto dell’iPhone partono in JPEG, perché si possano aprire; una foto molto grande può restare nel formato originale.", "Windows 10 non riproduce i video HEVC dell’iPhone. Usa un lettore che li supporti o, per quelli nuovi, scegli sull’iPhone Impostazioni, Fotocamera, Formati, «Più compatibile»."]}
+    ] },
+    { "heading": "Altre domande", "items": [
+      {"title": "Windows non me lo fa aprire", "text": ["Il programma di installazione per Windows non è ancora firmato. I passaggi sono nella pagina [Scarica](download), sotto il suo pulsante."]},
+      {"title": "Il mio amico deve comprarlo?", "text": ["Sul telefono sì, una volta. Sul computer no."]},
+      {"title": "Ho perso un dispositivo", "text": ["Rimuovilo in Homeflight su ognuno degli altri tuoi dispositivi. Non gli invieranno più nulla e non riceveranno più nulla da lui. Quello che aveva già ricevuto resta lì."]},
+      {"title": "Conservate una copia di quello che invio?", "text": ["No. Se cancelli un file su tutti e due i dispositivi, non possiamo ridartelo."]}
+    ] }
+  ],
+  "support.contact": "Scrivici",
+  "support.contact_text": "Dicci quali dispositivi usi e che cosa vedi sullo schermo. Non mandarci link di invito né i numeri di un invito.",
+
+  "invite.title": "Hai ricevuto un invito a Homeflight",
+  "invite.what": "Homeflight invia foto e file da un dispositivo all’altro, senza chat né cloud.",
+  "invite.computer": "Installalo, aprilo e scegli «Mi hanno invitato». Copia l’indirizzo di questa pagina e incollalo lì.",
+  "invite.phone_later": "L’app per telefono non è ancora negli store. Apri questo link su un computer.",
+  "invite.phone": "Sul telefono: installalo, torna qui e tocca di nuovo il link.",
+  "invite.valid": "L’invito vale una volta e scade dopo 24 ore.",
+
+  "missing.title": "Questa pagina non esiste",
+
+  "privacy.title": "Privacy di Homeflight",
+  "privacy.description": "Quali dati tratta Homeflight, per quanto tempo e chi li vede.",
+  "privacy.draft": "BOZZA, tradotta dallo spagnolo: un avvocato deve leggerla prima della pubblicazione.",
+  "privacy.h1": "Homeflight e i tuoi dati personali",
+  "privacy.lead": "Data: REPLACE_DATE. Titolare del trattamento: REPLACE_SELLER_ADDRESS_EMAIL.",
+  "privacy.sections": [
+    { "heading": "In poche parole", "items": [
+      {"text": ["Homeflight porta foto, file, link e testi da un dispositivo all’altro. Non c’è nessun account: non ti chiediamo né nome, né e‑mail, né numero di telefono. Non possiamo aprire quello che invii. Non ci sono pubblicità né tracciamento, e non vendiamo dati.", "Per consegnare i tuoi invii trattiamo però alcuni dati tecnici. Eccoli."]}
+    ] },
+    { "heading": "Che cosa vede il nostro server, il relay", "items": [
+      {"text": ["Il relay aiuta i tuoi dispositivi a trovarsi e, se non c’è una via diretta, trasporta gli invii già cifrati. Non ne conserva copie. Si trova qui: REPLACE_HOST_AND_COUNTRY."]},
+      {"table": [["Dato", "Per quanto tempo"], ["Il tuo indirizzo IP (il numero della tua connessione a Internet)", "Finché dura la connessione. Poi, solo un’impronta che non mostra l’indirizzo, per frenare gli abusi: un giorno o, se aspetti un dispositivo spento, 7 giorni al massimo"], ["Un numero casuale della tua app, la sua chiave pubblica e l’ora dell’ultima connessione", "30 giorni dopo l’ultima connessione"], ["Un altro numero del tuo dispositivo, sempre lo stesso", "Finché è connesso e altri 10 minuti"], ["Quali dispositivi si collegano tra loro, dimensione approssimativa e ora degli invii", "Finché dura la connessione o l’invio"], ["Quanto è passato dal relay", "Un giorno"], ["L’indirizzo per le notifiche del tuo telefono, cifrato, quando aspetti un dispositivo spento", "7 giorni al massimo"]]},
+      {"text": ["Tutto questo sta solo nella memoria del server: se si riavvia, si cancella. Il registro degli errori si conserva per 7 giorni e non contiene indirizzi IP né quei numeri.", "Un altro nostro servizio apre l’indirizzo per le notifiche solo per inviarti ogni notifica. Non lo conserva, ma tiene in memoria una sua impronta e l’ora delle ultime notifiche, per limitare quante se ne inviano. Si cancellano un’ora dopo l’ultima.", "Se scegli un altro relay nelle Impostazioni, questi dati li vede chi lo gestisce, non noi."]}
+    ] },
+    { "heading": "Che cosa vedono Apple e Google", "items": [
+      {"list": ["**Apple**, su iPhone e iPad: l’indirizzo per le notifiche, il tuo indirizzo IP e il fatto che ti arriva una notifica.", "**Google**, su Android: le stesse cose, la versione dell’app e un numero di installazione (Firebase), creato quando apri Homeflight per la prima volta. Google dichiara di cancellarlo su richiesta o dopo 270 giorni senza utilizzo; dopo può impiegare fino a 180 giorni."]},
+      {"text": ["Il contenuto della notifica è cifrato e non possono leggerlo. Possono trattare dati fuori dall’Unione europea: REPLACE_SAFEGUARDS.", "Lo store in cui compri incassa il pagamento e tratta i dati dell’acquisto secondo la propria informativa. Noi non riceviamo i dati della tua carta."]}
+    ] },
+    { "heading": "Che cosa vedono gli altri", "items": [
+      {"list": ["**I dispositivi che hai collegato** ricevono quello che invii loro, il tuo nome e quello del tuo dispositivo. Se la connessione è diretta, vedono anche il tuo indirizzo IP.", "**Un computer tuo o di chi riceve** può conservare un invio, cifrato, fino alla consegna: 7 giorni al massimo.", "**I tuoi computer**, quelli che hai collegato al telefono, conservano il suo indirizzo per le notifiche, per avvisarlo quando hanno qualcosa per lui. Lo cancellano se disattivi le notifiche di Homeflight o rimuovi lì il telefono. I dispositivi di altre persone lo ricevono solo cifrato.", "**Sulla rete Wi‑Fi in cui ti trovi**, altri dispositivi possono vedere quel numero del tuo che resta sempre lo stesso, ma non il tuo nome né i tuoi file."]}
+    ] },
+    { "heading": "Che cosa resta sul tuo dispositivo", "items": [
+      {"text": ["L’elenco degli invii dura 30 giorni e, su telefoni e tablet, anche le sue miniature delle foto e dei video. Puoi cancellarlo o disattivarlo.", "La fotocamera legge solo il codice dell’altro dispositivo, senza conservare immagini. Su iPhone, il permesso per le foto serve solo a salvare quelle che ricevi. Puoi negare i permessi."]}
+    ] },
+    { "heading": "Perché possiamo trattare questi dati", "items": [
+      {"list": ["**Per darti il servizio che chiedi** (contratto, articolo 6, paragrafo 1, lettera b), del GDPR): collegare i tuoi dispositivi, trasportare i tuoi invii e mandarti notifiche.", "**Per legittimo interesse** (articolo 6, paragrafo 1, lettera f)): proteggere il server, frenare gli abusi e ripartirne la capacità."]},
+      {"text": ["Senza questi dati Homeflight non può funzionare. Non prendiamo decisioni automatizzate su di te e non facciamo profilazione."]}
+    ] },
+    { "heading": "Se ci scrivi", "items": [
+      {"text": ["Usiamo la tua e‑mail per risponderti e la cancelliamo dopo questo periodo: REPLACE_PERIOD_MAIL. La casella è presso Proton, in Svizzera, un paese la cui protezione dei dati è riconosciuta come adeguata dalla Commissione europea."]}
+    ] },
+    { "heading": "Questo sito e i download", "items": [
+      {"text": ["Il sito non usa cookie né tracciamento. Per inviarti una pagina, il nostro server vede il tuo indirizzo IP; non tiene un registro delle visite.", "L’app per computer e il codice sorgente sono su GitHub. Quando la scarichi o apri il codice, GitHub vede il tuo indirizzo IP e lo tratta secondo la propria informativa."]}
+    ] },
+    { "heading": "I tuoi diritti", "items": [
+      {"text": ["Hai diritto di accesso, rettifica, cancellazione, limitazione del trattamento, portabilità dei dati e opposizione. Scrivi a toxolabs@protonmail.com; è gratis e rispondiamo entro un mese.", "Poiché non sappiamo chi sei, forse non riusciremo a trovare i tuoi dati senza qualche informazione in più sul tuo dispositivo.", "Se smetti di usare l’app, il relay dimentica il suo numero dopo 30 giorni. Non possiamo cancellare noi il numero di Google, perché non sappiamo quale sia il tuo. Se disinstalli l’app o ne cancelli i dati, quel numero non si usa più e Google lo cancella come detto sopra. Se la riapri, ne viene creato un altro.", "Puoi proporre reclamo a un’autorità di controllo: in Italia, il Garante per la protezione dei dati personali (www.garanteprivacy.it); in Spagna, l’Agencia Española de Protección de Datos (www.aepd.es); altrove, quella del tuo paese."]}
+    ] },
+    { "heading": "Minori", "items": [
+      {"text": ["Homeflight è pensato per persone di almeno REPLACE_AGE_18 anni. Non si rivolge ai bambini."]}
+    ] },
+    { "heading": "Modifiche", "items": [
+      {"text": ["Se cambiamo questa pagina, metteremo la nuova data. Se il cambiamento è importante, lo diremo prima qui e nella pagina dello store."]}
+    ] }
+  ],
+
+  "terms.title": "Homeflight: condizioni d’uso",
+  "terms.description": "Per che cosa puoi usare Homeflight e che cosa puoi aspettarti.",
+  "terms.draft": "BOZZA, tradotta dallo spagnolo: un avvocato deve leggerla prima della pubblicazione.",
+  "terms.h1": "Condizioni d’uso di Homeflight",
+  "terms.lead": "Data: REPLACE_DATE. Offerto da: REPLACE_SELLER_ADDRESS_EMAIL.",
+  "terms.sections": [
+    { "heading": "Che cos’è", "items": [
+      {"text": ["Homeflight invia foto, file, link e testi tra i tuoi dispositivi, e alle persone che hai aggiunto. Homeflight serve su tutti e due i dispositivi. Non è un posto dove pubblicare né un backup: conserva sempre i tuoi originali."]}
+    ] },
+    { "heading": "Prezzo", "items": [
+      {"text": ["Sul computer è gratis. Su telefoni e tablet si paga una volta nello store, che incassa il pagamento e gestisce i rimborsi secondo le sue regole e la legge. Le parti open source hanno anche una propria licenza."]}
+    ] },
+    { "heading": "Per che cosa puoi usarlo", "items": [
+      {"text": ["Per inviare da un dispositivo all’altro, a persone che vogliono ricevere i tuoi invii. Sei responsabile di quello che invii.", "Non è permesso:"]},
+      {"list": ["inviare contenuti illegali, soprattutto se danneggiano minori;", "molestare, minacciare o ingannare;", "inviare virus o cose che non hai il diritto di condividere;", "attaccare il servizio, aggirarne i limiti o usarlo per invii di massa."]}
+    ] },
+    { "heading": "Se qualcuno ti dà fastidio", "items": [
+      {"text": ["Il primo invio di una persona che non hai invitato aspetta che tu lo accetti. Nelle Impostazioni puoi rimuovere chiunque: non potrà più inviarti nulla finché non lo aggiungi di nuovo.", "Per una segnalazione, scrivi a REPLACE_COMPLAINTS_EMAIL e racconta che cosa è successo. Leggiamo tutte le segnalazioni e rispondiamo entro questo termine: REPLACE_PERIOD_COMPLAINTS. Non possiamo aprire quello che viene inviato; conserva come prova quello che hai ricevuto. Se c’è un pericolo o un reato, rivolgiti alla polizia."]}
+    ] },
+    { "heading": "Che cosa può non funzionare", "items": [
+      {"text": ["Se non c’è una via diretta, l’invio passa dal nostro server, che può limitare quanto trasporta ogni giorno. Possono esserci interruzioni. Un invio che aspetta un dispositivo spento scade dopo 7 giorni al massimo.", "Se un giorno smetteremo di offrire il servizio, lo diremo in anticipo (preavviso: REPLACE_PERIOD_NOTICE), senza toglierti nulla di quello che la legge ti riconosce."]}
+    ] },
+    { "heading": "Garanzia e responsabilità", "items": [
+      {"text": ["Hai la garanzia legale di conformità che la legge dà ai consumatori: se l’app non funziona come dovrebbe, puoi chiedere che venga corretta e, quando spetta, una riduzione del prezzo o il rimborso. Oltre a questo, non promettiamo altro.", "Rispondiamo dei danni di cui la legge ci rende responsabili. Niente di quanto scritto qui riduce i tuoi diritti di consumatore."]}
+    ] },
+    { "heading": "Età", "items": [
+      {"text": ["Homeflight è pensato per persone di almeno REPLACE_AGE_18 anni."]}
+    ] },
+    { "heading": "Privacy", "items": [
+      {"text": ["Leggi l’[informativa sulla privacy](privacy)."]}
+    ] },
+    { "heading": "Modifiche e legge applicabile", "items": [
+      {"text": ["Se cambiamo queste condizioni, metteremo la nuova data e avviseremo prima dei cambiamenti importanti. I cambiamenti non ti toglieranno quello che hai già pagato.", "Si applica la legge di questo paese: REPLACE_COUNTRY. Conservi sempre la protezione della legge del paese in cui vivi e puoi rivolgerti ai suoi tribunali."]}
+    ] }
+  ],
+
+  "release.months": ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"],
+  "release.date": "{day} {month} {year}",
+  "release.first_day": "1º",
+  "release.days": "{n} giorni",
+  "release.many_months": "{n} mesi",
+  "release.countries": {"DE": "Germania", "ES": "Spagna", "FR": "Francia", "PL": "Polonia"}
+}

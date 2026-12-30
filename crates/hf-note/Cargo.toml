@@ -1,0 +1,18 @@
+[package]
+name = "hf-note"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[dependencies]
+url = { workspace = true }
+idna = { workspace = true }
+unicode-security = { workspace = true }
+psl = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[lints]
+workspace = true

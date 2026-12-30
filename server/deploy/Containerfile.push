@@ -1,0 +1,24 @@
+# hf-push: built with the pinned toolchain from the workspace, shipped alone on distroless
+# (no shell, no package manager, nonroot user). Both stages are Debian 13.
+FROM docker.io/library/rust:1.95-slim-trixie@sha256:e14e87345b4d5964ddcc3491d27ee046a0f23820f340c3c1e24da6880141f7c0 AS build
+WORKDIR /src
+COPY Cargo.toml Cargo.lock rust-toolchain.toml ./
+COPY crates ./crates
+COPY third_party ./third_party
+COPY desktop/hf-cli ./desktop/hf-cli
+COPY server/hf-relay ./server/hf-relay
+COPY server/hf-push ./server/hf-push
+# The desktop app and hf-malloc are workspace members: cargo needs their manifests, not their sources, and with
+# them there Cargo.lock stays as committed (--locked).
+COPY desktop/app/src-tauri/Cargo.toml ./desktop/app/src-tauri/Cargo.toml
+COPY desktop/hf-malloc/Cargo.toml ./desktop/hf-malloc/Cargo.toml
+RUN mkdir desktop/app/src-tauri/src desktop/hf-malloc/src \
+    && touch desktop/app/src-tauri/src/lib.rs desktop/hf-malloc/src/lib.rs
+RUN cargo build --release --locked -p hf-push
+
+FROM gcr.io/distroless/cc-debian13:nonroot@sha256:147226966a55b5d45e282d5c504872f2b0abcc2ef2a3a7eba44f8e175f872bdd
+COPY --from=build /src/target/release/hf-push /usr/local/bin/hf-push
+USER nonroot:nonroot
+EXPOSE 8081
+ENTRYPOINT ["/usr/local/bin/hf-push"]
+CMD ["--config", "/etc/hf-push/hf-push.toml"]

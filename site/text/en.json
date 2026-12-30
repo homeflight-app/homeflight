@@ -1,0 +1,229 @@
+{
+  "language": "English",
+  "skip": "Skip to the content",
+  "signature": "Everything flies home.",
+
+  "nav.label": "Main",
+  "nav.foot_label": "Foot of the page",
+  "nav.language": "Language",
+  "nav.home": "Home",
+  "nav.on_page": "On this page",
+  "nav.download": "Download",
+  "nav.support": "Support",
+  "nav.privacy": "Privacy",
+  "nav.terms": "Terms",
+  "nav.source": "Source code",
+
+  "home.title": "Homeflight: photos and files to your computer",
+  "home.description": "Send photos and files to your devices, or to people you trust, without a chat or a cloud. iPhone, iPad, Android, Windows, Mac and Linux.",
+  "home.headline_1": "Share.",
+  "home.headline_2": "That’s it.",
+  "home.lead": "Send photos and files to your devices, or to people you trust, without a chat or a cloud.",
+  "home.button": "Download for your computer",
+  "home.facts": "iPhone, iPad, Android, Windows, Mac and Linux. Free on the computer. No account.",
+  "home.touch": "On your phone? Open homeflight.app on your computer.",
+  "home.phones": "For your phone:",
+  "phones.not_yet": "The phone app is not in the stores yet. You can already use Homeflight between two computers.",
+  "home.flight_label": "A photo goes in one flight from the phone to its folder on the computer.",
+  "home.steps": "How to start",
+  "home.step1": "Install it on your computer",
+  "home.step1_text": "Windows, Mac or Linux. Open Homeflight and it shows a code.",
+  "home.step1_shot": "Homeflight on a computer, showing the code",
+  "home.step2": "Point your phone at the code",
+  "home.step2_text": "Open Homeflight on the phone and scan it. If both screens show the same four pictures, say yes on the computer. You do this once.",
+  "home.step2_shot": "A phone pointed at the code on the computer",
+  "home.step3": "Tap Share on a photo",
+  "home.step3_text": "Choose Homeflight and your computer. The photo lands in its folder.",
+  "home.step3_shot": "The phone's Share menu, open on a photo",
+  "home.pictures_label": "Drawing of a computer and a phone with the same four pictures on the screen: a fox, a sailboat, a mushroom and a key.",
+  "home.why": "Why not a chat or a cloud?",
+  "home.detour_label": "A grey line goes from the phone to the computer through a chat, a cloud and a download. A blue line goes from one to the other in one curve.",
+  "home.why_text": [
+    "You can send yourself a photo in a chat. It is free, you already have it, and it keeps a copy. But at the computer you still have to find the photo, download it and put it somewhere.",
+    "With Homeflight there is nothing to do at the computer. The photo is with your other files.",
+    "Between an iPhone and a Mac that are close, AirDrop already works well. Homeflight also works between different makes, and from far away.",
+    "If a cloud already puts your photos in a folder and you are happy with it, you may not need this."
+  ],
+  "home.limits": "What it does not do",
+  "home.limits_list": [
+    "It does not work alone. The other device needs Homeflight too.",
+    "It is not a backup. It sends what you choose, and we keep no copy.",
+    "It does not send whole folders.",
+    "It does not always carry a big video in one day. When a send goes through our relay, about 200 MB a day fit for each device that receives. The rest goes on the next day, for up to seven days."
+  ],
+  "home.privacy": "Only the other device can open it",
+  "home.privacy_text": [
+    "There is no account. We do not ask for your name, your e-mail address or your phone number.",
+    "What you send is encrypted on your device. If the two devices cannot connect directly, it goes, already encrypted, through a computer of ours, the relay. The relay cannot open it and keeps no copy. It does see IP addresses, sizes and times.",
+    "As a precaution, the encryption also includes a method made for the quantum computers that may come.",
+    "The engine, the computer app and the server are open source. The phone apps are not. Homeflight is new, and nobody outside has audited it yet."
+  ],
+  "home.privacy_more": "Read the privacy page",
+  "home.price": "What you pay",
+  "home.price_computer_on": "On the computer",
+  "home.price_computer": "Free",
+  "home.price_phone_on": "On the phone",
+  "home.price_phone_later": "Will cost {price}, once",
+  "home.price_phone": "Costs {price}, once",
+  "home.price_country": "The price may differ in your country.",
+  "home.price_text": [
+    "No subscription, no ads, and nothing to buy inside.",
+    "A friend who wants the app on a phone buys it too."
+  ],
+
+  "download.title": "Download Homeflight",
+  "download.description": "Homeflight for Windows, Mac, Linux, iPhone, iPad and Android.",
+  "download.h1": "Download",
+  "download.lead": "Start with the computer. It is free there.",
+  "download.windows": "Windows 10 or 11, 64 bits. Open the file and follow the installer.",
+  "download.windows_button": "Download for Windows",
+  "download.windows_unsigned": "Windows will show a warning, because we have not signed the installer yet and it does not know who made it. If you downloaded it from this page:",
+  "download.windows_steps": [
+    "Open the file.",
+    "Choose “More info”.",
+    "Choose “Run anyway”."
+  ],
+  "download.mac": "macOS 13 or later, Apple or Intel. Open the file and drag Homeflight to Applications.",
+  "download.mac_button": "Download for Mac",
+  "download.mac_unsigned": "macOS will not open it the first time, because we have not signed it with Apple yet and it does not know who made it. If you downloaded it from this page:",
+  "download.mac_steps": [
+    "Open Homeflight and close the message.",
+    "Open System Settings, then Privacy & Security.",
+    "Scroll down and choose “Open Anyway”."
+  ],
+  "download.unsigned_wait": "If you would rather wait for the signed one, that is fine.",
+  "download.linux": "64 bits (x86-64). Choose the file for your system.",
+  "download.phones": "Phones and tablets",
+  "download.phones_text": "The phone app is paid once, in the phone’s own store.",
+  "download.no_shops": "It is not in the stores yet.",
+  "download.check": "Check the file",
+  "download.check_text": "If you like, compare the SHA-256 of what you downloaded with the one on this page. They must be the same, letter by letter.",
+  "download.source_text": "You can also read the code of the engine, the computer app and the server.",
+
+  "support.title": "Homeflight: support",
+  "support.description": "Common questions about Homeflight, and how to write to us.",
+  "support.h1": "Support",
+  "support.lead": "The questions that come up most. If yours is not here, write to us.",
+  "support.sections": [
+    { "heading": "Connecting two devices", "items": [
+      {"title": "How do I connect two computers?", "text": ["On one, add a destination and choose to show a code: there are numbers below it. On the other, add a destination and type those numbers."]},
+      {"title": "My phone cannot scan the code", "text": ["Use the nine digits below the code. On the phone, choose to type the numbers instead of scanning."]},
+      {"title": "The four pictures are not the same", "text": ["Answer “No” and start again with a new code. If they differ, do not go on."]},
+      {"title": "How do I add somebody who is far away?", "text": ["Add a destination, choose “Invite another person” and send them the link. It works once, for 24 hours. They need Homeflight on their device."]}
+    ] },
+    { "heading": "Sending and receiving", "items": [
+      {"title": "Homeflight is not there when I tap Share", "text": ["Open Homeflight once. Then, in Share, swipe the row of apps to the end. On an iPhone, tap “More” and choose it there."]},
+      {"title": "Where is what I received?", "text": ["On a computer, in the Homeflight folder inside Downloads, unless you chose another in Settings.", "On a phone, photos and videos are in the gallery. The rest is in the Homeflight folder: in Files on an iPhone, in Downloads on Android."]},
+      {"title": "It says it is waiting", "text": ["The other device is off, or has no Internet. Turn it on and open Homeflight there. The send waits for up to seven days; after that it has to be sent again.", "It waits on the device that sends it, or on another computer of yours that you leave on. Until it arrives, keep that one on. You may have to tap a notification on your phone to finish it."]},
+      {"title": "Why do I have to tap a notification?", "text": ["An iPhone lets a closed app receive only a little by itself: a few photos, not a video. Tap the notification and the rest comes."]},
+      {"title": "What is the relay?", "text": ["A computer of ours. When two devices cannot connect directly, the send goes through it, already encrypted. It cannot open it and keeps no copy. It carries about 200 MB a day for each device that receives."]},
+      {"title": "I have reached today’s limit", "text": ["That is the limit of our relay, for when two devices cannot connect directly. Try with both on the same Wi-Fi, or leave it: the rest goes on tomorrow, in parts if it is very big. What has not arrived in seven days expires."]},
+      {"title": "Do photos and videos arrive as they are?", "text": ["They are never made smaller. To Windows, iPhone photos go as JPEG, so that they open; a very big one may go in its original format.", "Windows 10 does not play an iPhone's HEVC videos. Use a player that can or, for new ones, choose Settings, Camera, Formats, “Most Compatible” on the iPhone."]}
+    ] },
+    { "heading": "Other questions", "items": [
+      {"title": "Windows does not let me open it", "text": ["The Windows installer is not signed yet. The steps are on the [Download](download) page, below its button."]},
+      {"title": "Does my friend have to buy it?", "text": ["On a phone, yes, once. On a computer, no."]},
+      {"title": "I have lost a device", "text": ["Remove it in Homeflight on each of your other devices. They will stop sending to it and receiving from it. What it had already received stays on it."]},
+      {"title": "Do you keep a copy of what I send?", "text": ["No. If you delete a file on both devices, we cannot give it back to you."]}
+    ] }
+  ],
+  "support.contact": "Write to us",
+  "support.contact_text": "Tell us which devices you use and what you see on the screen. Do not send us an invitation link or its numbers.",
+
+  "invite.title": "You have been invited to Homeflight",
+  "invite.what": "Homeflight sends photos and files from one device to another, without a chat or a cloud.",
+  "invite.computer": "Install it, open it and choose “I have been invited”. Copy the address of this page and paste it there.",
+  "invite.phone_later": "The phone app is not in the stores yet. Open this link on a computer.",
+  "invite.phone": "On a phone: install it, come back and tap the link again.",
+  "invite.valid": "The invitation works for one device and expires after 24 hours.",
+
+  "missing.title": "This page does not exist",
+
+  "privacy.title": "Privacy of Homeflight",
+  "privacy.description": "What data Homeflight handles, for how long, and who sees them.",
+  "privacy.draft": "DRAFT: a lawyer has to read it before it is published.",
+  "privacy.h1": "Homeflight and your privacy",
+  "privacy.lead": "Date: REPLACE_DATE. Responsible for your data (controller): REPLACE_SELLER_ADDRESS_EMAIL.",
+  "privacy.sections": [
+    { "heading": "In a few words", "items": [
+      {"text": ["Homeflight carries photos, files, links and texts from one device to another. There is no account: we do not ask for your name, e-mail or telephone. We cannot open what you send. There are no advertisements and no tracking, and we do not sell data.", "To deliver what you send, we do handle some technical data. Here they are."]}
+    ] },
+    { "heading": "What our server, the relay, sees", "items": [
+      {"text": ["The relay helps your devices find each other and, when there is no direct way, carries what you send, already encrypted. It keeps no copy of it. It is in REPLACE_HOST_AND_COUNTRY."]},
+      {"table": [["Data", "For how long"], ["Your IP address (the number of your Internet connection)", "While the connection lasts. After that, only a summary that does not show the address, to stop abuse: one day or, if you are waiting for a device that is off, 7 days at most"], ["A random number of your app, its public key and the time of the last connection", "30 days after the last connection"], ["Another number of your device, which does not change", "While connected and 10 minutes more"], ["Which devices connect to each other, and the approximate size and time of what is sent", "While the connection or the send lasts"], ["How much has gone through the relay", "One day"], ["Your phone's address for notifications, encrypted, when you are waiting for a device that is off", "7 days at most"]]},
+      {"text": ["All this is only in the server's memory: a restart deletes it. The record of errors lasts 7 days and holds no IP addresses and none of those numbers.", "Another service of ours opens the address for notifications only to send you each one. It does not keep the address, but it holds in memory a fingerprint of it and the time of the latest notifications, to limit how many are sent. This is deleted one hour after the latest one.", "If you choose another relay in Settings, whoever runs it sees these data, not we."]}
+    ] },
+    { "heading": "What Apple and Google see", "items": [
+      {"list": ["**Apple**, on iPhone and iPad: the address for notifications, your IP address, and that a notification comes to you.", "**Google**, on Android: the same, the version of the app and an installation number (Firebase), made when you first open Homeflight. Google says that it deletes it when asked to, or after 270 days without use; after that it may take up to 180 days."]},
+      {"text": ["What the notification says is encrypted, and they cannot read it. They may handle data outside the European Union: REPLACE_SAFEGUARDS.", "The shop where you buy takes the payment and handles your purchase data under its own policy. We do not receive your card."]}
+    ] },
+    { "heading": "What others see", "items": [
+      {"list": ["**The devices you have joined** receive what you send them, your name and your device's name. When the connection is direct, they also see your IP address.", "**A computer of yours, or of the person who receives,** may keep something you sent, encrypted, until it is delivered: 7 days at most.", "**Your own computers**, those you have joined with your phone, keep its address for notifications, to tell it when they have something for it. They delete it when you turn off Homeflight's notifications or remove the phone there. Other people's devices only get it encrypted.", "**On the Wi-Fi network where you are**, other devices can see your device's number, the one that does not change. Not your name or your files."]}
+    ] },
+    { "heading": "What stays on your device", "items": [
+      {"text": ["The list of what was sent lasts 30 days and, on phones and tablets, so do its small pictures of the photos and videos. You can clear it or turn it off.", "The camera only reads the other device's code and keeps no pictures. On iPhone, the permission for photos is only used to save those you receive. You can refuse the permissions."]}
+    ] },
+    { "heading": "Why we may use these data", "items": [
+      {"list": ["**To give you the service you ask for** (contract, Article 6(1)(b) of the GDPR): connecting your devices, carrying what you send and notifying you.", "**For our legitimate interest** (Article 6(1)(f)): protecting the server, stopping abuse and sharing out its capacity."]},
+      {"text": ["Without these data Homeflight cannot work. We make no automatic decisions about you and build no profiles."]}
+    ] },
+    { "heading": "If you write to us", "items": [
+      {"text": ["We use your e-mail to answer you and delete it after REPLACE_PERIOD_MAIL. The mailbox is with Proton, in Switzerland, a country whose data protection the European Commission recognises as adequate."]}
+    ] },
+    { "heading": "This website and the downloads", "items": [
+      {"text": ["The website has no cookies and no tracking. To send you a page, our server sees your IP address; it keeps no record of visits.", "The computer app and the source code are on GitHub. When you download the app or open the code, GitHub sees your IP address and handles it under its own policy."]}
+    ] },
+    { "heading": "Your rights", "items": [
+      {"text": ["You can ask us to see your data, correct them, delete them, limit their use, take them with you, or object to their use. Write to toxolabs@protonmail.com; it is free, and we answer within a month.", "As we do not know who you are, we may be unable to find your data without some more information about your device.", "If you stop using the app, the relay forgets its number after 30 days. We cannot delete Google's number for you, as we do not know which one is yours. If you uninstall the app or clear its data, that number is no longer used, and Google deletes it as said above. If you open the app again, there is a new one.", "If you are not satisfied, you can complain to the Spanish data protection authority (www.aepd.es) or to the one in your country."]}
+    ] },
+    { "heading": "Children", "items": [
+      {"text": ["Homeflight is meant for people aged REPLACE_AGE_18 or over. It is not aimed at children."]}
+    ] },
+    { "heading": "Changes", "items": [
+      {"text": ["If we change this page, we will put the new date on it. If the change is important, we will say so beforehand here and on the shop's page."]}
+    ] }
+  ],
+
+  "terms.title": "Homeflight: terms of use",
+  "terms.description": "What you may use Homeflight for, and what you can expect of it.",
+  "terms.draft": "DRAFT: a lawyer has to read it before it is published.",
+  "terms.h1": "Homeflight: terms of use",
+  "terms.lead": "Date: REPLACE_DATE. Offered by: REPLACE_SELLER_ADDRESS_EMAIL.",
+  "terms.sections": [
+    { "heading": "What it is", "items": [
+      {"text": ["Homeflight sends photos, files, links and texts between your devices, and to people you have joined with. Both devices need Homeflight. It is not a place to publish, nor a backup: always keep your originals."]}
+    ] },
+    { "heading": "Price", "items": [
+      {"text": ["On a computer it is free. On phones and tablets you pay once in the shop, which takes the payment and handles refunds under its own rules and the law. The open source parts also have their own licence."]}
+    ] },
+    { "heading": "What you may use it for", "items": [
+      {"text": ["To send from one device to another, to people who want to receive it. You are responsible for what you send.", "You may not:"]},
+      {"list": ["send anything illegal, above all anything that harms children;", "harass, threaten or deceive;", "send viruses, or things you have no right to share;", "attack the service, get around its limits or use it for mass sending."]}
+    ] },
+    { "heading": "If someone bothers you", "items": [
+      {"text": ["The first thing sent by a person you did not invite waits until you accept it. In Settings you can remove anyone: they can send you nothing more until you add them again.", "To complain, write to REPLACE_COMPLAINTS_EMAIL and say what happened. We read every complaint and answer within REPLACE_PERIOD_COMPLAINTS. We cannot open what is sent; keep what you received as proof. If there is danger or a crime, go to the police."]}
+    ] },
+    { "heading": "What may fail", "items": [
+      {"text": ["When there is no direct way, what you send goes through our server, which may limit how much it carries each day. There may be interruptions. Something waiting for a device that is off expires after 7 days at most.", "If one day we stop offering the service, we will say so REPLACE_PERIOD_NOTICE beforehand, without taking away anything the law gives you."]}
+    ] },
+    { "heading": "Guarantee and liability", "items": [
+      {"text": ["You have the guarantee that the law gives consumers: if the app does not work as it should, you can ask for it to be put right and, where it applies, for a lower price or your money back. Beyond that, we promise nothing more.", "We answer for the damage that the law makes us answer for. Nothing written here reduces your rights as a consumer."]}
+    ] },
+    { "heading": "Age", "items": [
+      {"text": ["Homeflight is meant for people aged REPLACE_AGE_18 or over."]}
+    ] },
+    { "heading": "Privacy", "items": [
+      {"text": ["Read the [privacy policy](privacy)."]}
+    ] },
+    { "heading": "Changes and law", "items": [
+      {"text": ["If we change these terms, we will put the new date on them and tell you before any important change. Changes will not take away what you have already paid for.", "The law of REPLACE_COUNTRY applies. You always keep the protection of the law of the country where you live, and you can go to its courts."]}
+    ] }
+  ],
+
+  "release.months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+  "release.date": "{day} {month} {year}",
+  "release.first_day": "1",
+  "release.days": "{n} days",
+  "release.many_months": "{n} months",
+  "release.countries": {"DE": "Germany", "ES": "Spain", "FR": "France", "PL": "Poland"}
+}

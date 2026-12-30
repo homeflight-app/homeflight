@@ -1,0 +1,17 @@
+[Contractor Entry]
+Name=Send with Homeflight
+Name[es]=Enviar con Homeflight
+Name[gl]=Enviar con Homeflight
+Name[fr]=Envoyer avec Homeflight
+Name[de]=Mit Homeflight senden
+Name[pt]=Enviar com o Homeflight
+Name[it]=Invia con Homeflight
+Description=Send the selected files to another device
+Description[es]=Enviar los archivos seleccionados a otro dispositivo
+Description[gl]=Enviar os ficheiros escollidos a outro aparello
+Description[fr]=Envoyer les fichiers choisis vers un autre appareil
+Description[de]=Die ausgewählten Dateien an ein anderes Gerät senden
+Description[pt]=Enviar os ficheiros escolhidos para outro aparelho
+Description[it]=Invia i file scelti a un altro dispositivo
+MimeType=!inode;
+Exec=homeflight send %F

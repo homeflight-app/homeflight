@@ -1,0 +1,121 @@
+; Envelope: header, manifest, chunks, hold wrapper (wire.md §4 and §5).
+
+; Object 0 of a transfer. A head addressed to a holder is wrapped in hold-head.
+object-zero = head / hold-head
+
+head = {
+  ? 0 => crit,
+  1 => envelope-header,
+  2 => age-object,                 ; encrypted manifest (wire.md §4.3)
+  ext
+}
+
+envelope-header = {
+  ? 0 => crit,
+  1 => suite,
+  2 => transfer-id,
+  3 => uint,                       ; padded body size in bytes (0 for kinds 2 and 3)
+  4 => time,                       ; created time of the recipient prekey used
+  5 => uint,                       ; chunk count (0 for kinds 2 and 3)
+  6 => hash32,                     ; sender tag (wire.md §4.2)
+  ; key 7 is reserved and never used (wire.md §4.1)
+  ext
+}
+suite = 1                          ; age::pq + Ed25519 + BLAKE3 + Padme
+
+; Plaintext of the manifest age object: the encoded signed-manifest followed by
+; zero bytes up to Padme(length) (wire.md §4.3). Domain: "homeflight/v1/manifest".
+signed-manifest = signed<manifest>
+manifest = {
+  ? 0 => crit,
+  1 => transfer-id,
+  2 => payload-kind,
+  3 => ed25519-pk,                 ; sender identity (signer)
+  4 => device-id,                  ; recipient device
+  5 => time,                       ; created
+  6 => time,                       ; expires: deadline of any hold
+  7 => uint,                       ; resend counter, 0 for the original
+  8 => time,                       ; prekey created (copy of header key 4)
+  ? 9 => folder-id,                ; kind 1 only
+  ? 10 => [1*4096 file-entry],     ; kind 1 only
+  ? 11 => 16777216,                ; chunk size, kind 1 only
+  ? 12 => [0*16384 hash32],        ; BLAKE3 of each encrypted chunk, in order; kind 1 only
+  ? 13 => uint,                    ; padded body size (copy of header key 3)
+  ? 14 => control,                 ; kind 2 only
+  ? 15 => note,                    ; kind 3 only
+  ext
+}
+payload-kind = uint                ; 1 file, 2 control, 3 note; others reserved
+
+file-entry = {
+  1 => tstr .size (1..255),        ; file name, UTF-8, sanitised again on receipt
+  2 => uint,                       ; size in bytes
+  3 => tstr .size (1..127),        ; media type
+  4 => time,                       ; modification time
+  5 => hash32,                     ; BLAKE3 of the plaintext file
+  ext
+}
+
+; Kind 3 (wire.md §4.8): a text or a link, no body and no chunks.
+note = text-note / link-note / unknown-note
+text-note = {
+  1 => 1,
+  2 => tstr .size (1..65536),      ; text, UTF-8
+  ? 4 => note-title,
+  ext
+}
+link-note = {
+  1 => 2,
+  3 => tstr .size (1..4096),       ; URL, UTF-8, not interpreted by the wire layer
+  ? 4 => note-title,
+  ext
+}
+; Any other type is tolerated: the receiver drops the note and answers
+; `unsupported` naming the type (§4.8, §7.3). Keys 2 to 4 may hold anything.
+unknown-note = {
+  1 => uint,
+  ext
+}
+note-title = tstr .size (1..256)
+
+; --- Holder wrapper (wire.md §5).
+hold-head = {
+  ? 0 => crit,
+  1 => age-object,                 ; signed-hold encrypted to the holder's prekey
+  2 => head,
+  ext
+}
+
+; Domain: "homeflight/v1/hold".
+signed-hold = signed<hold-instructions>
+hold-instructions = {
+  ? 0 => crit,
+  1 => transfer-id,
+  2 => ed25519-pk,                 ; sender identity (signer)
+  3 => signed-card,                ; target device card
+  4 => send-token,                 ; token for delivering to the target
+  ? 5 => wake-token,               ; for waking the target
+  6 => time,                       ; hold until
+  7 => uint,                       ; object count (1 + chunks)
+  8 => uint,                       ; total bytes of all objects
+  9 => device-id,                  ; the holder these instructions are for
+  ext
+}
+
+; Framing used on iroh streams and the holder pull (wire.md §6.2).
+object-header = {
+  1 => transfer-id,
+  2 => uint,                       ; object index n: 0 head, 1..N chunks
+  3 => uint,                       ; length of the object bytes that follow
+  ext
+}
+
+; Holder pull on an iroh bidirectional stream (wire.md §6.2).
+pull-request = {
+  1 => device-id,                  ; the device asking for what is held for it
+  ext
+}
+pull-done = {
+  1 => uint,                       ; number of objects sent on unidirectional streams
+  ext
+}

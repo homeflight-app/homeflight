@@ -1,0 +1,229 @@
+{
+  "language": "Galego",
+  "skip": "Ir ao contido",
+  "signature": "Todo voa á casa.",
+
+  "nav.label": "Principal",
+  "nav.foot_label": "Pé de páxina",
+  "nav.language": "Idioma",
+  "nav.home": "Inicio",
+  "nav.on_page": "Nesta páxina",
+  "nav.download": "Descargar",
+  "nav.support": "Axuda",
+  "nav.privacy": "Privacidade",
+  "nav.terms": "Condicións",
+  "nav.source": "Código fonte",
+
+  "home.title": "Homeflight: fotos e ficheiros ao ordenador",
+  "home.description": "Envía fotos e ficheiros aos teus aparellos e aos da túa xente, sen chats nin nubes. iPhone, iPad, Android, Windows, Mac e Linux.",
+  "home.headline_1": "Compartir.",
+  "home.headline_2": "E xa está.",
+  "home.lead": "Envía fotos e ficheiros aos teus aparellos e aos da túa xente, sen chats nin nubes.",
+  "home.button": "Descargar para o ordenador",
+  "home.facts": "iPhone, iPad, Android, Windows, Mac e Linux. De balde no ordenador. Sen conta.",
+  "home.touch": "Estás no teléfono? Abre homeflight.app no teu ordenador.",
+  "home.phones": "Para o teléfono:",
+  "phones.not_yet": "A aplicación do teléfono aínda non está nas tendas. Xa podes usar Homeflight entre dous ordenadores.",
+  "home.flight_label": "Unha foto vai nun só voo do teléfono ao seu cartafol do ordenador.",
+  "home.steps": "Como se empeza",
+  "home.step1": "Instálao no ordenador",
+  "home.step1_text": "Windows, Mac ou Linux. Abre Homeflight e verás un código.",
+  "home.step1_shot": "Homeflight nun ordenador, co código á vista",
+  "home.step2": "Apunta co teléfono ao código",
+  "home.step2_text": "Abre Homeflight no teléfono e escanea o código. Se nas dúas pantallas saen os mesmos catro debuxos, di que si no ordenador. Faise unha soa vez.",
+  "home.step2_shot": "Un teléfono que apunta ao código do ordenador",
+  "home.step3": "Toca Compartir nunha foto",
+  "home.step3_text": "Escolle Homeflight e o teu ordenador. A foto chega ao seu cartafol.",
+  "home.step3_shot": "O menú Compartir do teléfono, aberto nunha foto",
+  "home.pictures_label": "Debuxo dun ordenador e un teléfono cos mesmos catro debuxos na pantalla: un raposo, un veleiro, un cogomelo e unha chave.",
+  "home.why": "Por que non un chat ou unha nube?",
+  "home.detour_label": "Unha liña gris vai do teléfono ao ordenador pasando por un chat, unha nube e unha descarga. Unha liña azul vai dun ao outro nunha soa curva.",
+  "home.why_text": [
+    "Podes enviarche a foto por un chat. É de balde, xa o tes e garda unha copia. Pero despois, no ordenador, tes que buscala, descargala e poñela no seu sitio.",
+    "Con Homeflight, no ordenador non hai que facer nada. A foto está cos teus ficheiros.",
+    "Entre un iPhone e un Mac que están preto, AirDrop xa vai ben. Homeflight serve tamén entre marcas distintas e a distancia.",
+    "Se unha nube xa che deixa as fotos nun cartafol e estás a gusto con ela, pode que isto non che faga falta."
+  ],
+  "home.limits": "O que non fai",
+  "home.limits_list": [
+    "Non funciona só. O outro aparello tamén precisa Homeflight.",
+    "Non é unha copia de seguranza. Envía o que ti escolles, e nós non gardamos copia.",
+    "Non envía cartafoles enteiros.",
+    "Non sempre leva un vídeo grande nun día. Cando o envío pasa polo noso relé, caben uns 200 MB ao día para cada aparello que recibe. O resto segue ao día seguinte, ata sete días."
+  ],
+  "home.privacy": "Só o abre o outro aparello",
+  "home.privacy_text": [
+    "Non hai conta. Non che pedimos nome, correo nin teléfono.",
+    "O que envías cífrase no teu aparello. Se non hai camiño directo, pasa xa cifrado por un ordenador noso, o relé. Non pode abrilo nin garda copia. Si ve enderezos IP, tamaños e horas.",
+    "Como precaución, o cifrado inclúe tamén un método pensado para os ordenadores cuánticos que poidan vir.",
+    "O motor, a aplicación de ordenador e o servidor son de código aberto. As aplicacións de teléfono, non. Homeflight é novo e ninguén de fóra o auditou aínda."
+  ],
+  "home.privacy_more": "Ler a páxina de privacidade",
+  "home.price": "Que se paga",
+  "home.price_computer_on": "No ordenador",
+  "home.price_computer": "De balde",
+  "home.price_phone_on": "No teléfono",
+  "home.price_phone_later": "Custará {price}, unha soa vez",
+  "home.price_phone": "Custa {price}, unha soa vez",
+  "home.price_country": "",
+  "home.price_text": [
+    "Sen subscrición, sen anuncios e sen nada que mercar dentro.",
+    "Se alguén da túa xente quere a aplicación no seu teléfono, tamén terá que mercala."
+  ],
+
+  "download.title": "Descargar Homeflight",
+  "download.description": "Homeflight para Windows, Mac, Linux, iPhone, iPad e Android.",
+  "download.h1": "Descargar",
+  "download.lead": "Empeza polo ordenador. Aí é de balde.",
+  "download.windows": "Windows 10 ou 11, de 64 bits. Abre o ficheiro e segue os pasos.",
+  "download.windows_button": "Descargar para Windows",
+  "download.windows_unsigned": "Windows amosará unha advertencia, porque aínda non asinamos o instalador e non sabe quen o fixo. Se o descargaches desta páxina:",
+  "download.windows_steps": [
+    "Abre o ficheiro.",
+    "Escolle «Máis información».",
+    "Escolle «Executar de todos os xeitos» («Ejecutar de todas formas», se tes Windows en castelán)."
+  ],
+  "download.mac": "macOS 13 ou posterior, con chip de Apple ou Intel. Abre o ficheiro e arrastra Homeflight a Aplicacións.",
+  "download.mac_button": "Descargar para Mac",
+  "download.mac_unsigned": "macOS non o abrirá a primeira vez, porque aínda non o asinamos con Apple e non sabe quen o fixo. Se o descargaches desta páxina:",
+  "download.mac_steps": [
+    "Abre Homeflight e pecha a mensaxe.",
+    "Co Mac en castelán, abre Ajustes del Sistema e entra en Privacidad y seguridad.",
+    "Baixa e escolle «Abrir igualmente»."
+  ],
+  "download.unsigned_wait": "Se prefires agardar polo asinado, entendémolo.",
+  "download.linux": "De 64 bits (x86-64). Escolle o ficheiro do teu sistema.",
+  "download.phones": "Teléfonos e tabletas",
+  "download.phones_text": "A aplicación do teléfono págase unha vez, na súa propia tenda.",
+  "download.no_shops": "Aínda non está nas tendas.",
+  "download.check": "Comprobar o ficheiro",
+  "download.check_text": "Se queres, compara o SHA-256 do que descargaches co desta páxina. Teñen que ser iguais, letra por letra.",
+  "download.source_text": "Tamén podes ler o código do motor, da aplicación de ordenador e do servidor.",
+
+  "support.title": "Homeflight: axuda",
+  "support.description": "Preguntas frecuentes sobre Homeflight e como escribirnos.",
+  "support.h1": "Axuda",
+  "support.lead": "As dúbidas máis habituais. Se a túa non está, escríbenos.",
+  "support.sections": [
+    { "heading": "Unir dous aparellos", "items": [
+      {"title": "Como uno dous ordenadores?", "text": ["Nun, engade un destino e escolle que amose un código: debaixo saen uns números. No outro, engade un destino e escribe eses números."]},
+      {"title": "O meu teléfono non pode escanear o código", "text": ["Usa os nove números que hai debaixo do código. No teléfono, escolle escribir os números en vez de escanear."]},
+      {"title": "Os catro debuxos non son iguais", "text": ["Responde «Non» e empeza outra vez cun código novo. Se non coinciden, non sigas."]},
+      {"title": "Como engado a alguén que está lonxe?", "text": ["Engade un destino, escolle «Convidar outra persoa» e mándalle a ligazón. Serve unha vez e durante 24 horas. Precisa Homeflight no seu aparello."]}
+    ] },
+    { "heading": "Enviar e recibir", "items": [
+      {"title": "Homeflight non sae ao tocar Compartir", "text": ["Abre Homeflight unha vez. Despois, en Compartir, despraza a fila de aplicacións ata o final. Nun iPhone, toca «Más» e escólleo alí."]},
+      {"title": "Onde está o que recibín?", "text": ["No ordenador, no cartafol Homeflight, dentro de Descargas, se non escolliches outro en Axustes.", "No teléfono, as fotos e os vídeos están na galería. O demais, no cartafol Homeflight: en Ficheiros nun iPhone (Archivos, se o tes en castelán), en Descargas en Android."]},
+      {"title": "Di que está agardando", "text": ["O outro aparello está apagado ou non ten Internet. Acéndeo e abre alí Homeflight. O envío agarda ata sete días; despois haberá que envialo outra vez.", "Agarda no aparello que o envía, ou noutro ordenador teu que deixes aceso. Ata que chegue, non o apagues. Quizais teñas que tocar unha notificación no teu teléfono para rematalo."]},
+      {"title": "Por que teño que tocar unha notificación?", "text": ["O iPhone deixa que unha aplicación pechada reciba moi pouco: unhas fotos, non un vídeo. Toca a notificación e chegará o resto."]},
+      {"title": "Que é o relé?", "text": ["Un ordenador noso. Se dous aparellos non teñen camiño directo, o envío pasa por el, xa cifrado. Non pode abrilo nin garda copia. Leva uns 200 MB ao día para cada aparello que recibe."]},
+      {"title": "Cheguei ao límite de hoxe", "text": ["É o límite do noso relé, que se usa cando non hai camiño directo. Proba cos dous aparellos na mesma wifi, ou déixao estar: o resto segue mañá, por partes se é moi grande. O que non chegou en sete días caduca."]},
+      {"title": "Chegan as fotos e os vídeos tal como están?", "text": ["Nunca se reducen. A Windows, as fotos do iPhone van en JPEG, para que se abran; unha moi grande pode ir no seu formato orixinal.", "Windows 10 non reproduce os vídeos HEVC do iPhone. Usa un reprodutor que os admita ou, para os novos, escolle no iPhone (en castelán) Ajustes, Cámara, Formatos, «El más compatible»."]}
+    ] },
+    { "heading": "Outras dúbidas", "items": [
+      {"title": "Windows non me deixa abrilo", "text": ["O instalador para Windows aínda non está asinado. Os pasos están en [Descargar](download), debaixo do seu botón."]},
+      {"title": "As miñas amizades teñen que mercalo?", "text": ["No teléfono si, unha vez. No ordenador, non."]},
+      {"title": "Perdín un aparello", "text": ["Quítao en Homeflight en cada un dos teus outros aparellos. Deixarán de enviarlle e de recibir del. O que xa recibira segue nel."]},
+      {"title": "Gardades unha copia do que envío?", "text": ["Non. Se borras un ficheiro nos dous aparellos, non podemos devolvercho."]}
+    ] }
+  ],
+  "support.contact": "Escríbenos",
+  "support.contact_text": "Dinos que aparellos usas e que ves na pantalla. Non nos mandes unha ligazón de convite nin os seus números.",
+
+  "invite.title": "Convidáronte a Homeflight",
+  "invite.what": "Homeflight envía fotos e ficheiros dun aparello a outro, sen chats nin nubes.",
+  "invite.computer": "Instálao, ábreo e escolle «Convidáronme». Copia o enderezo desta páxina e pégao alí.",
+  "invite.phone_later": "A aplicación do teléfono aínda non está nas tendas. Abre esta ligazón nun ordenador.",
+  "invite.phone": "No teléfono: instálao, volve e toca outra vez a ligazón.",
+  "invite.valid": "O convite serve unha vez e caduca ás 24 horas.",
+
+  "missing.title": "Esta páxina non existe",
+
+  "privacy.title": "Privacidade de Homeflight",
+  "privacy.description": "Que datos trata Homeflight, canto tempo e quen os ve.",
+  "privacy.draft": "BORRADOR, traducido do castelán: un avogado ten que lelo antes de publicalo.",
+  "privacy.h1": "Homeflight e os teus datos persoais",
+  "privacy.lead": "Data: REPLACE_DATE. Responsable do tratamento: REPLACE_SELLER_ADDRESS_EMAIL.",
+  "privacy.sections": [
+    { "heading": "En poucas palabras", "items": [
+      {"text": ["Homeflight leva fotos, ficheiros, ligazóns e textos dun aparello a outro. Non hai conta: non che pedimos nome, correo nin teléfono. Non podemos abrir o que envías. Non hai anuncios nin seguimento, e non vendemos datos.", "Pero, para entregar os teus envíos, tratamos algúns datos técnicos. Son estes."]}
+    ] },
+    { "heading": "O que ve o noso servidor, o relé", "items": [
+      {"text": ["O relé axuda aos teus aparellos a atoparse e, se non hai camiño directo, leva os envíos xa cifrados. Non garda copia deles. Está en REPLACE_HOST_AND_COUNTRY."]},
+      {"table": [["Dato", "Canto tempo"], ["O teu enderezo IP (o número da túa conexión a Internet)", "Mentres dura a conexión. Despois, só un resumo que non amosa o enderezo, para frear abusos: un día ou, se agardas por un aparello apagado, 7 días como máximo"], ["Un número ao chou da túa aplicación, a súa clave pública e a hora da última conexión", "30 días despois da última conexión"], ["Outro número, fixo, do teu aparello", "Mentres está conectado e 10 minutos máis"], ["Que aparellos se conectan entre si, tamaño aproximado e hora dos envíos", "Mentres dura a conexión ou o envío"], ["Canto pasou polo relé", "Un día"], ["O enderezo de notificacións do teu teléfono, cifrado, cando agardas por un aparello apagado", "7 días como máximo"]]},
+      {"text": ["Todo iso está só na memoria do servidor: se se reinicia, bórrase. O rexistro de erros dura 7 días e non contén enderezos IP nin eses números.", "Outro servizo noso abre o enderezo de notificacións só para enviarche cada notificación. Non o garda, pero conserva en memoria unha pegada del e a hora das últimas notificacións, para limitar cantas se envían. Bórrase unha hora despois da última.", "Se escolles outro relé en Axustes, estes datos veos quen o xestiona, non nós."]}
+    ] },
+    { "heading": "O que ven Apple e Google", "items": [
+      {"list": ["**Apple**, en iPhone e iPad: o enderezo de notificacións, a túa IP e que che chega unha notificación.", "**Google**, en Android: o mesmo, a versión da aplicación e un número de instalación (Firebase), que se crea ao abrir Homeflight por primeira vez. Google di que o borra cando se lle pide ou tras 270 días sen uso; despois pode tardar ata 180 días."]},
+      {"text": ["O contido da notificación vai cifrado e non poden lelo. Poden tratar datos fóra da Unión Europea: REPLACE_SAFEGUARDS.", "A tenda onde mercas cobra e trata os teus datos de compra segundo a súa propia política. Non recibimos a túa tarxeta."]}
+    ] },
+    { "heading": "O que ven outros", "items": [
+      {"list": ["**Os aparellos que uniches** reciben o que lles envías, o teu nome e o do teu aparello. Se a conexión é directa, tamén ven a túa IP.", "**Un ordenador teu ou de quen recibe** pode gardar un envío, cifrado, ata entregalo: 7 días como máximo.", "**Os teus propios ordenadores**, os que uniches ao teu teléfono, gardan o seu enderezo de notificacións, para avisalo cando teñen algo para el. Bórrano se desactivas as notificacións de Homeflight ou quitas alí o teléfono. Os aparellos doutras persoas só o reciben cifrado.", "**Na rede wifi onde esteas**, outros aparellos poden ver o número fixo do teu. Non o teu nome nin os teus ficheiros."]}
+    ] },
+    { "heading": "O que queda no teu aparello", "items": [
+      {"text": ["A lista de envíos dura 30 días e, en teléfonos e tabletas, tamén as súas miniaturas das fotos e dos vídeos. Podes borrala ou desactivala.", "A cámara só le o código do outro aparello, sen gardar imaxes. En iPhone, o permiso de fotos só serve para gardar as que recibes. Podes negar os permisos."]}
+    ] },
+    { "heading": "Por que podemos tratar estes datos", "items": [
+      {"list": ["**Para darche o servizo que pides** (contrato, artigo 6.1.b do RXPD): conectar os teus aparellos, levar os teus envíos e mandarche notificacións.", "**Por interese lexítimo** (artigo 6.1.f): protexer o servidor, frear abusos e repartir a súa capacidade."]},
+      {"text": ["Sen estes datos, Homeflight non pode funcionar. Non tomamos decisións automatizadas sobre ti nin elaboramos perfís."]}
+    ] },
+    { "heading": "Se nos escribes", "items": [
+      {"text": ["Usamos o teu correo para responderche e borrámolo ao cabo deste prazo: REPLACE_PERIOD_MAIL. A caixa de correo está en Proton, en Suíza, un país cuxa protección de datos a Comisión Europea recoñece como adecuada."]}
+    ] },
+    { "heading": "Esta web e as descargas", "items": [
+      {"text": ["A web non usa cookies nin seguimento. Para enviarche unha páxina, o noso servidor ve a túa IP; non garda rexistro das visitas.", "A aplicación de ordenador e o código fonte están en GitHub. Ao descargala ou abrir o código, GitHub ve a túa IP e trátaa segundo a súa propia política."]}
+    ] },
+    { "heading": "Os teus dereitos", "items": [
+      {"text": ["Tes dereito de acceso, rectificación, supresión, limitación do tratamento, portabilidade dos datos e oposición. Escribe a toxolabs@protonmail.com; é de balde e respondemos no prazo dun mes.", "Como non sabemos quen es, quizais non poidamos atopar os teus datos sen algunha información máis do teu aparello.", "Se deixas de usar a aplicación, o relé esquece o seu número aos 30 días. Non podemos borrar por ti o número de Google, porque non sabemos cal é o teu. Se desinstalas a aplicación ou borras os seus datos, ese número deixa de usarse e Google bórrao como se di arriba. Se volves abrila, créase outro.", "Podes presentar unha reclamación ante a Axencia Española de Protección de Datos (www.aepd.es), que é a autoridade de control tamén en Galicia, ou ante a do país onde vivas."]}
+    ] },
+    { "heading": "Menores", "items": [
+      {"text": ["Homeflight está pensado para persoas de REPLACE_AGE_18 anos ou máis. Non se dirixe a nenos nin nenas."]}
+    ] },
+    { "heading": "Cambios", "items": [
+      {"text": ["Se cambiamos esta páxina, poñeremos a nova data. Se o cambio é importante, avisaremos antes aquí e na páxina da tenda."]}
+    ] }
+  ],
+
+  "terms.title": "Homeflight: condicións de uso",
+  "terms.description": "Para que podes usar Homeflight e que podes agardar del.",
+  "terms.draft": "BORRADOR, traducido do castelán: un avogado ten que lelo antes de publicalo.",
+  "terms.h1": "Condicións de uso de Homeflight",
+  "terms.lead": "Data: REPLACE_DATE. Quen o ofrece: REPLACE_SELLER_ADDRESS_EMAIL.",
+  "terms.sections": [
+    { "heading": "Que é", "items": [
+      {"text": ["Homeflight envía fotos, ficheiros, ligazóns e textos entre os teus aparellos, e a persoas coas que uniches o teu aparello. Os dous aparellos precisan Homeflight. Non é un lugar para publicar nin unha copia de seguranza: conserva sempre os teus orixinais."]}
+    ] },
+    { "heading": "Prezo", "items": [
+      {"text": ["No ordenador é de balde. En teléfonos e tabletas págase unha vez na tenda, que cobra e tramita as devolucións segundo as súas normas e a lei. As partes de código aberto teñen ademais a súa propia licenza."]}
+    ] },
+    { "heading": "Para que podes usalo", "items": [
+      {"text": ["Para enviar dun aparello a outro, a persoas que queren recibilo. Ti respondes do que envías.", "Non está permitido:"]},
+      {"list": ["enviar contido ilegal, sobre todo se dana a menores;", "acosar, ameazar ou enganar;", "enviar virus ou o que non tes dereito a compartir;", "atacar o servizo, saltar os seus límites ou usalo para envíos masivos."]}
+    ] },
+    { "heading": "Se alguén te molesta", "items": [
+      {"text": ["O primeiro envío dunha persoa á que non convidaches agarda a que o aceptes. En Axustes podes quitar a calquera persoa: xa non poderá enviarche nada ata que volvas engadila.", "Para unha queixa, escribe a REPLACE_COMPLAINTS_EMAIL e conta que pasou. Lemos todas as queixas e respondemos neste prazo: REPLACE_PERIOD_COMPLAINTS. Non podemos abrir o que se envía; garda o que recibises como proba. Se hai perigo ou un delito, acode á policía."]}
+    ] },
+    { "heading": "O que pode fallar", "items": [
+      {"text": ["Se non hai camiño directo, o envío pasa polo noso servidor, que pode limitar canto leva cada día. Pode haber cortes. Un envío que agarda por un aparello apagado caduca aos 7 días como máximo.", "Se algún día deixamos de ofrecer o servizo, avisaremos antes (prazo: REPLACE_PERIOD_NOTICE), sen quitarche o que a lei che recoñeza."]}
+    ] },
+    { "heading": "Garantía e responsabilidade", "items": [
+      {"text": ["Tes a garantía legal que a lei dá aos consumidores: se a aplicación non funciona como debe, podes pedir que se corrixa e, cando corresponda, unha rebaixa do prezo ou a devolución do diñeiro. Á parte diso, non prometemos nada máis.", "Respondemos dos danos que a lei nos obrigue a asumir. Nada do escrito aquí reduce os teus dereitos como consumidor."]}
+    ] },
+    { "heading": "Idade", "items": [
+      {"text": ["Homeflight está pensado para persoas de REPLACE_AGE_18 anos ou máis."]}
+    ] },
+    { "heading": "Privacidade", "items": [
+      {"text": ["Le a [política de privacidade](privacy)."]}
+    ] },
+    { "heading": "Cambios e lei", "items": [
+      {"text": ["Se cambiamos estas condicións, poñeremos a nova data e avisaremos antes dos cambios importantes. Os cambios non che quitarán o que xa pagaches.", "Aplícase a lei de REPLACE_COUNTRY. Conservas sempre a protección da lei do país onde vives e podes acudir aos seus tribunais."]}
+    ] }
+  ],
+
+  "release.months": ["xaneiro", "febreiro", "marzo", "abril", "maio", "xuño", "xullo", "agosto", "setembro", "outubro", "novembro", "decembro"],
+  "release.date": "{day} de {month} de {year}",
+  "release.first_day": "1",
+  "release.days": "{n} días",
+  "release.many_months": "{n} meses",
+  "release.countries": {"DE": "Alemaña", "ES": "España", "FR": "Francia", "PL": "Polonia"}
+}

@@ -1,0 +1,160 @@
+; Control payloads (kind = 2), carried in manifest key 14 (wire.md §7).
+; Each control map has its type at key 1.
+
+control = ack / decline / resend-request / chunk-retry / cancel / unsupported
+        / card-update / wake-tokens / revoked
+        / wake-notice / push-registration
+        / relation-sync / error-msg / guardians
+        / token-rotate / receive-prefs / folders
+
+ack = {
+  1 => 1,
+  2 => transfer-id,
+  3 => hash32,                     ; BLAKE3 of the signed-manifest bytes acknowledged
+  4 => time,                       ; received at
+  ? 5 => bstr,                     ; receipt: the target's signed-manifest, from a guardian (§5.2 rule 10)
+  ext
+}
+
+decline = {
+  1 => 2,
+  2 => transfer-id,
+  3 => decline-reason,
+  ext
+}
+decline-reason = uint              ; 1 by-user, 2 blocked, 3 no-space, 4 quota, 5 too-big; others kept
+
+resend-request = {
+  1 => 3,
+  2 => transfer-id,
+  3 => signed-prekey,              ; the new prekey to re-wrap for
+  4 => uint,                       ; resend number requested (1, 2, ...)
+  ext
+}
+
+chunk-retry = {
+  1 => 4,
+  2 => transfer-id,
+  3 => [1*64 1..16384],            ; chunk indexes 1..N (object 0 is the head, wire.md §6.1)
+  4 => 1..3,                       ; attempt
+  ext
+}
+
+cancel = {
+  1 => 5,
+  2 => transfer-id,
+  3 => cancel-reason,
+  ext
+}
+cancel-reason = uint               ; 1 by-user, 2 expired, 3 corrupt, 4 revoked; others kept
+
+unsupported = {
+  1 => 6,
+  2 => transfer-id,
+  3 => uint,                       ; the payload kind or control type not supported
+  ext
+}
+
+card-update = {
+  1 => 7,
+  2 => signed-card,
+  ext
+}
+
+wake-tokens = {
+  1 => 8,
+  2 => [1*8 wake-token],
+  ext
+}
+
+revoked = {
+  1 => 10,
+  2 => relation-id,
+  3 => time,                       ; revoked at
+  ext
+}
+
+wake-notice = {
+  1 => 13,
+  2 => transfer-id,
+  3 => uint,                       ; file count
+  4 => uint,                       ; total plaintext bytes
+  5 => notice-fetch,
+  ? 6 => tstr .size (1..64),       ; first file's media type, for the notice text
+  ? 7 => ed25519-pk,               ; whose transfer it is, in a guardian's notice of what it holds
+  ext
+}
+notice-fetch = 1 / 2 / 3 / 4       ; open-app, pipe-now, direct-pc, two-taps
+
+push-registration = {
+  1 => 14,
+  2 => push-service,
+  3 => tstr .size (1..512),        ; APNs device token (hex) or FCM registration token
+  4 => tstr .size (1..255),        ; APNs topic or FCM project id
+  5 => 1 / 2,                      ; production, sandbox (APNs only; FCM uses 1)
+  6 => mailbox-id,
+  7 => tstr .size (1..256),        ; relay origin
+  8 => time,                       ; issued; the newest one wins
+  9 => time,                       ; valid until, at most issued + 7 days
+  ext
+}
+
+relation-sync = {
+  1 => 15,
+  2 => relation-id,
+  3 => relation-type,
+  4 => signed-card,                ; peer device card
+  5 => send-token,                 ; token I use to send to the peer
+  6 => send-token,                 ; token the peer uses to send to me
+  ? 7 => grant,
+  8 => bool,                       ; false = terminal tombstone (wire.md §3.5)
+  9 => uint,                       ; counter raised by the paired device; the highest wins
+  ? 10 => true,                    ; accepted by the user; absent = not accepted
+  ext
+}
+
+error-msg = {
+  1 => 16,
+  2 => transfer-id,
+  3 => error-code,
+  ext
+}
+
+guardians = {
+  1 => 19,
+  2 => [0*8 signed-card],          ; cards of the sender's owner's guardian PCs
+  3 => time,                       ; issued; the latest one wins
+  ext
+}
+
+token-rotate = {
+  1 => 21,
+  2 => relation-id,
+  3 => send-token,                 ; new token the receiver uses toward the sender
+  4 => uint,                       ; its number; the highest wins (wire.md §3.5 rule 5)
+  ext
+}
+
+; Between own devices only (wire.md §7.4). All three are false until the user turns one on.
+receive-prefs = {
+  1 => 23,
+  2 => bool,                       ; open https links by itself
+  3 => bool,                       ; copy texts and images
+  4 => bool,                       ; open files
+  5 => time,                       ; issued: the latest wins
+  ext
+}
+
+; Between own devices only (wire.md §7.5). A person never learns a PC's folders.
+folders = {
+  1 => 24,
+  2 => [0*64 folder],              ; each folder id at most once
+  3 => time,                       ; issued: the highest per sending device wins
+  ext
+}
+
+folder = {
+  1 => folder-id,
+  2 => tstr .size (1..64),         ; label
+  ext
+}

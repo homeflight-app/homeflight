@@ -1,0 +1,6 @@
+"NSLocalNetworkUsageDescription" = "Homeflight sends straight to your other devices when they are on the same network";
+"NSDownloadsFolderUsageDescription" = "What you receive is saved here";
+"NSDocumentsFolderUsageDescription" = "To send files from here or save what you receive";
+"NSDesktopFolderUsageDescription" = "To send files from here or save what you receive";
+"NSRemovableVolumesUsageDescription" = "To send files from here or save what you receive";
+"NSNetworkVolumesUsageDescription" = "To send files from here or save what you receive";

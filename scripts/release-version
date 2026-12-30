@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Prints the version of the desktop app and of `hf-cli`. Fails if its files do not agree, or a given tag is not v<version>.
+
+  python3 -I scripts/release-version [tag]
+"""
+
+import json
+import re
+import sys
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+APP = ROOT / "desktop/app"
+
+
+def versions():
+    """What each file says."""
+    package = re.search(r"^pkgver=(.*)$", (APP / "src-tauri/linux/arch/PKGBUILD").read_text(), re.M)
+    locked = tomllib.loads((ROOT / "Cargo.lock").read_text())["package"]
+    locked = {p["name"]: p["version"] for p in locked}
+    lock = json.loads((APP / "package-lock.json").read_text())
+    return {
+        "tauri.conf.json": json.loads((APP / "src-tauri/tauri.conf.json").read_text())["version"],
+        "Cargo.toml": tomllib.loads((ROOT / "Cargo.toml").read_text())["workspace"]["package"]["version"],
+        "Cargo.lock, the app": locked["homeflight"],
+        "Cargo.lock, hf-cli": locked["hf-cli"],
+        "Cargo.lock, hf-core": locked["hf-core"],
+        "package-lock.json": lock["version"],
+        "package-lock.json, its package": lock["packages"][""]["version"],
+        "package.json": json.loads((APP / "package.json").read_text())["version"],
+        "PKGBUILD": package.group(1) if package else "",
+    }
+
+
+def main():
+    found = versions()
+    version = found["tauri.conf.json"]
+    wrong = [f"{name} says {said}" for name, said in found.items() if said != version]
+    if wrong:
+        sys.exit(f"tauri.conf.json says {version}, but " + ", ".join(wrong))
+    # The names of the packages are made of it.
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        sys.exit(f"the version {version!r} is not three numbers")
+    if len(sys.argv) > 1 and sys.argv[1] != f"v{version}":
+        sys.exit(f"the tag {sys.argv[1]!r} is not v{version}")
+    print(version)
+
+
+main()

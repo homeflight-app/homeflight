@@ -1,0 +1,31 @@
+#!/bin/sh
+# Removes what Homeflight wrote in the home of whoever uninstalls it, as that user. A software centre or a
+# root shell does not say who that is: then of everyone who used it. Data and keys stay.
+# dpkg says what it does; rpm how many versions stay, and one stays after an upgrade.
+case "$1" in remove | purge | 0) ;; *) exit 0 ;; esac
+# dpkg takes the directories it made with the files; rpm leaves those that no package has.
+[ "$1" != 0 ] || (cd /usr/share && rmdir licenses/homeflight contractor kio/servicemenus kio \
+  sounds/freedesktop/stereo sounds/freedesktop) 2>/dev/null
+user=${SUDO_USER:-${PKEXEC_UID:-}}
+case "$user" in root | 0) user= ;; esac
+# shellcheck disable=SC2086 # Nobody known: all of them.
+getent passwd $user | while IFS=: read -r user _ uid _ _ home _; do
+  [ "$uid" -ge 1000 ] && [ -d "$home/.local/share/app.homeflight.desktop" ] || continue
+  runuser -u "$user" -- sh -c '
+  cd "$1" || exit 0
+  entry=.config/autostart/Homeflight.desktop
+  if grep -q "^Exec=/usr/bin/homeflight " "$entry" 2>/dev/null; then
+    # Without its mark an app installed again turns "Start with the computer" on again.
+    rm -f "$entry" .local/share/app.homeflight.desktop/autostart-set
+  fi
+  share=.local/share
+  for file in "$share/nautilus/scripts/Send with Homeflight" "$share"/nautilus/scripts/Homeflight/* \
+    "$share"/contractor/homeflight-to-*.contract "$share/kio/servicemenus/homeflight-to.desktop"; do
+    if [ -f "$file" ] && head -n 2 "$file" | grep -qx "# written by Homeflight"; then
+      rm -f "$file"
+    fi
+  done
+  rmdir "$share/nautilus/scripts/Homeflight" 2>/dev/null
+' sh "$home" </dev/null || true
+done
+exit 0

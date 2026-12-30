@@ -1,0 +1,127 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Homeflight",
+  "version": "0.1.0",
+  "identifier": "app.homeflight.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Homeflight",
+        "width": 480,
+        "height": 720,
+        "minWidth": 360,
+        "minHeight": 560,
+        "titleBarStyle": "Transparent"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb", "nsis", "app", "dmg"],
+    "category": "Utility",
+    "shortDescription": "Send photos and files between your devices, and to your people",
+    "longDescription": "Send photos and files to your own devices and to the people you choose, with no chats and no clouds. iPhone, iPad, Android, Windows, Mac and Linux.",
+    "license": "AGPL-3.0-only",
+    "copyright": "Copyright (C) 2026 the Homeflight author",
+    "resources": {
+      "../../../LICENSE": "LICENSE",
+      "../../../COPYRIGHT": "COPYRIGHT",
+      "../../../THIRD-PARTY-NOTICES": "THIRD-PARTY-NOTICES"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "13.0",
+      "files": {
+        "Resources/arrival.wav": "../../../assets/sounds/arrival.wav",
+        "Resources/de.lproj/InfoPlist.strings": "macos/de.lproj/InfoPlist.strings",
+        "Resources/en.lproj/InfoPlist.strings": "macos/en.lproj/InfoPlist.strings",
+        "Resources/es.lproj/InfoPlist.strings": "macos/es.lproj/InfoPlist.strings",
+        "Resources/fr.lproj/InfoPlist.strings": "macos/fr.lproj/InfoPlist.strings",
+        "Resources/gl.lproj/InfoPlist.strings": "macos/gl.lproj/InfoPlist.strings",
+        "Resources/it.lproj/InfoPlist.strings": "macos/it.lproj/InfoPlist.strings",
+        "Resources/pt.lproj/InfoPlist.strings": "macos/pt.lproj/InfoPlist.strings"
+      }
+    },
+    "linux": {
+      "deb": {
+        "preRemoveScript": "linux/prerm",
+        "postRemoveScript": "linux/postrm",
+        "depends": [
+          "libwebkit2gtk-4.1-0",
+          "libgtk-3-0",
+          "gnome-keyring | kwallet6 | libkf5wallet-bin | keepassxc"
+        ],
+        "files": {
+          "/usr/share/doc/homeflight/copyright": "linux/copyright",
+          "/usr/share/contractor/app.homeflight.desktop.contract": "linux/app.homeflight.desktop.contract",
+          "/usr/share/kio/servicemenus/homeflight-send.desktop": "linux/homeflight-send.desktop",
+          "/usr/share/applications/Homeflight.desktop": "linux/app.homeflight.desktop.desktop",
+          "/usr/share/sounds/freedesktop/stereo/homeflight-arrival.wav": "../../../assets/sounds/arrival.wav"
+        }
+      },
+      "rpm": {
+        "desktopTemplate": "linux/app.homeflight.desktop.desktop",
+        "preRemoveScript": "linux/prerm",
+        "postRemoveScript": "linux/postrm",
+        "depends": [
+          "libwebkit2gtk-4.1.so.0()(64bit)",
+          "libgtk-3.so.0()(64bit)",
+          "libdbus-1.so.3()(64bit)",
+          "libc.so.6(GLIBC_2.34)(64bit)",
+          "(gnome-keyring or /usr/bin/kwalletd6 or keepassxc)"
+        ],
+        "files": {
+          "/usr/share/licenses/homeflight/copyright": "linux/copyright",
+          "/usr/share/contractor/app.homeflight.desktop.contract": "linux/app.homeflight.desktop.contract",
+          "/usr/share/kio/servicemenus/homeflight-send.desktop": "linux/homeflight-send.desktop",
+          "/usr/share/sounds/freedesktop/stereo/homeflight-arrival.wav": "../../../assets/sounds/arrival.wav"
+        }
+      }
+    },
+    "windows": {
+      "allowDowngrades": true,
+      "webviewInstallMode": {
+        "type": "embedBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "English",
+          "Spanish",
+          "Galician",
+          "French",
+          "German",
+          "Portuguese",
+          "Italian"
+        ],
+        "displayLanguageSelector": false,
+        "installerHooks": "windows/hooks.nsh",
+        "customLanguageFiles": {
+          "English": "windows/languages/English.nsh",
+          "Spanish": "windows/languages/Spanish.nsh",
+          "Galician": "windows/languages/Galician.nsh",
+          "French": "windows/languages/French.nsh",
+          "German": "windows/languages/German.nsh",
+          "Portuguese": "windows/languages/Portuguese.nsh",
+          "Italian": "windows/languages/Italian.nsh"
+        }
+      }
+    }
+  }
+}

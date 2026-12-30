@@ -1,0 +1,48 @@
+{
+  "proposals": [],
+  "date": "2030-01-01",
+  "seller": {
+    "name": "Example Seller",
+    "address": "1 Example Street, 00000 Example Town",
+    "country": "ES",
+    "email": "seller@example.org"
+  },
+  "seller_tax_id": "X0000000",
+  "complaints_email": "complaints@example.org",
+  "age": 18,
+  "host": "Example Host",
+  "host_country": "FR",
+  "mail_months": 12,
+  "complaints_days": 30,
+  "notice_months": 3,
+  "safeguards": {
+    "en": "example",
+    "es": "example",
+    "gl": "example",
+    "fr": "example",
+    "de": "example",
+    "pt": "example",
+    "it": "example"
+  },
+  "apple_team_id": "EXAMPLE000",
+  "android_certificates": [
+    "00:11",
+    "22:33"
+  ],
+  "links": {
+    "app_store": "",
+    "play": "",
+    "windows": "https://github.com/example/windows",
+    "mac": "https://github.com/example/mac",
+    "deb": "https://github.com/example/deb",
+    "rpm": "https://github.com/example/rpm",
+    "arch": "https://github.com/example/arch",
+    "sha256": {
+      "windows": "0000000000000000000000000000000000000000000000000000000000000000",
+      "mac": "0000000000000000000000000000000000000000000000000000000000000000",
+      "deb": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rpm": "0000000000000000000000000000000000000000000000000000000000000000",
+      "arch": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  }
+}

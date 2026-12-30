@@ -1,0 +1,6 @@
+"NSLocalNetworkUsageDescription" = "O Homeflight envia diretamente para os seus outros aparelhos quando estão na mesma rede";
+"NSDownloadsFolderUsageDescription" = "O que recebe é guardado aqui";
+"NSDocumentsFolderUsageDescription" = "Para enviar ficheiros daqui ou guardar o que recebe";
+"NSDesktopFolderUsageDescription" = "Para enviar ficheiros daqui ou guardar o que recebe";
+"NSRemovableVolumesUsageDescription" = "Para enviar ficheiros daqui ou guardar o que recebe";
+"NSNetworkVolumesUsageDescription" = "Para enviar ficheiros daqui ou guardar o que recebe";

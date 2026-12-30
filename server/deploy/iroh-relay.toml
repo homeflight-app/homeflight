@@ -1,0 +1,18 @@
+# iroh-relay 1.7 for this deployment: only QUIC address discovery on 7842/udp, which tells a device its public
+# address so that it finds a direct way. It carries nothing: hf-relay speaks its protocol, to count each device's
+# limit of the day, which iroh-relay cannot do. Its own relay must be on, or discovery has no certificate and does
+# not start; it stays on loopback, Caddy does not route it, and it serves nobody (an empty allowlist). The
+# certificate and key in /run/tls are those of iroh.<HF_DOMAIN>, that Caddy gets (iroh-cert.sh). Logs are at warn
+# (RUST_LOG in compose.yaml).
+enable_relay = true
+enable_quic_addr_discovery = true
+enable_metrics = false
+http_bind_addr = "127.0.0.1:8082"
+access.allowlist = []
+
+[tls]
+cert_mode = "Manual"
+https_bind_addr = "127.0.0.1:8443"
+quic_bind_addr = "0.0.0.0:7842"
+manual_cert_path = "/run/tls/iroh.crt"
+manual_key_path = "/run/tls/iroh.key"

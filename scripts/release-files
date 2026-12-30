@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+# Gathers the five packages of a release into <out>/files with their SHA256SUMS, and writes <out>/notes.md.
+# Fails, writing nothing, if one is missing.
+#   scripts/release-files <downloaded dir> <out dir> <version> <mac signed> <windows signed>   (true|false)
+set -euo pipefail
+if [ $# -ne 5 ]; then
+  echo "usage: scripts/release-files <downloaded> <out> <version> <mac signed> <windows signed>" >&2
+  exit 2
+fi
+from=$1 out=$2 version=$3 mac=$4 windows=$5
+for flag in "$mac" "$windows"; do
+  case "$flag" in true | false) ;; *) echo "release-files: not true or false: '$flag'" >&2; exit 2 ;; esac
+done
+
+setup=Homeflight-setup.exe
+dmg="Homeflight_${version}_universal.dmg"
+deb="Homeflight_${version}_amd64.deb"
+rpm="Homeflight-${version}-1.x86_64.rpm"
+pkg="homeflight-bin-${version}-1-x86_64.pkg.tar.zst"
+
+found=()
+bad=0
+for name in "$setup" "$dmg" "$deb" "$rpm" "$pkg"; do
+  mapfile -t paths < <(find "$from" -type f -name "$name")
+  if [ ${#paths[@]} -ne 1 ] || [ ! -s "${paths[0]}" ]; then
+    echo "release-files: $name: ${#paths[@]} found, or empty" >&2
+    bad=1
+  else
+    found+=("${paths[0]}")
+  fi
+done
+[ "$bad" -eq 0 ] || exit 1
+
+mkdir -p "$out/files"
+cp "${found[@]}" "$out/files/"
+(cd "$out/files" && sha256sum "$setup" "$dmg" "$deb" "$rpm" "$pkg" >SHA256SUMS)
+
+windows_text() {
+  if [ "$windows" = true ]; then
+    echo "The installer is signed. Open \`$setup\`."
+    return
+  fi
+  cat <<EOF
+**This installer is not signed**, so Windows warns about it. Open \`$setup\`; on "Windows protected your PC"
+click **More info**, then **Run anyway**. It installs for your user only and needs no administrator.
+EOF
+}
+
+mac_text() {
+  echo "One image for Apple and Intel chips, macOS 13 or later. Open \`$dmg\` and drag Homeflight to Applications."
+  if [ "$mac" = true ]; then
+    echo "It is signed and notarised by Apple."
+    return
+  fi
+  cat <<EOF
+
+**It is not signed with an Apple developer account.** The first time, macOS says it was not opened. Click **Done**,
+open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**. After an update it may ask
+for your keychain password once: choose **Always Allow**.
+EOF
+}
+
+notes() {
+  cat <<EOF
+## Files
+
+| System | File |
+|---|---|
+| Windows 10 and 11 (x64) | \`$setup\` |
+| macOS 13 or later | \`$dmg\` |
+| Debian, Ubuntu and their relatives | \`$deb\` |
+| Fedora, openSUSE | \`$rpm\` |
+| Arch, Manjaro, EndeavourOS | \`$pkg\` |
+
+## SHA-256
+
+\`\`\`
+$(cat "$out/files/SHA256SUMS")
+\`\`\`
+
+To check a download: \`sha256sum --ignore-missing -c SHA256SUMS\` on Linux, \`shasum -a 256 <file>\` on a Mac,
+\`Get-FileHash <file>\` in Windows PowerShell; the result must be the line above.
+
+## Windows
+
+$(windows_text)
+
+## Mac
+
+$(mac_text)
+
+## Linux
+
+The packages are not signed. Install the file you downloaded, from the folder it is in:
+
+- Debian, Ubuntu: \`sudo apt install ./$deb\`
+- Fedora: \`sudo dnf install ./$rpm\`
+- openSUSE: \`sudo zypper install --allow-unsigned-rpm ./$rpm\`
+- Arch: \`sudo pacman -U ./$pkg\`
+EOF
+}
+
+notes >"$out/notes.md"

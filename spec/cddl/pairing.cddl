@@ -1,0 +1,61 @@
+; Pairing: invitation, rendezvous frames, pairing payloads (wire.md §9).
+
+; QR and link: https://homeflight.app/i#<base64url-nopad(invite)>
+invite = {
+  ? 0 => crit,
+  1 => tstr .size (1..256),        ; relay origin of the rendezvous channel
+  2 => bstr .size 16,              ; nameplate
+  3 => bstr .size 32,              ; psk for Noise XXpsk3
+  4 => time,                       ; expires
+  5 => invite-kind,
+  ext
+}
+invite-kind = 1 / 2 / 3            ; own-device, person, folder
+
+; Frames from the relay to a participant on WS /v1/pair/...
+pair-relay-frame = [1, pair-allocated]
+                 / [2, pair-peer-joined]
+                 / [3, bstr .size (1..65600)]   ; bytes from the peer (a pair-msg)
+                 / [4, pair-closed]
+pair-allocated = { 1 => tstr .size (3..22), 2 => time, ext }  ; nameplate, expires
+pair-peer-joined = { ext }
+pair-closed = { 1 => error-code, ext }
+
+; Messages between the two participants (sent as WS binary frames).
+pair-msg = [1, bstr .size 33]                    ; SPAKE2 message (code only)
+         / [2, bstr .size (1..65535)]            ; Noise handshake message
+         / [3, bstr .size (1..65535)]            ; Noise transport message
+
+; Plaintext of each Noise transport message: one fragment of an encoded
+; pair-transport item, at most 65000 bytes; the item is at most 1 MiB (wire.md §9.5).
+pair-fragment = [last: bool, bytes: bstr .size (1..65000)]
+
+; Items exchanged after the handshake, in order (wire.md §9.5).
+pair-transport = pair-payload / pair-done
+
+pair-payload = {
+  ? 0 => crit,
+  1 => 1,
+  2 => signed-card,
+  3 => ed25519-sig,                ; binding: identity signature over the handshake hash
+  4 => relation-type,
+  5 => relation-id,
+  6 => send-token,                 ; token the peer will use to send to me
+  ? 7 => [1*4 wake-token],
+  ? 8 => grant,                    ; inviter only
+  ext
+}
+
+relation-type = 1 / 2              ; own-device, person
+
+grant = {
+  1 => folder-id,
+  2 => tstr .size (1..64),         ; folder label shown to the joiner
+  ext
+}
+
+pair-done = {
+  1 => 2,
+  2 => bool,                       ; accepted by the user on this side
+  ext
+}

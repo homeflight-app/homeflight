@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Homeflight
+
+Files: *
+Copyright: 2026 the Homeflight author
+License: AGPL-3.0-only
+ This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero
+ General Public License, version 3 only. It comes without any warranty.
+ .
+ The full text is in /usr/lib/Homeflight/LICENSE, and the licences of third-party code, including Noto Emoji
+ (OFL-1.1), in /usr/lib/Homeflight/THIRD-PARTY-NOTICES.
+Comment: The name "Homeflight" and the bird are not under a free licence.

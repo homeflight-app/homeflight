@@ -1,0 +1,27 @@
+[package]
+name = "hf-transport-relay"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[dependencies]
+hf-proto = { path = "../hf-proto" }
+hf-crypto = { path = "../hf-crypto" }
+tokio = { workspace = true, features = ["io-util"] }
+reqwest = { workspace = true, features = ["stream"] }
+tokio-tungstenite = { workspace = true }
+futures-util = { workspace = true }
+getrandom = { workspace = true }
+rustls = { workspace = true }
+webpki-roots = "1"
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }
+rcgen = { workspace = true }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring"] }
+hf-relay = { path = "../../server/hf-relay" }
+tokio-tungstenite = { workspace = true }
+
+[lints]
+workspace = true

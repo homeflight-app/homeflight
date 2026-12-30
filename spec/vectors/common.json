@@ -1,0 +1,183 @@
+{
+  "family": "common",
+  "notes": "Derived identifiers, the time limit and the deterministic encoding.",
+  "spec": "wire.md §2, §3.1, §8.1, §8.2, §13",
+  "vectors": [
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "device id of identity B (§3.1)",
+      "expect": "accept",
+      "inputs": {
+        "identity_pk": "911dbdfcdf3769159a35662816bf7ced4a6f8ef68832eb660de96e0924e44cf1"
+      },
+      "name": "device-id",
+      "outputs": {
+        "device_id": "e4a3552adea8aa62b8f3df029af4d06c"
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "mailbox id of B's mailbox key (§8.1)",
+      "expect": "accept",
+      "inputs": {
+        "mailbox_pk": "faef58c9495cb6e2342f30e8d74e0a3f66f9e2f4d220804cbb4b342440d47ec8"
+      },
+      "name": "mailbox-id",
+      "outputs": {
+        "mailbox_id": "e0ad68ba088bcce107f8f8ed4f221636",
+        "path_form": "e0ad68ba088bcce107f8f8ed4f221636"
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "relay token, HF-Token header and token hash of a send token (§8.2)",
+      "expect": "accept",
+      "inputs": {
+        "send_token": "ee69865581d9a482c717470710854173"
+      },
+      "name": "relay-token",
+      "outputs": {
+        "hf_token_header": "DuU5gkCTnz9Cq9Z7lwwjJmzyWbO_LhdyrZqzOuxRmFE",
+        "relay_token": "0ee5398240939f3f42abd67b970c23266cf259b3bf2e1772ad9ab33aec519851",
+        "token_hash": "698453f00d1eaf3a410e7cd81ceb2259ed015d149d9d03d87ccbdef7f1db6975"
+      }
+    },
+    {
+      "cbor": "1b000000ffffffffff",
+      "cddl": "time",
+      "description": "largest time, 2^40 - 1",
+      "expect": "accept",
+      "inputs": {
+        "time": 1099511627775
+      },
+      "name": "time-max",
+      "outputs": {}
+    },
+    {
+      "cbor": "1b0000010000000000",
+      "cddl": "time",
+      "description": "a time of 2^40 is out of range (§2.1 rule 5)",
+      "error": "bad-request",
+      "expect": "reject",
+      "inputs": {
+        "time": 1099511627776
+      },
+      "name": "time-2^40"
+    },
+    {
+      "cbor": "a401505a0b28ad7f844776803ab5369d7186c30200031903e8096769676e6f726564",
+      "cddl": "object-header",
+      "description": "object-header with an unknown key 9 not listed in crit: ignored (§2.2 rule 1)",
+      "expect": "accept",
+      "inputs": {},
+      "name": "unknown-noncritical-key",
+      "outputs": {
+        "length": 1000,
+        "n": 0,
+        "transfer_id": "5a0b28ad7f844776803ab5369d7186c3"
+      }
+    },
+    {
+      "cbor": "a1011805",
+      "cddl": "pull-done",
+      "description": "pull-done with argument 5 encoded in two bytes: not core deterministic CBOR (§2.1 rule 1)",
+      "error": "bad-request",
+      "expect": "reject",
+      "inputs": {},
+      "name": "non-shortest-int"
+    },
+    {
+      "cbor": "bf0105ff",
+      "cddl": "pull-done",
+      "description": "pull-done with indefinite-length map: not core deterministic CBOR (§2.1 rule 1)",
+      "error": "bad-request",
+      "expect": "reject",
+      "inputs": {},
+      "name": "indefinite-map"
+    },
+    {
+      "cbor": "a101c105",
+      "cddl": "pull-done",
+      "description": "pull-done with tag 1 on the value: not core deterministic CBOR (§2.1 rule 1)",
+      "error": "bad-request",
+      "expect": "reject",
+      "inputs": {},
+      "name": "tagged-value"
+    },
+    {
+      "cbor": "a101f94500",
+      "cddl": "pull-done",
+      "description": "pull-done with float 5.0 instead of uint: not core deterministic CBOR (§2.1 rule 1)",
+      "error": "bad-request",
+      "expect": "reject",
+      "inputs": {},
+      "name": "float-value"
+    },
+    {
+      "cbor": "a201050106",
+      "cddl": "pull-done",
+      "description": "pull-done with key 1 twice: not core deterministic CBOR (§2.1 rule 1)",
+      "error": "bad-request",
+      "expect": "reject",
+      "inputs": {},
+      "name": "duplicate-key"
+    },
+    {
+      "cbor": "a401505a0b28ad7f844776803ab5369d7186c30200031903e809f818",
+      "cddl": "object-header",
+      "description": "object-header whose unknown key 9 holds two-byte simple value 24: only f4, f5, f6 are allowed, also in skipped values (§2.1 rules 1 and 3)",
+      "error": "bad-request",
+      "expect": "reject",
+      "inputs": {},
+      "name": "simple-f818"
+    },
+    {
+      "cbor": "a401505a0b28ad7f844776803ab5369d7186c30200031903e809f820",
+      "cddl": "object-header",
+      "description": "object-header whose unknown key 9 holds two-byte simple value 32: only f4, f5, f6 are allowed, also in skipped values (§2.1 rules 1 and 3)",
+      "error": "bad-request",
+      "expect": "reject",
+      "inputs": {},
+      "name": "simple-f820"
+    },
+    {
+      "cbor": "a401505a0b28ad7f844776803ab5369d7186c30200031903e809f7",
+      "cddl": "object-header",
+      "description": "object-header whose unknown key 9 holds undefined: only f4, f5, f6 are allowed, also in skipped values (§2.1 rules 1 and 3)",
+      "error": "bad-request",
+      "expect": "reject",
+      "inputs": {},
+      "name": "simple-f7"
+    },
+    {
+      "cbor": "a401505a0b28ad7f844776803ab5369d7186c30200031903e809e0",
+      "cddl": "object-header",
+      "description": "object-header whose unknown key 9 holds unassigned simple value 0: only f4, f5, f6 are allowed, also in skipped values (§2.1 rules 1 and 3)",
+      "error": "bad-request",
+      "expect": "reject",
+      "inputs": {},
+      "name": "simple-e0"
+    },
+    {
+      "cbor": "a3020001505a0b28ad7f844776803ab5369d7186c3031903e8",
+      "cddl": "object-header",
+      "description": "object-header with key 2 before key 1 (§2.1 rule 1)",
+      "error": "bad-request",
+      "expect": "reject",
+      "inputs": {},
+      "name": "unsorted-keys"
+    },
+    {
+      "cbor": "b8410100020003000400050006000700080009000a000b000c000d000e000f0010001100120013001400150016001700181800181900181a00181b00181c00181d00181e00181f00182000182100182200182300182400182500182600182700182800182900182a00182b00182c00182d00182e00182f00183000183100183200183300183400183500183600183700183800183900183a00183b00183c00183d00183e00183f00184000184100",
+      "cddl": "pull-done",
+      "description": "pull-done with 65 entries (keys 1..65): over the 64-entry limit (§2.1 rule 2)",
+      "error": "bad-request",
+      "expect": "reject",
+      "inputs": {},
+      "name": "map-65-entries"
+    }
+  ]
+}

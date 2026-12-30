@@ -1,0 +1,59 @@
+<div class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>${home.headline_1} <span>${home.headline_2}</span></h1>
+      <p class="lead">${home.lead}</p>
+      <p class="touch">${home.touch}</p>
+      ${block.home_shops}
+      <p><a class="button" href="${root}download/">${home.button}</a></p>
+      <p class="facts">${home.facts}</p>
+    </div>
+    ${block.flight}
+  </div>
+</div>
+
+<section class="wrap steps" aria-labelledby="steps">
+  <h2 id="steps">${home.steps}</h2>
+  <ol role="list"${class.shots}>
+    <li>${shot.1}<h3>${home.step1}</h3><p>${home.step1_text}</p></li>
+    <li>${shot.2}<h3>${home.step2}</h3><p>${home.step2_text}</p>${block.not_yet}</li>
+    <li>${shot.3}<h3>${home.step3}</h3><p>${home.step3_text}</p></li>
+  </ol>
+  ${block.pair}
+</section>
+
+<div class="field">
+<section class="wrap why" aria-labelledby="why">
+  <h2 id="why">${home.why}</h2>
+  ${block.detour}
+  <div>
+    ${list.home.why_text}
+  </div>
+</section>
+</div>
+
+<section class="wrap price" aria-labelledby="price">
+  <h2 id="price">${home.price}</h2>
+  <dl>
+    <div><dt>${home.price_computer_on}</dt><dd>${home.price_computer}</dd></div>
+    <div><dt>${home.price_phone_on}</dt><dd>${block.price}</dd>${block.price_country}</div>
+  </dl>
+  <div>
+    ${list.home.price_text}
+  </div>
+</section>
+
+<section class="wrap split" aria-labelledby="privacy">
+  <h2 id="privacy">${home.privacy}</h2>
+  <div>
+    ${list.home.privacy_text}
+    <p><a href="${root}privacy/">${home.privacy_more}</a></p>
+  </div>
+</section>
+
+<section class="wrap split" aria-labelledby="limits">
+  <h2 id="limits">${home.limits}</h2>
+  <ul role="list">
+${items.home.limits_list}
+  </ul>
+</section>

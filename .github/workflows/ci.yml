@@ -1,0 +1,49 @@
+# The checks of the whole workspace are in check.yml.
+name: ci
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android-ffi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      # scripts/lib.sh waits for 15 GB free before building, which a hosted runner may never have.
+      HF_MIN_BUILD_GB: "5"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Rust of rust-toolchain.toml, for Android
+        run: |
+          set -euo pipefail
+          rustup toolchain install
+          rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+      - name: Install Gradle 8.13
+        run: |
+          set -euo pipefail
+          dir="$HOME/.cache/homeflight/tools"
+          if [ ! -x "$dir/gradle-8.13/bin/gradle" ]; then
+            mkdir -p "$dir"
+            curl -fsSL -o "$dir/gradle-8.13-bin.zip" https://services.gradle.org/distributions/gradle-8.13-bin.zip
+            echo "20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78  $dir/gradle-8.13-bin.zip" | sha256sum -c -
+            unzip -q "$dir/gradle-8.13-bin.zip" -d "$dir"
+          fi
+          echo "$dir/gradle-8.13/bin" >> "$GITHUB_PATH"
+      - name: Install cargo-ndk
+        run: |
+          set -euo pipefail
+          [ -x "$HOME/.cache/homeflight/cargo/bin/cargo-ndk" ] ||
+            cargo install cargo-ndk --version 4.1.2 --locked --root "$HOME/.cache/homeflight/cargo"
+      - name: Build the Android library
+        run: |
+          set -euo pipefail
+          echo "artifact_dir=$HOME/.cache/homeflight/artifacts" >> "$GITHUB_ENV"
+          scripts/build-android-ffi --release
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hf-ffi-android-aar
+          path: ${{ env.artifact_dir }}/*.aar
+          if-no-files-found: error

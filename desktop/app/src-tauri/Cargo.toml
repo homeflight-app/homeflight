@@ -1,0 +1,96 @@
+[package]
+name = "homeflight"
+version.workspace = true
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[lib]
+name = "homeflight_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8.1", features = [] }
+
+[dependencies]
+base64 = "0.22"
+gethostname = "1.1"
+getrandom = { workspace = true }
+hf-core = { path = "../../../crates/hf-core" }
+hf-delivery = { path = "../../../crates/hf-delivery" }
+keyring = { version = "3", features = ["apple-native", "windows-native", "async-secret-service", "async-io", "crypto-rust"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sys-locale = "0.3"
+tauri = { version = "2.13.1", features = [] }
+tauri-plugin-autostart = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+tokio = { workspace = true }
+zeroize = { workspace = true }
+
+[target.'cfg(all(target_os = "linux", target_env = "gnu"))'.dependencies]
+hf-malloc = { path = "../../hf-malloc" }
+
+[target.'cfg(windows)'.dependencies]
+mslnk = "0.1.8"
+# The toasts, as the notification plugin's own crate makes them, and the networks in use, for the firewall,
+# which Windows tells a normal user only by COM.
+windows = { version = "0.62", features = ["Data_Xml_Dom", "UI_Notifications", "Win32_Networking_NetworkListManager", "Win32_System_Com"] }
+windows-registry = "0.6"
+
+# The version tauri uses, for the files copied in a file manager.
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.19"
+# SIGTERM, with which a session and the package ask the app to end.
+tokio = { workspace = true, features = ["signal"] }
+# The notices: the plugin cannot say the app's name or its desktop entry.
+zbus = "5"
+
+# The files copied in a file manager: the crate of the clipboard plugin, which does not tell them.
+[target.'cfg(any(windows, target_os = "macos"))'.dependencies.arboard]
+version = "3.7"
+default-features = false
+
+# The tray exists on these two only; on Linux the feature would pull libappindicator.
+[target.'cfg(any(windows, target_os = "macos"))'.dependencies]
+tauri = { version = "2.13.1", features = ["tray-icon"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# The one `keyring` uses: the start reads the keychain without its question.
+security-framework = "3"
+# The notices: the plugin throws their click away.
+objc2 = "0.6.5"
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSBundle", "NSProcessInfo", "NSString", "NSUserNotification"] }
+
+[dev-dependencies]
+hf-proto = { path = "../../../crates/hf-proto" }
+hf-relay = { path = "../../../server/hf-relay" }
+plist = "1"
+tokio = { workspace = true, features = ["test-util"] }
+tempfile = "3"
+
+# A disk that hangs, made without root.
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+rustix = { version = "1.1", features = ["net"] }
+
+# The workspace's, but for `unsafe_code`: it forbids it, and a class that macOS calls for a click on a notice can
+# only be made with it, as Windows' COM can only be called with it. `notices/mac.rs` and two functions of
+# `firewall.rs` allow it; anywhere else here it is still an error.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+dbg_macro = "deny"
+print_stdout = "deny"
+too_many_lines = "deny"
+cognitive_complexity = "deny"

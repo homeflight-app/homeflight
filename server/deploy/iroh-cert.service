@@ -1,0 +1,7 @@
+[Unit]
+Description=Copy Caddy's certificate for iroh-relay into the directory iroh-relay reads
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/homeflight/server/deploy
+ExecStart=%h/homeflight/server/deploy/iroh-cert.sh

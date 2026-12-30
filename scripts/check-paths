@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Fails if something that is given to people carries the folders or the name of who built it.
+
+  python3 -I scripts/check-paths <file or folder>...
+
+Looks inside .apk, .aab, .aar, .ipa, .zip, .deb, .rpm and .pkg.tar.zst (the last two need bsdtar). Not inside a .dmg
+nor an installer of Windows, which are compressed: give it the .app or the .exe that went in.
+Looks for the home folder, the user's name and git's name and address, also as Windows writes text (UTF-16);
+HF_NAMES, separated by commas, adds others. The licences of others keep the names they have.
+"""
+
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import zipfile
+from pathlib import Path
+
+# Of machines, not of people: words that a program may well have.
+COMMON = {"root", "runner", "runneradmin", "builder", "user", "admin", "build", "ubuntu", "debian"}
+NOTICES = re.compile(r"THIRD-PARTY-NOTICES|LICEN[CS]E", re.I)
+# Tauri downloads it already built, on a runner of GitHub: on another, that folder is not a trace of ours.
+PREBUILT = "libgsttauriasset.so"
+RUNNER_HOME = "/home/runner"
+
+
+def said(*command):
+    try:
+        return subprocess.run(command, capture_output=True, text=True, check=False).stdout.strip()
+    except OSError:
+        return ""
+
+
+def wanted():
+    """(pattern, is it a name) of what must not be there."""
+    home = str(Path.home()).rstrip("/")
+    names = {said("id", "-un"), said("git", "config", "user.name")}
+    names |= {n.strip() for n in os.environ.get("HF_NAMES", "").split(",")}
+    mail = said("git", "config", "user.email")
+    names |= {mail, mail.split("@")[0]}
+    found = []
+    if home not in ("", "/root"):
+        found.append((home, False))
+    found += [(n, True) for n in sorted(names) if len(n) > 2 and n.lower() not in COMMON]
+    patterns = []
+    for text, name in found:
+        for code in ("utf-8", "utf-16-le"):
+            word = re.escape(text.encode(code))
+            if name:
+                # A whole word: "ana" is not in "banana". Not so the folder: texts lie in a program with nothing between.
+                edge = rb"[A-Za-z0-9]" if code == "utf-8" else rb"[A-Za-z0-9]\0"
+                word = rb"(?<!" + edge + rb")" + word + rb"(?!" + edge + rb")"
+            patterns.append((re.compile(word), name))
+    return patterns
+
+
+def look(path, shown, patterns):
+    """How many there are in a file, and in what it packs."""
+    data = path.read_bytes()
+    count = 0
+    for pattern, name in patterns:
+        if name and NOTICES.search(path.name):
+            continue
+        if not name and path.name == PREBUILT and str(Path.home()) == RUNNER_HOME:
+            continue
+        hits = list(pattern.finditer(data))
+        count += len(hits)
+        if hits:
+            print(f"{shown}: {len(hits)} times, such as:")
+        for hit in hits[:3]:
+            near = data[max(hit.start() - 20, 0) : hit.end() + 90].replace(b"\0", b"")
+            print("    " + re.sub(r"[^ -~]", ".", near.decode("latin-1")))
+    return count + unpacked(path, shown, patterns)
+
+
+def unpacked(path, shown, patterns):
+    with tempfile.TemporaryDirectory() as tmp:
+        if zipfile.is_zipfile(path):
+            with zipfile.ZipFile(path) as packed:
+                packed.extractall(tmp)
+        elif path.suffix == ".deb":
+            subprocess.run(["dpkg-deb", "-R", path, tmp], check=True)
+        elif path.name.endswith((".rpm", ".pkg.tar.zst")):
+            subprocess.run(["bsdtar", "-xf", path, "-C", tmp], check=True)
+        else:
+            return 0
+        return folder(Path(tmp), shown + "!", patterns)
+
+
+def folder(top, shown, patterns):
+    files = sorted(p for p in top.rglob("*") if p.is_file() and not p.is_symlink())
+    return sum(look(p, f"{shown}/{p.relative_to(top)}", patterns) for p in files)
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit("usage: python3 -I scripts/check-paths <file or folder>...")
+    patterns, count = wanted(), 0
+    for arg in map(Path, sys.argv[1:]):
+        if not arg.exists():
+            sys.exit(f"check-paths: there is no {arg}")
+        count += folder(arg, str(arg), patterns) if arg.is_dir() else look(arg, str(arg), patterns)
+    if count:
+        sys.exit(f"check-paths: {count} traces of who built it")
+    print("check-paths: no trace of who built it")
+
+
+main()

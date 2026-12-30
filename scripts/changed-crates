@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Prints what a change touches: workspace package names (changed plus reverse dependencies), and the
+tokens @all (every package), @vectorgen, @fuzz. Nothing printed means docs-only: skip cargo.
+
+Files come from `git diff --cached` with --staged, otherwise from the merge base with the integration
+branch (HF_BASE, else the last local int/* branch, else main) plus the working tree.
+"""
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+
+
+def git(*args):
+    r = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=True)
+    return r.stdout.split("\n")
+
+
+def base_ref():
+    if os.environ.get("HF_BASE"):
+        return os.environ["HF_BASE"]
+    ints = [b for b in git("for-each-ref", "--format=%(refname:short)", "refs/heads/int/*") if b]
+    return sorted(ints)[-1] if ints else "main"
+
+
+def changed_files():
+    if "--staged" in sys.argv:
+        return [f for f in git("diff", "--cached", "--name-only", "--diff-filter=ACMRD") if f]
+    base = git("merge-base", "HEAD", base_ref())[0]
+    files = git("diff", "--name-only", base) + git("ls-files", "-o", "--exclude-standard")
+    return sorted({f for f in files if f})
+
+
+def metadata():
+    r = subprocess.run(
+        # Downloads only what a new clone lacks: the crates of other systems.
+        ["cargo", "metadata", "--format-version", "1"],
+        cwd=root, capture_output=True, text=True, check=True,
+    )
+    return json.loads(r.stdout)
+
+
+def main():
+    files = changed_files()
+    if "--files" in sys.argv:
+        print("\n".join(files))
+        return
+    out, pkgs, all_ws = set(), set(), False
+    meta = None
+    for f in files:
+        if f.startswith("tools/vectorgen/"):
+            out.add("@vectorgen")
+        elif f.startswith("fuzz/"):
+            out.add("@fuzz")
+        elif f in ("Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "clippy.toml", "rustfmt.toml") or f.startswith(
+            (".cargo/", "spec/vectors/", "spec/cddl/")
+        ):
+            all_ws = True
+        elif f.endswith((".rs", ".toml")):
+            meta = meta or metadata()
+            members = {p["id"]: p for p in meta["packages"] if p["id"] in meta["workspace_members"]}
+            for p in members.values():
+                d = str(Path(p["manifest_path"]).parent.relative_to(root)) + "/"
+                if f.startswith(d):
+                    pkgs.add(p["name"])
+    if all_ws:
+        out.add("@all")
+    elif pkgs:
+        meta = meta or metadata()
+        names = {p["id"]: p["name"] for p in meta["packages"]}
+        rdeps = {}
+        for n in meta["resolve"]["nodes"]:
+            for d in n["deps"]:
+                rdeps.setdefault(d["pkg"], set()).add(n["id"])
+        ws = set(meta["workspace_members"])
+        ids = {i for i in ws if names[i] in pkgs}
+        todo = list(ids)
+        while todo:
+            for r in rdeps.get(todo.pop(), ()):
+                if r in ws and r not in ids:
+                    ids.add(r)
+                    todo.append(r)
+        out |= {names[i] for i in ids}
+    print("\n".join(sorted(out)))
+
+
+main()

@@ -1,0 +1,2 @@
+#!/bin/sh
+HF_STAGED=1 exec scripts/verify changed

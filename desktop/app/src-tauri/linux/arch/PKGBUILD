@@ -1,0 +1,28 @@
+# Repackages the .deb for Arch and what comes from it (Manjaro, EndeavourOS): the same program and files.
+# Put the .deb of the release beside this file and run `makepkg`. For another .deb, first its hash (`updpkgsums`).
+pkgname=homeflight-bin
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Send and receive files between your devices'
+arch=(x86_64)
+url='https://homeflight.app'
+license=(AGPL-3.0-only)
+depends=(cairo dbus gcc-libs gdk-pixbuf2 glib2 glibc gtk3 hicolor-icon-theme libsoup3 sh webkit2gtk-4.1)
+# Whatever keeps the secrets of the session: without one the app opens and says that it needs it.
+optdepends=('org.freedesktop.secrets: to keep the key of its data (gnome-keyring, kwallet, keepassxc)')
+provides=(homeflight)
+conflicts=(homeflight)
+# The program stays as it was built.
+options=(!strip !debug)
+install=homeflight.install
+source=("Homeflight_${pkgver}_amd64.deb")
+sha256sums=(647a17eff56a47ef98f843749b46b313b8b52dd2a82d8bad97fd93adcdd41ae9)
+
+package() {
+  bsdtar -xf "$srcdir/data.tar.gz" -C "$pkgdir"
+  # What dpkg runs at the end, for `homeflight.install`.
+  bsdtar -xf "$srcdir/control.tar.gz" -C "$pkgdir/usr/lib/Homeflight" prerm postrm
+  install -d "$pkgdir/usr/share/licenses/$pkgname"
+  mv "$pkgdir/usr/share/doc/homeflight/copyright" "$pkgdir/usr/share/licenses/$pkgname/"
+  rm -r "$pkgdir/usr/share/doc"
+}

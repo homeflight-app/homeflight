@@ -1,0 +1,191 @@
+# Caddy is the only exposed piece: TLS 1.3 only, 17 MiB
+# body limit on the relay API, and 404 for every path outside /v1/*. Certificates come by
+# HTTP-01 only (disable_tlsalpn_challenge), which also works where something else has public 443/tcp;
+# port 80 answers only /.well-known/acme-challenge/ and redirects everything else.
+# The other services share this network namespace and are reached on 127.0.0.1; the admin API
+# is off so that none of them can reconfigure Caddy. HF_CADDY_CA is the certificate authority:
+# HF_ACME_CA in env, under another name (compose.yaml).
+#
+# No log names who asked or for what (logs-test.sh runs this file and looks). Of each request that
+# ends in 5xx one line stays, with its time, its name's logger and its status. Everything else of
+# `http` is left out of the default log: filtering its fields is not enough, because the text of an
+# error may hold the client's address ("read tcp ...->203.0.113.9:4711: connection reset by peer").
+{
+	admin off
+	log default {
+		output stdout
+		exclude http
+		format filter {
+			wrap json
+			fields {
+				request delete
+				remote delete
+				remote_addr delete
+				remote_ip delete
+				remote_port delete
+				user_agent delete
+			}
+		}
+	}
+	# With HTTP/2 an upload that waits for its receiver stops the others of the same connection.
+	servers {
+		protocols h1
+	}
+}
+
+(only_status) {
+	log {
+		output stdout
+		level ERROR
+		format filter {
+			wrap json
+			fields {
+				request delete
+				resp_headers delete
+				user_id delete
+				write_error delete
+				bytes_read delete
+				size delete
+				duration delete
+			}
+		}
+	}
+}
+
+{$HF_DOMAIN} {
+	tls {
+		protocols tls1.3
+		issuer acme {
+			dir {$HF_CADDY_CA}
+			disable_tlsalpn_challenge
+		}
+	}
+	import only_status
+	request_body {
+		max_size 17MiB
+	}
+	handle /v1/* {
+		reverse_proxy 127.0.0.1:8080 {
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
+	handle {
+		respond 404
+	}
+}
+
+iroh.{$HF_DOMAIN} {
+	tls {
+		protocols tls1.3
+		issuer acme {
+			dir {$HF_CADDY_CA}
+			disable_tlsalpn_challenge
+		}
+	}
+	import only_status
+	# hf-relay speaks iroh's relay protocol, so that it spends the day's limit too. Only its three routes.
+	@iroh path /relay /ping /generate_204
+	handle @iroh {
+		reverse_proxy 127.0.0.1:8080 {
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
+	handle {
+		respond 404
+	}
+}
+
+http://{$HF_DOMAIN} {
+	handle /.well-known/acme-challenge/* {
+		respond 404
+	}
+	handle {
+		redir {$HF_ORIGIN}{uri} permanent
+	}
+}
+
+http://iroh.{$HF_DOMAIN} {
+	handle /.well-known/acme-challenge/* {
+		respond 404
+	}
+	handle {
+		redir {$HF_IROH_ORIGIN}{uri} permanent
+	}
+}
+
+# The website (site/), under HF_SITE of env: in plain http, for a web server that holds that name's certificate, on this
+# address or on another that says what it was asked with (X-Forwarded-Proto). Anybody else is sent to https.
+http://{$HF_CADDY_SITE:site.invalid} {
+	@clear {
+		not remote_ip 127.0.0.0/8
+		not header X-Forwarded-Proto https
+	}
+	redir @clear https://{host}{uri} permanent
+	root * /srv/site
+	encode gzip
+	# The first language of the browser's list that the site has, and the one the address names. Nothing is kept.
+	map {header.Accept-Language} {tongue} {
+		"~(?:^|,)\s*(en|es|gl|fr|de|pt|it)(?:[-;,\s]|$)" "${1}"
+		default en
+	}
+	map {path} {folder} {
+		"~^/([a-z][a-z])/" "${1}"
+		default none
+	}
+	header {
+		Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+		Strict-Transport-Security max-age=31536000
+		Referrer-Policy no-referrer
+		X-Content-Type-Options nosniff
+		-Server
+	}
+	@invitation path /i /i/*
+	header @invitation Cache-Control no-store
+	# Caddy sets the narrowest path first, so a general /.well-known/* would win over security.txt.
+	@json path /.well-known/apple-app-site-association /.well-known/assetlinks.json
+	header @json Content-Type application/json
+	header /.well-known/security.txt Content-Type "text/plain; charset=utf-8"
+	# English has no folder. Temporary: a browser keeps a permanent one, and /en/ may be a page some day.
+	@english_home path /en /en/
+	redir @english_home / 307
+	@english_page path_regexp english ^/en/(download|support|privacy|terms)/?$
+	redir @english_page /{re.english.1}/ 307
+	# Never the whole directory: it also holds the texts, the templates and the scripts that make the pages
+	# (site-test.sh asks for each file). A new language needs only its two letters in `tongue`, above.
+	@no_slash path_regexp ^((/[a-z][a-z])?/(download|support|privacy|terms)|/[a-z][a-z])$
+	redir @no_slash {path}/ 308
+	@pages path_regexp ^(/[a-z][a-z])?/((download|support|privacy|terms)/)?$
+	handle @pages {
+		file_server
+	}
+	# The invitation in the visitor's language, at the same address: the page keeps its #... . No file: English.
+	@invited path /i /i/
+	handle @invited {
+		header +Vary Accept-Language
+		try_files /i/{tongue}.html /i/index.html
+		file_server {
+			disable_canonical_uris
+		}
+	}
+	@site path /img/* /favicon.ico /sitemap.xml /.well-known/apple-app-site-association /.well-known/assetlinks.json /.well-known/security.txt
+	handle @site {
+		file_server
+	}
+	handle {
+		error 404
+	}
+	# The page that says so, in the language of the address or else of the browser; the status stays.
+	# An error starts without the headers above, so they are here again.
+	handle_errors 404 {
+		header {
+			Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+			Strict-Transport-Security max-age=31536000
+			Referrer-Policy no-referrer
+			X-Content-Type-Options nosniff
+			+Vary Accept-Language
+			-Server
+		}
+		try_files /{folder}/404.html /{tongue}/404.html /404.html
+		file_server
+	}
+}

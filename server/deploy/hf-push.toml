@@ -1,0 +1,24 @@
+# hf-push in production, on the loopback of the network namespace it shares with the others.
+dev = false
+listen = "127.0.0.1:8081"
+relay_secret_file = "/run/secrets/push_secret"
+max_tracked = 100000
+
+# Wake-token box keys (`hf-push keys new-box`); the public half is in the signed list that
+# hf-relay publishes as push_keys_hex.
+[[keys]]
+id = 1
+file = "/run/secrets/push_key_1"
+
+# The ids of the apps you publish go in a copy of this file (README, step 5).
+# Firebase Cloud Messaging: `project` is in the service account JSON.
+[fcm]
+service_account_file = "/run/secrets/fcm_service_account.json"
+project = "REPLACE_FIREBASE_PROJECT"
+
+# Apple Push Notification service: the key's id and the team's, from the Apple Developer account.
+[apns]
+key_file = "/run/secrets/apns_key.p8"
+key_id = "REPLACE_KEY_ID"
+team_id = "REPLACE_TEAM_ID"
+topics = ["REPLACE_BUNDLE_ID"]

@@ -1,0 +1,159 @@
+#!/usr/bin/env bash
+# Builds the iOS libraries of hf-ffi: HomeflightCore (default features, with the direct connection) and
+# HomeflightCoreLite (--no-default-features, for the app extensions). HomeflightCore also carries an
+# x86_64-apple-darwin slice for the app's tests on an Intel Mac; HomeflightCoreLite is iOS only. Writes one
+# zip with the two XCFrameworks and their Swift bindings. Runs on macOS. Prints one line per step, then the
+# zip's path, its SHA-256 and the sizes of the two device libraries.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+. scripts/neutral-paths.sh
+
+ios_target=17.0
+macos_target=14.0
+export IPHONEOS_DEPLOYMENT_TARGET="$ios_target"
+triples=(aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios)
+all_targets=(aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios x86_64-apple-darwin)
+
+missing=()
+if [ "$(uname -s)" != Darwin ]; then
+  missing+=("macOS (uname -s is $(uname -s); this script builds Apple libraries)")
+fi
+if ! command -v xcodebuild >/dev/null 2>&1 || ! xcodebuild -version >/dev/null 2>&1; then
+  missing+=("xcodebuild (Xcode 16 or later: xcode-select -p must point into Xcode.app)")
+fi
+command -v lipo >/dev/null 2>&1 || missing+=("lipo (Xcode command line tools)")
+command -v cargo >/dev/null 2>&1 || missing+=("cargo (Rust 1.95)")
+command -v git >/dev/null 2>&1 || missing+=("git")
+if command -v rustup >/dev/null 2>&1; then
+  installed=$(rustup target list --installed 2>/dev/null || true)
+  for t in "${all_targets[@]}"; do
+    grep -qx "$t" <<<"$installed" || missing+=("Rust target $t (rustup target add $t)")
+  done
+else
+  missing+=("rustup (for the Rust targets: ${all_targets[*]})")
+fi
+if [ ${#missing[@]} -gt 0 ]; then
+  echo "missing tools:" >&2
+  printf '  - %s\n' "${missing[@]}" >&2
+  exit 1
+fi
+
+version=$(sed -n 's/^version = "\(.*\)"$/\1/p' crates/hf-ffi/Cargo.toml | head -n 1)
+[ -n "$version" ] || { echo "no version in crates/hf-ffi/Cargo.toml" >&2; exit 1; }
+hash=$(git rev-parse --short HEAD)
+artifacts="${HF_ARTIFACTS:-$HOME/hf-build/artifacts}"
+case "$artifacts" in /*) ;; *) artifacts="$PWD/$artifacts" ;; esac
+work="$HOME/hf-build/ios-ffi"
+mkdir -p "$artifacts" "$work"
+
+echo "== uniffi-bindgen"
+cargo build --locked --release -p hf-ffi --features bindgen --bin uniffi-bindgen --target-dir "$work/bindgen"
+bindgen="$work/bindgen/release/uniffi-bindgen"
+
+# The full build uses default features (iroh); the light one --no-default-features. Each has its own target
+# directory so the feature sets never share an artifact.
+names=(HomeflightCore HomeflightCoreLite)
+for name in "${names[@]}"; do
+  if [ "$name" = HomeflightCore ]; then
+    tdir="$work/full"
+  else
+    tdir="$work/lite"
+  fi
+  # In a subshell: each target directory has its own name to hide.
+  neutral() (
+    export CARGO_TARGET_DIR="$tdir"
+    neutral_paths "${all_targets[@]}"
+    "$@"
+  )
+  for t in "${triples[@]}"; do
+    echo "== $name $t"
+    args=(build --locked --release --lib -p hf-ffi --target "$t" --target-dir "$tdir")
+    if [ "$name" = HomeflightCoreLite ]; then
+      args+=(--no-default-features)
+    fi
+    neutral cargo "${args[@]}"
+  done
+  if [ "$name" = HomeflightCore ]; then
+    # A macOS slice for the app's tests on an Intel Mac: no iPhone deployment target, macOS 14.0 instead.
+    echo "== $name x86_64-apple-darwin"
+    neutral env -u IPHONEOS_DEPLOYMENT_TARGET MACOSX_DEPLOYMENT_TARGET="$macos_target" \
+      cargo build --locked --release --lib -p hf-ffi --target x86_64-apple-darwin --target-dir "$tdir"
+  fi
+
+  # Bindings first: generated from the unstripped device library. Each variant gets its own FFI module name,
+  # so the two module maps do not clash.
+  ffi_module="${name}FFI"
+  bdir="$work/bindings/$name"
+  rm -rf "$bdir"
+  mkdir -p "$bdir"
+  cfg="$work/$name.uniffi.toml"
+  cat >"$cfg" <<EOF
+[crates.hf_ffi.bindings.swift]
+module_name = "$name"
+ffi_module_name = "$ffi_module"
+ffi_module_filename = "$ffi_module"
+EOF
+  echo "== bindings $name ($ffi_module)"
+  "$bindgen" generate --language swift --out-dir "$bdir" --no-format --config "$cfg" \
+    "$tdir/aarch64-apple-ios/release/libhf_ffi.a"
+
+  echo "== lipo and strip $name"
+  stage="$work/$name"
+  rm -rf "$stage"
+  mkdir -p "$stage/device/Headers" "$stage/sim/Headers" "$stage/sim-slices"
+  cp "$tdir/aarch64-apple-ios/release/libhf_ffi.a" "$stage/device/libhf_ffi.a"
+  cp "$tdir/aarch64-apple-ios-sim/release/libhf_ffi.a" "$stage/sim-slices/arm64.a"
+  cp "$tdir/x86_64-apple-ios/release/libhf_ffi.a" "$stage/sim-slices/x86_64.a"
+  strips=("$stage/device/libhf_ffi.a" "$stage/sim-slices/arm64.a" "$stage/sim-slices/x86_64.a")
+  if [ "$name" = HomeflightCore ]; then
+    mkdir -p "$stage/macos/Headers"
+    cp "$tdir/x86_64-apple-darwin/release/libhf_ffi.a" "$stage/macos/libhf_ffi.a"
+    strips+=("$stage/macos/libhf_ffi.a")
+  fi
+  strip -S "${strips[@]}"
+  lipo -create "$stage/sim-slices/arm64.a" "$stage/sim-slices/x86_64.a" -output "$stage/sim/libhf_ffi.a"
+  cp "$bdir/$ffi_module.h" "$stage/device/Headers/"
+  cp "$bdir/$ffi_module.modulemap" "$stage/device/Headers/module.modulemap"
+  cp "$bdir/$ffi_module.h" "$stage/sim/Headers/"
+  cp "$bdir/$ffi_module.modulemap" "$stage/sim/Headers/module.modulemap"
+
+  echo "== xcframework $name"
+  rm -rf "$work/xcframeworks/$name.xcframework"
+  mkdir -p "$work/xcframeworks"
+  xcf_args=(-create-xcframework
+    -library "$stage/device/libhf_ffi.a" -headers "$stage/device/Headers"
+    -library "$stage/sim/libhf_ffi.a" -headers "$stage/sim/Headers")
+  if [ "$name" = HomeflightCore ]; then
+    cp "$bdir/$ffi_module.h" "$stage/macos/Headers/"
+    cp "$bdir/$ffi_module.modulemap" "$stage/macos/Headers/module.modulemap"
+    xcf_args+=(-library "$stage/macos/libhf_ffi.a" -headers "$stage/macos/Headers")
+  fi
+  xcf_args+=(-output "$work/xcframeworks/$name.xcframework")
+  xcodebuild "${xcf_args[@]}"
+done
+
+echo "== zip"
+zip_dir="$work/zip"
+rm -rf "$zip_dir"
+mkdir -p "$zip_dir/Sources/HomeflightCore" "$zip_dir/Sources/HomeflightCoreLite"
+cp -R "$work/xcframeworks/HomeflightCore.xcframework" "$zip_dir/"
+cp -R "$work/xcframeworks/HomeflightCoreLite.xcframework" "$zip_dir/"
+cp "$work/bindings/HomeflightCore/HomeflightCore.swift" "$zip_dir/Sources/HomeflightCore/"
+cp "$work/bindings/HomeflightCoreLite/HomeflightCoreLite.swift" "$zip_dir/Sources/HomeflightCoreLite/"
+ios_major="${ios_target%%.*}"
+sed -e "s/@VERSION@/$version/g" -e "s/@HASH@/$hash/g" -e "s/@IOS@/$ios_major/g" \
+  crates/hf-ffi/ios/Package.swift.in >"$zip_dir/Package.swift"
+zip_path="$artifacts/hf-ffi-ios-$version-$hash.zip"
+rm -f "$zip_path"
+python3 -I scripts/check-paths "$zip_dir"
+(cd "$zip_dir" && zip -qryX "$zip_path" HomeflightCore.xcframework HomeflightCoreLite.xcframework Package.swift Sources)
+
+full_size=$(wc -c <"$work/HomeflightCore/device/libhf_ffi.a" | tr -d ' ')
+lite_size=$(wc -c <"$work/HomeflightCoreLite/device/libhf_ffi.a" | tr -d ' ')
+zip_size=$(wc -c <"$zip_path" | tr -d ' ')
+sha=$(shasum -a 256 "$zip_path" | awk '{print $1}')
+echo "== packed $zip_path ($zip_size bytes)"
+echo "== sha256 $sha"
+echo "== HomeflightCore libhf_ffi.a (ios-arm64): $full_size bytes"
+echo "== HomeflightCoreLite libhf_ffi.a (ios-arm64): $lite_size bytes"
+echo "$zip_path"

@@ -1,0 +1,34 @@
+[package]
+name = "hf-crypto"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[dependencies]
+hf-proto = { path = "../hf-proto" }
+ed25519-dalek = { workspace = true, features = ["zeroize"] }
+blake3 = { workspace = true }
+zeroize = { workspace = true }
+subtle = { workspace = true }
+chacha20poly1305 = { workspace = true }
+getrandom = { workspace = true }
+# `legacy` gives the X25519 recipient of the `hf-push` sealed box (§11.2); envelopes use `age::pq` only.
+age = { workspace = true, features = ["legacy"] }
+# Pairing (§9.3, §9.4): Noise XXpsk3 with ChaChaPoly, BLAKE2s and X25519; SPAKE2 0.4, the released line.
+snow = { workspace = true }
+spake2 = { workspace = true }
+# Proof of work (§8.5): the 0.5 line, as tools/vectorgen, sharing blake2 0.10 with snow.
+argon2 = { workspace = true }
+
+[features]
+# Raw signing and MAC key bytes, for this crate's own tests only.
+test-util = []
+
+[dev-dependencies]
+hf-crypto = { path = ".", features = ["test-util"] }
+serde_json = { workspace = true }
+hex = { workspace = true }
+
+[lints]
+workspace = true

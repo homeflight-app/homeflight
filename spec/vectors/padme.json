@@ -1,0 +1,371 @@
+{
+  "family": "padme",
+  "notes": "padme(L) for chosen lengths.",
+  "spec": "wire.md §4.5",
+  "vectors": [
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 0
+      },
+      "name": "padme-0",
+      "outputs": {
+        "padded": 0
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 1
+      },
+      "name": "padme-1",
+      "outputs": {
+        "padded": 1
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 2
+      },
+      "name": "padme-2",
+      "outputs": {
+        "padded": 2
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 3
+      },
+      "name": "padme-3",
+      "outputs": {
+        "padded": 3
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 4
+      },
+      "name": "padme-4",
+      "outputs": {
+        "padded": 4
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 5
+      },
+      "name": "padme-5",
+      "outputs": {
+        "padded": 5
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 7
+      },
+      "name": "padme-7",
+      "outputs": {
+        "padded": 7
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 8
+      },
+      "name": "padme-8",
+      "outputs": {
+        "padded": 8
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 9
+      },
+      "name": "padme-9",
+      "outputs": {
+        "padded": 10
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 15
+      },
+      "name": "padme-15",
+      "outputs": {
+        "padded": 16
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 16
+      },
+      "name": "padme-16",
+      "outputs": {
+        "padded": 16
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 17
+      },
+      "name": "padme-17",
+      "outputs": {
+        "padded": 18
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 100
+      },
+      "name": "padme-100",
+      "outputs": {
+        "padded": 104
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 312
+      },
+      "name": "padme-312",
+      "outputs": {
+        "padded": 320
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 1000
+      },
+      "name": "padme-1000",
+      "outputs": {
+        "padded": 1024
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 1023
+      },
+      "name": "padme-1023",
+      "outputs": {
+        "padded": 1024
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 1024
+      },
+      "name": "padme-1024",
+      "outputs": {
+        "padded": 1024
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 1025
+      },
+      "name": "padme-1025",
+      "outputs": {
+        "padded": 1088
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 65536
+      },
+      "name": "padme-65536",
+      "outputs": {
+        "padded": 65536
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 1000000
+      },
+      "name": "padme-1000000",
+      "outputs": {
+        "padded": 1015808
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 3145728
+      },
+      "name": "padme-3145728",
+      "outputs": {
+        "padded": 3145728
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 16777216
+      },
+      "name": "padme-16777216",
+      "outputs": {
+        "padded": 16777216
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 16777217
+      },
+      "name": "padme-16777217",
+      "outputs": {
+        "padded": 17301504
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 1073741824
+      },
+      "name": "padme-1073741824",
+      "outputs": {
+        "padded": 1073741824
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 1073741825
+      },
+      "name": "padme-1073741825",
+      "outputs": {
+        "padded": 1107296256
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 10000000000
+      },
+      "name": "padme-10000000000",
+      "outputs": {
+        "padded": 10066329600
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 274877906944
+      },
+      "name": "padme-274877906944",
+      "outputs": {
+        "padded": 274877906944
+      }
+    },
+    {
+      "cbor": null,
+      "cddl": null,
+      "description": "Padmé length (§4.5)",
+      "expect": "accept",
+      "inputs": {
+        "length": 1099511627775
+      },
+      "name": "padme-1099511627775",
+      "outputs": {
+        "padded": 1099511627776
+      }
+    }
+  ]
+}

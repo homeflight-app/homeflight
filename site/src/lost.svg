@@ -1,0 +1,5 @@
+<svg class="lost" viewBox="0 0 560 360" aria-hidden="true" focusable="false">
+  <path class="ahead" d="M10 330C120 350 230 300 220 200S90 110 96 200S250 300 390 170"/>
+  <circle class="dot" cx="10" cy="330" r="7"/>
+  <g transform="translate(410 140) rotate(-6) scale(.62) translate(-338 -536.5)">${bird}</g>
+</svg>

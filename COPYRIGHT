@@ -1,0 +1,13 @@
+Homeflight
+Copyright (C) 2026 the Homeflight author
+Contact: toxolabs@protonmail.com
+
+The engine, the desktop programs and the servers are free software: you can redistribute them and/or modify
+them under the terms of the GNU Affero General Public License, version 3 only (AGPL-3.0-only), in the file
+LICENSE. They come without any warranty; without even the implied warranty of merchantability or fitness for
+a particular purpose.
+
+The protocol in spec/ is under CC-BY-4.0 (LICENSE-CC-BY-4.0). The iPhone and Android apps are proprietary
+builds of the author and are not covered by these licences. The pictures from Noto Emoji are under the SIL
+Open Font License 1.1 (i18n/pictures/OFL.txt). The name "Homeflight" and the bird are not under a free licence
+(TRADEMARKS.md). Licences of third-party code: THIRD-PARTY-NOTICES.

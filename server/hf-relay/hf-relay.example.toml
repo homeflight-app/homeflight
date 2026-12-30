@@ -1,0 +1,31 @@
+# Example configuration; every key is optional. Environment: HF_RELAY__POW__BITS=5 sets pow.bits.
+# Production needs: origin, trusted_proxies (the proxy address or network) behind a proxy, and push_keys_hex.
+# Only dev = true makes random keys.
+dev = false
+listen = "127.0.0.1:8080"
+origin = "https://relay.example"
+push_url = "http://hf-push:8081/push" # internal network; wakes and watches fail without it
+# push_secret_file = "/run/secrets/push_secret" # 64 hex digits shared with hf-push; production needs it with push_url
+trusted_proxies = [] # behind Caddy: ["127.0.0.1"] or ["10.89.0.0/24"]; the client IP is the last X-Forwarded-For entry
+
+[pow]
+memory_kib = 4096
+iterations = 1
+bits = 7
+
+[limits]
+ip_per_second = 20
+registrations_per_ip_hour = 30
+mailbox_per_second = 10
+max_mailboxes = 200000
+# free_quota = 209715200 # bytes per day per mailbox and IPv6 /64, ten times that per IPv4; the default is 200 MiB
+# max_connections = 20000 # each may take about 60 KiB: no more than the memory of the relay holds
+# max_pipes = 256 # pairs moving bytes at once; each may take about 2.5 MiB
+# Bytes per second one send token may forward on the pipe; 0 is no cap.
+# Set it to half of the measured upload, in bytes per second.
+pipe_bytes_per_second = 0
+
+# Storing files for a device that is off. It has known faults, so the relay does not start with it on unless
+# dev = true. The project's public relay never stores files.
+[mailbox]
+enabled = false # /v1/mailbox/... answers 404

@@ -1,0 +1,5 @@
+# The scripts of the .deb, both before the files go: pacman removes them with the rest. An upgrade runs none.
+pre_remove() {
+  sh /usr/lib/Homeflight/prerm remove
+  sh /usr/lib/Homeflight/postrm remove
+}

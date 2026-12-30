@@ -1,0 +1,31 @@
+# hf-relay in production, behind Caddy (compose.yaml). Values that depend on the deployment
+# (origin, iroh_relay, the pipe cap and push_keys_hex) come from the container's environment as
+# HF_RELAY__* overrides, because the relay does not expand variables inside this file; the
+# {$HF_ORIGIN} and {$HF_IROH_ORIGIN} placeholders below show what compose fills in.
+dev = false
+listen = "127.0.0.1:8080"
+origin = "{$HF_ORIGIN}"
+# Caddy, which shares this container's network namespace.
+trusted_proxies = ["127.0.0.1/32"]
+iroh_relay = "{$HF_IROH_ORIGIN}"
+push_url = "http://127.0.0.1:8081/push"
+push_secret_file = "/run/secrets/push_secret"
+
+[limits]
+# Bytes per day that each mailbox receives through here, by the pipe and by iroh's protocol together. Files go in
+# parts of 16 MiB: with less than that a day, none passes.
+free_quota = 209715200
+# As many as half of the container's memory holds (mem_limit in compose.yaml; tests/idle_memory.rs checks it).
+max_connections = 3000
+# Pairs moving bytes through the pipe at once, and a quarter of them for the senders of one address: as many as a
+# quarter of the container's memory holds (tests/pipe_places.rs checks it). A send with no place is tried again.
+max_pipes = 48
+# For each send on the pipe, and for each device with iroh's protocol. Half of the measured upload, in bytes per second; compose sets it from HF_PIPE_BYTES_PER_SECOND.
+# For 100 Mbit/s: 100 * 62500 = 6250000.
+pipe_bytes_per_second = 6250000
+
+# push_keys_hex comes from HF_RELAY__PUSH_KEYS_HEX (HF_PUSH_KEYS_HEX in env, from `hf-push keys sign`).
+
+# The server mailbox stays off: /v1/mailbox/... answers 404 and there is no volume for it.
+[mailbox]
+enabled = false

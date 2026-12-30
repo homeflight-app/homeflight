@@ -1,0 +1,57 @@
+; Wake tokens, hf-push keys and the hf-push API (wire.md §11).
+
+; Given by the receiver to a sender. Opaque to the sender except key 2.
+wake-token = {
+  ? 0 => crit,
+  1 => uint,                       ; hf-push key id
+  2 => time,                       ; expires (copy, for plan())
+  3 => bstr .size (1..2048),       ; wake-body sealed to hf-push (X25519 age recipient), 1..2048 bytes
+  ext
+}
+
+wake-body = {
+  ? 0 => crit,
+  1 => push-service,
+  2 => tstr .size (1..512),        ; APNs device token (hex) or FCM registration token
+  3 => tstr .size (1..255),        ; APNs topic or FCM project id
+  4 => 1 / 2,                      ; production, sandbox
+  6 => time,                       ; expires (minted + 24 h, or + 7 days for a self token)
+  8 => time,                       ; minted
+  wake-scope,
+  ext
+}
+; A relation token names the mailbox and the relation; a self token names
+; neither (wire.md §11.2).
+wake-scope = (
+  (5 => mailbox-id, 7 => relation-id) //
+  (9 => true)
+)
+
+; Published in /v1/capabilities. Signed by the offline push-key signing key
+; pinned in the apps. Domain: "homeflight/v1/push-keys".
+signed-push-keys = signed<push-keys>
+push-keys = {
+  ? 0 => crit,
+  1 => [1*2 push-key],
+  2 => time,                       ; issued
+  ext
+}
+push-key = {
+  1 => uint,                       ; key id
+  2 => age-recipient,              ; X25519 age recipient ("age1...")
+  3 => time,                       ; not after
+  ext
+}
+
+; hf-relay -> hf-push, internal POST /push (never exposed).
+push-request = {
+  1 => wake-token,
+  ? 2 => bstr .size (1..2700),     ; opaque notice, forwarded as is
+  ? 3 => mailbox-id,               ; path mailbox of a wake; absent when a watch fires
+  ext
+}
+push-result = {
+  1 => push-outcome,
+  ext
+}
+push-outcome = 1 / 2 / 3 / 4 / 5 / 6  ; sent, expired, rate-limited, undecryptable, provider-error, wrong-use

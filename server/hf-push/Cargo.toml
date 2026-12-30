@@ -1,0 +1,29 @@
+[package]
+name = "hf-push"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[dependencies]
+hf-proto = { path = "../../crates/hf-proto" }
+hf-crypto = { path = "../../crates/hf-crypto" }
+axum = { workspace = true }
+tokio = { workspace = true, features = ["signal"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+toml = { workspace = true }
+blake3 = { workspace = true }
+reqwest = { workspace = true }
+rustls = { workspace = true }
+jsonwebtoken = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = "0.3"
+hex = { workspace = true }
+bech32 = "0.12.0"
+
+[dev-dependencies]
+hf-relay = { path = "../hf-relay" }
+
+[lints]
+workspace = true

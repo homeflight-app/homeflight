@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<!-- Written by site/build.py from site/src and site/text. Do not edit it here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homeflight: photos and files to your computer</title>
+<meta name="description" content="Send photos and files to your devices, or to people you trust, without a chat or a cloud. iPhone, iPad, Android, Windows, Mac and Linux.">
+<link rel="canonical" href="https://homeflight.app/">
+<link rel="alternate" hreflang="en" href="https://homeflight.app/">
+<link rel="alternate" hreflang="es" href="https://homeflight.app/es/">
+<link rel="alternate" hreflang="gl" href="https://homeflight.app/gl/">
+<link rel="alternate" hreflang="fr" href="https://homeflight.app/fr/">
+<link rel="alternate" hreflang="de" href="https://homeflight.app/de/">
+<link rel="alternate" hreflang="pt" href="https://homeflight.app/pt/">
+<link rel="alternate" hreflang="it" href="https://homeflight.app/it/">
+<link rel="alternate" hreflang="x-default" href="https://homeflight.app/">
+<meta property="og:url" content="https://homeflight.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Homeflight">
+<meta property="og:title" content="Share. That’s it.">
+<meta property="og:description" content="Send photos and files to your devices, or to people you trust, without a chat or a cloud. iPhone, iPad, Android, Windows, Mac and Linux.">
+<meta property="og:image" content="https://homeflight.app/img/en/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f47c8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a37a0" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMjAwIiB5Mj0iMjAwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxZTNhOGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwZWE1YTQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgcng9IjQ2IiBmaWxsPSJ1cmwoI2JnKSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMCAxMDApIHNjYWxlKDAuNDQpIHRyYW5zbGF0ZSgtMzM4IC01MzYuNSkiPjxwb2x5Z29uIHBvaW50cz0iMzUyLDQ1MyA0MTAsNDc4IDQ1Nyw1MjQgMzIzLDY2NCAzMTgsNjMwIDMzMiw1OTcgMzIyLDUyMCIgZmlsbD0iI2NiZGFmNiIvPjxwb2x5Z29uIHBvaW50cz0iNDU1LDM4MyA1MTksNDQ4LjUgNDU1Ljk4LDQ1MiA0NDAsNDUyLjkgNDQwLDQyMCIgZmlsbD0iI2MzZDNmMyIvPjxwb2x5Z29uIHBvaW50cz0iMTU3LDQyMS4zIDIxMSw0MzAgMjkwLDQyNSAzNTIsNDUzIDMzMiw1OTcgMzA1LDU4NSAyODYsNTUwLjgiIGZpbGw9IiNlM2VjZmIiLz48cG9seWdvbiBwb2ludHM9IjE4NC44LDM0OS40IDI4Ny43LDM4My41IDM1Miw0NTMgMjExLDQzMC4xIiBmaWxsPSIjZmZmZmZmIi8+PHBvbHlnb24gcG9pbnRzPSIzODAsMzk4LjQgNDU1LDM4MyA0NTcsNTI0IDM1Miw0NTMiIGZpbGw9IiNmZmZmZmYiLz48cG9seWdvbiBwb2ludHM9IjI4Niw1NTAuOCAzMzIsNTk3IDMyMyw2NjQgMTgwLjIsNzIzLjUiIGZpbGw9IiNmZmZmZmYiLz48L2c+PC9zdmc+">
+<link rel="apple-touch-icon" href="/img/touch-icon.png">
+<style>
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; font-size: 112.5%; line-height: 1.55;
+  --page: #f1f4f9; --card: #ffffff; --ink: #0f1a33; --ink2: #4a556f; --line: #d5dbe8; --edge: #7c879e;
+  --sky: #1f47c8; --on-sky: #ffffff; --tint: #e7edff; --band: #1f47c8; --shell: #ffffff; --screen: #dfe8ff; --tile: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  :root { --page: #0b1224; --card: #18223f; --ink: #eef2fb; --ink2: #b3bdd4; --line: #33426b; --edge: #8894b0;
+    --sky: #9db8ff; --on-sky: #0b1224; --tint: #1f2d57; --band: #1a37a0; --shell: #eef2fb; --screen: #16224a; --tile: #2a3c74; }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body { margin: 0; background: var(--page); color: var(--ink2); overflow-wrap: break-word; }
+.wrap { max-width: 72rem; margin-inline: auto; padding-inline: max(1.25rem, 4vw); }
+a { color: var(--sky); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 0.25rem; }
+h1, h2, h3 { color: var(--ink); line-height: 1.2; margin: 0; text-wrap: balance; }
+h1 { font-size: min(clamp(2.2rem, 1.5rem + 3vw, 3.75rem), 11vw); letter-spacing: -0.03em; line-height: 1.08; }
+h2 { font-size: min(1.6rem, 9vw); letter-spacing: -0.015em; }
+h3 { font-size: 1.1rem; }
+@media (max-width: 30em) { h1, h2, h3, .button { hyphens: auto; } }
+p { margin: 0.75rem 0 0; text-wrap: pretty; }
+ul, ol, dl, dd { margin: 0; padding: 0; }
+ul[role], ol[role] { list-style: none; }
+.lead { font-size: 1.2rem; line-height: 1.5; max-width: 34rem; margin-top: 1.25rem; }
+.small { font-size: 0.85rem; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 1rem; top: -6rem; background: var(--card); padding: 0.5rem 1rem; z-index: 3; }
+.skip:focus { top: 0.5rem; }
+
+/* The band: the sky the bird flies in. Everything on it is plain white. */
+.band { background: var(--band); color: #ffffff; }
+.band h1, .band a, .band summary { color: #ffffff; }
+.band :focus-visible { outline-color: #ffffff; }
+.band .button { background: #ffffff; color: #1f47c8; }
+.button { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 0.5rem; min-height: 52px;
+  max-width: 100%; padding: 0.5rem 1.5rem; border-radius: 1.75rem; background: var(--sky); color: var(--on-sky);
+  font-weight: 600; font-size: clamp(0.88rem, 0.6rem + 1.2vw, 1rem); line-height: 1.3; text-align: center; text-decoration: none; }
+.button:hover { text-decoration: underline; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; padding-block: 1rem; }
+header nav, footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.6rem; }
+header a, header summary, footer nav a { text-decoration: none; font-size: 0.9rem; display: inline-flex; align-items: center;
+  min-width: 44px; min-height: 44px; }
+header a:hover, header summary:hover, footer nav a:hover { text-decoration: underline; }
+header a[aria-current], footer nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+.band .brand { gap: 0.55rem; font-weight: 700; font-size: 1.1rem; letter-spacing: -0.01em; }
+.brand svg { width: 34px; height: 35px; }
+summary { cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: 0.42em; height: 0.42em; margin: -0.2em 0.15em 0 0.55em; border: solid;
+  border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+details[open] > summary::after { transform: rotate(225deg); margin-top: 0.25em; }
+header details { position: relative; }
+header summary { justify-content: flex-end; }
+header details ul { position: absolute; right: -0.5rem; z-index: 2; list-style: none; background: var(--card); padding: 0.4rem;
+  border-radius: 0.9rem; box-shadow: 0 0.5rem 2rem rgb(5 9 20 / 30%); }
+.band header details li a { color: var(--ink); min-width: 9rem; padding-inline: 0.85rem; }
+.band header details li a:focus-visible { outline-color: var(--sky); outline-offset: -3px; }
+.short { display: none; }
+@media (max-width: 30em) { header { gap: 0 0.5rem; } header nav { gap: 0 0.7rem; } .band .brand { gap: 0.4rem; } header summary { min-width: 0; } .long { display: none; } .short { display: inline; } }
+@media (max-width: 23.5em) { .help { display: none !important; } }
+
+.title { padding-block: clamp(1.5rem, 5vw, 3.5rem) clamp(2.25rem, 5vw, 3.75rem); }
+.title .notice { font-weight: 600; max-width: 40rem; margin-top: 1rem; }
+.jump { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.75rem; }
+.jump a { max-width: 100%; display: inline-flex; align-items: center; min-height: 44px; padding: 0.3rem 1.1rem; border: 1.5px solid #ffffff;
+  border-radius: 1.5rem; font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+.jump a:hover { text-decoration: underline; }
+
+.hero { padding-top: clamp(0.5rem, 4vw, 3rem); }
+.hero h1 { font-size: min(clamp(2.9rem, 1.2rem + 6.2vw, 6.2rem), 14vw); letter-spacing: -0.045em; line-height: 1; }
+.hero h1 span { display: block; }
+.hero .lead { max-width: 27rem; margin-top: 1.5rem; }
+.hero .button { margin-top: 1rem; }
+.hero .facts { max-width: 24rem; font-size: 0.95rem; margin-top: 1.1rem; }
+.touch { display: none; font-weight: 600; }
+@media (hover: none) and (pointer: coarse) { .touch { display: block; } }
+.stores { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.stores a { display: inline-flex; align-items: center; min-height: 44px; }
+.flight, .lost { display: block; width: 100%; max-width: 31rem; height: auto; margin: 2rem auto 0; }
+@media (min-width: 64em) {
+  .hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 2rem; min-height: min(41rem, max(32rem, 100vh - 6rem)); }
+  .hero > div { padding-bottom: 3rem; max-width: 48vw; }
+  .hero h1 { font-size: min(clamp(2.9rem, 1.2rem + 6.2vw, 6.2rem), 9vw); }
+  .hero h1 span { width: max-content; max-width: 100%; }
+  .hero .flight, .hero .lost { align-self: end; justify-self: end; max-width: 36rem; max-height: max(32rem, 100vh - 7rem); margin: 0 -1.25rem 0 0; }
+  .hero:has(.lost) { min-height: 0; }
+  .hero .lost { align-self: center; }
+}
+
+section.wrap { margin-block: clamp(4rem, 8vw, 7rem); }
+main:has(.title) section.wrap { margin-block: clamp(3rem, 5vw, 4.5rem); }
+@media (min-width: 56em) {
+  .split { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 36rem); gap: 0 4rem; }
+}
+@media (max-width: 55.99em) { .split > h2 { margin-bottom: 1.25rem; } }
+section > div > :first-child { margin-top: 0; }
+.steps > h2, .why > h2, .price > h2 { font-size: min(clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem), 9vw); letter-spacing: -0.025em; }
+.split > ul > li { padding: 1rem 0; border-top: 1px solid var(--line); }
+.split > ul > li:first-child { border: 0; padding-top: 0; }
+
+.steps ol { counter-reset: step; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; margin-top: 2.25rem; }
+.steps li { counter-increment: step; position: relative; padding-left: 3.25rem; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: -0.35rem; color: var(--sky); font-size: 2.4rem;
+  font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
+.steps h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
+.steps p { margin-top: 0.4rem; }
+.steps .notice { color: var(--ink); font-weight: 600; margin-top: 0.75rem; }
+.steps img { display: block; width: 100%; height: auto; margin-bottom: 1.25rem; border-radius: 1rem; }
+.pair { display: block; width: 100%; max-width: 31rem; height: auto; margin: 3rem auto 0; }
+@media (min-width: 56em) {
+  .steps:has(.pair) { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: 0 4.5rem; }
+  .steps .pair { grid-area: 1 / 2 / 3; align-self: center; justify-self: end; margin: 0; }
+  .steps .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.field { background: var(--card); padding-block: 1px; }
+.detour { display: block; width: 100%; height: auto; margin: 1.5rem 0 2rem; }
+@media (min-width: 56em) { .why > div { columns: 2; column-gap: 4rem; } .why p { break-inside: avoid; margin: 0 0 1rem; } }
+
+.price dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 4rem; margin: 2rem 0; }
+.price dl > div { border-top: 3px solid var(--sky); padding-top: 1rem; }
+.price dt { font-size: 1rem; }
+.price dd { color: var(--ink); font-size: min(clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem), 9vw); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; text-wrap: balance; }
+@media (min-width: 48em) { .price dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.icon { width: 36px; height: 36px; margin: -0.1rem 0; flex: none; fill: none; stroke: var(--sky); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+h2:has(.icon) { display: flex; align-items: flex-start; gap: 0.75rem; align-self: start; }
+.split .button { margin-top: 0.25rem; }
+.files { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 0.6rem; margin-top: 1rem; }
+.files li { max-width: 100%; }
+.files .button { margin: 0; min-height: 48px; }
+.files .button span { min-width: 0; overflow-wrap: anywhere; }
+.files span { font-weight: 400; }
+.note { background: var(--tint); color: var(--ink); border-radius: 0.9rem; padding: 1.1rem 1.35rem; margin-top: 1.5rem; }
+.note > :first-child { margin-top: 0; }
+.note ol { padding-left: 1.4rem; margin: 0.6rem 0; }
+.note li { padding-left: 0.3rem; margin-top: 0.3rem; font-weight: 600; }
+main > .note { max-width: 34rem; font-weight: 600; margin-inline: auto; }
+section div > ul:not([role]) { padding-left: 1.2rem; margin-top: 0.75rem; }
+section div > ul:not([role]) li + li { margin-top: 0.4rem; }
+strong { color: var(--ink); }
+table { border-collapse: collapse; table-layout: fixed; hyphens: auto; width: 100%; margin-top: 1rem; font-size: 0.9rem; line-height: 1.45; }
+th { text-align: left; color: var(--ink); }
+th, td { vertical-align: top; padding: 0.7rem 0; border-top: 1px solid var(--line); width: 50%; }
+th:first-child, td:first-child { padding-right: 1.25rem; }
+tr:first-child th { border: 0; }
+.pair-of { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
+section h3:not(:first-child) { margin-top: 1.75rem; }
+h3 + p { margin-top: 0.4rem; }
+code { font-family: ui-monospace, monospace; font-size: 0.85em; overflow-wrap: anywhere; color: var(--ink); }
+main details > summary { display: inline-flex; align-items: center; min-height: 48px; color: var(--sky); font-weight: 600; }
+.sums { margin-bottom: 1.75rem; }
+.sums dt { font-weight: 600; color: var(--ink); margin-top: 0.75rem; }
+
+footer { text-align: center; padding-block: clamp(3rem, 7vw, 5rem) 2rem; }
+.landed { display: block; width: min(16rem, 70vw); height: auto; margin: 0 auto; }
+.signature { font-size: min(clamp(1.9rem, 1.4rem + 2vw, 2.9rem), 9vw); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-top: 1.5rem; }
+footer .button { margin-top: 1rem; }
+footer nav { justify-content: center; margin-top: 2.25rem; }
+footer nav a { max-width: 100%; justify-content: center; overflow-wrap: anywhere; }
+footer .tongues { margin-top: 0.75rem; }
+.tongues ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.4rem; list-style: none; }
+
+.invitation .band { padding-block: 2rem 2.5rem; text-align: center; }
+.invitation .band svg { width: 132px; height: 137px; }
+.invitation .wrap { max-width: 36rem; }
+.invitation h1 { margin-top: 0.75rem; font-size: min(2.4rem, 10vw); }
+.invitation .lead { font-size: 1.1rem; margin: 0.9rem auto 1.25rem; }
+.invitation section > .wrap { padding-block: 1.75rem 2rem; }
+.others { padding-bottom: 2.5rem; }
+.others details { border-top: 1px solid var(--line); }
+.others summary { display: flex !important; justify-content: space-between; }
+.others section { padding-bottom: 1.5rem; }
+.ways { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.6rem; margin-top: 1.5rem; }
+.ways .button { margin: 0; }
+.ways a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; }
+
+.shell, .body, .b1 { fill: var(--shell); }
+.b1 { fill: #ffffff; } .b2 { fill: #cbdaf6; } .b3 { fill: #e3ecfb; } .b4 { fill: #c3d3f3; }
+.screen, .glass { fill: var(--screen); }
+.glyph { fill: none; stroke: var(--sky); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.flown, .ahead { fill: none; stroke: #ffffff; stroke-width: 3.5; stroke-linecap: round; }
+.ahead { stroke-dasharray: 1 11; }
+.flown { stroke-dasharray: 66 100; }
+.dot { fill: #ffffff; }
+.ring { fill: var(--band); stroke: #ffffff; stroke-width: 3.5; }
+.folder { fill: #1f47c8; } .folder-back { fill: #5a7ade; }
+.landed .folder { fill: #9db8ff; } .landed .folder-back { fill: #6d8df0; }
+.sky-photo { fill: #bcd3fb; } .sun { fill: #ffd27a; } .hill { fill: #0b7a72; } .hill-2 { fill: #5fb8ae; }
+.body { fill: var(--ink); } .edge { stroke: var(--page); stroke-width: 8; paint-order: stroke; }
+.tile { fill: var(--tile); } .picture { fill: var(--sky); }
+.way { fill: none; stroke: var(--sky); stroke-width: 5; stroke-linecap: round; }
+.round { fill: none; stroke: var(--edge); stroke-width: 2.5; stroke-dasharray: 5 8; stroke-linecap: round; }
+.stop, .arrow { fill: var(--card); stroke: var(--edge); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.detour .b1 { fill: var(--sky); } .detour .b2 { fill: #4468d6; } .detour .b3 { fill: #5a7ade; } .detour .b4 { fill: #7f98e6; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .flies { transform-origin: 342px 115px; animation: fly 1.4s linear backwards; }
+  .flown { animation: trace 1.4s ease-in-out backwards; }
+  .lands { animation: land 0.4s 1s ease-out backwards; }
+}
+@keyframes fly {
+  0% { transform: translate(-256px, 185px) rotate(-34deg) scale(0.25); }
+  10% { transform: translate(-249px, 165px) rotate(-33deg) scale(0.27); }
+  20% { transform: translate(-229px, 117px) rotate(-30deg) scale(0.33); }
+  30% { transform: translate(-200px, 56px) rotate(-27deg) scale(0.41); }
+  40% { transform: translate(-165px, -0px) rotate(-22deg) scale(0.51); }
+  50% { transform: translate(-127px, -39px) rotate(-17deg) scale(0.62); }
+  60% { transform: translate(-89px, -55px) rotate(-12deg) scale(0.74); }
+  70% { transform: translate(-55px, -49px) rotate(-7deg) scale(0.84); }
+  80% { transform: translate(-26px, -30px) rotate(-4deg) scale(0.92); }
+  90% { transform: translate(-7px, -9px) rotate(-1deg) scale(0.98); }
+}
+@keyframes trace { from { stroke-dasharray: 0 100; } }
+@keyframes land { from { transform: translateY(-34px); opacity: 0; } }
+@media (forced-colors: active) {
+  .band { border-bottom: 1px solid CanvasText; }
+  .note, .jump a, header details ul { border: 1px solid CanvasText; }
+  .button { border: 2px solid LinkText; }
+  .shell, .body, .screen, .glass, .tile, .folder, .folder-back, polygon { fill: Canvas; stroke: CanvasText; stroke-width: 2; }
+  polygon { stroke-width: 6; }
+  .flown, .ahead, .way, .ring, .round, .stop, .arrow, .glyph, .icon { stroke: CanvasText; }
+  .dot, .picture { fill: CanvasText; }
+}
+@media print {
+  :root { --page: #ffffff; --card: #ffffff; --ink: #000000; --ink2: #222222; --tint: #ffffff; --band: #ffffff; --sky: #1f47c8; }
+  .band, .band h1, .band a, .band .button { background: none; color: #000000; }
+  header nav, .jump, .skip, .flight, .lost, .landed, .tongues, .touch { display: none; }
+  .hero { display: block; min-height: 0; }
+  .button { border: 1px solid #000000; color: #000000; background: none; }
+  .note { border: 1px solid #000000; }
+  .brand .b1 { fill: #1f47c8; } .brand .b2 { fill: #4468d6; } .brand .b3 { fill: #5a7ade; } .brand .b4 { fill: #7f98e6; }
+  section.wrap { margin-block: 1.5rem; }
+  h2, h3 { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<div class="band">
+<header class="wrap">
+  <a class="brand" href="/"><svg viewBox="146 338 384 397" aria-hidden="true" focusable="false"><polygon points="352,453 410,478 457,524 323,664 318,630 332,597 322,520" class="b2"/><polygon points="455,383 519,448.5 455.98,452 440,452.9 440,420" class="b4"/><polygon points="157,421.3 211,430 290,425 352,453 332,597 305,585 286,550.8" class="b3"/><polygon points="184.8,349.4 287.7,383.5 352,453 211,430.1" class="b1"/><polygon points="380,398.4 455,383 457,524 352,453" class="b1"/><polygon points="286,550.8 332,597 323,664 180.2,723.5" class="b1"/></svg><span>Homeflight</span></a>
+  <nav aria-label="Main">
+    <a href="/download/">Download</a>
+    <a class="help" href="/support/">Support</a>
+    <details>
+      <summary><span class="unseen">Language: </span><span class="long">English</span><span class="short">EN</span></summary>
+      <ul>
+        <li><a href="/" lang="en" hreflang="en" aria-current="true">English</a></li>
+        <li><a href="/es/" lang="es" hreflang="es">Español</a></li>
+        <li><a href="/gl/" lang="gl" hreflang="gl">Galego</a></li>
+        <li><a href="/fr/" lang="fr" hreflang="fr">Français</a></li>
+        <li><a href="/de/" lang="de" hreflang="de">Deutsch</a></li>
+        <li><a href="/pt/" lang="pt" hreflang="pt">Português</a></li>
+        <li><a href="/it/" lang="it" hreflang="it">Italiano</a></li>
+      </ul>
+    </details>
+  </nav>
+</header>
+</div>
+<main id="content">
+<div class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>Share. <span>That’s it.</span></h1>
+      <p class="lead">Send photos and files to your devices, or to people you trust, without a chat or a cloud.</p>
+      <p class="touch">On your phone? Open homeflight.app on your computer.</p>
+      <p class="stores"><span>For your phone:</span> <a href="REPLACE_LINK_APP_STORE">App Store</a> <a href="REPLACE_LINK_GOOGLE_PLAY">Google Play</a></p>
+      <p><a class="button" href="/download/">Download for your computer</a></p>
+      <p class="facts">iPhone, iPad, Android, Windows, Mac and Linux. Free on the computer. No account.</p>
+    </div>
+    <svg class="flight" viewBox="0 -90 640 690" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="A photo goes in one flight from the phone to its folder on the computer.">
+  <path class="ahead" d="M86 300Q262 -180 430 300"/>
+  <path class="flown" pathLength="100" d="M86 300Q262 -180 430 300"/>
+  <circle class="dot" cx="86" cy="300" r="7"/>
+  <circle class="ring" cx="430" cy="300" r="7"/>
+  <rect class="shell" x="16" y="326" width="140" height="274" rx="25"/>
+  <rect class="screen" x="24" y="334" width="124" height="258" rx="18"/>
+  <g transform="translate(34 380) scale(1.445)"><rect class="sky-photo" width="72" height="72" rx="8"/><circle class="sun" cx="52" cy="20" r="8"/><path class="hill-2" d="M0 52L22 28L46 56V72H8Q0 72 0 64Z"/><path class="hill" d="M14 72L46 38L72 62V64Q72 72 64 72Z"/></g>
+  <path class="glyph" d="M86 546v-26m-9 9l9-9l9 9m-16 7h-5v24h24v-24h-5"/>
+  <rect class="shell" x="240" y="326" width="380" height="242" rx="18"/>
+  <rect class="screen" x="250" y="336" width="360" height="222" rx="10"/>
+  <path class="shell" d="M196 576h444v4q0 20-22 20H218q-22 0-22-20z"/>
+  <path class="folder-back" d="M334 406q0-10 10-10h46l14 14h112q10 0 10 10v104H334z"/>
+  <g class="lands"><g transform="translate(377 366) scale(1.47)"><rect class="sky-photo" width="72" height="72" rx="8"/><circle class="sun" cx="52" cy="20" r="8"/><path class="hill-2" d="M0 52L22 28L46 56V72H8Q0 72 0 64Z"/><path class="hill" d="M14 72L46 38L72 62V64Q72 72 64 72Z"/></g></g>
+  <path class="folder" d="M326 450q0-9 9-9h190q9 0 9 9v75q0 12-12 12H338q-12 0-12-12z"/>
+  <g class="flies"><g transform="translate(342 115) rotate(10) scale(.9) translate(-338 -536.5)"><polygon points="352,453 410,478 457,524 323,664 318,630 332,597 322,520" class="b2"/><polygon points="455,383 519,448.5 455.98,452 440,452.9 440,420" class="b4"/><polygon points="157,421.3 211,430 290,425 352,453 332,597 305,585 286,550.8" class="b3"/><polygon points="184.8,349.4 287.7,383.5 352,453 211,430.1" class="b1"/><polygon points="380,398.4 455,383 457,524 352,453" class="b1"/><polygon points="286,550.8 332,597 323,664 180.2,723.5" class="b1"/></g></g>
+</svg>
+  </div>
+</div>
+
+<section class="wrap steps" aria-labelledby="steps">
+  <h2 id="steps">How to start</h2>
+  <ol role="list">
+    <li><h3>Install it on your computer</h3><p>Windows, Mac or Linux. Open Homeflight and it shows a code.</p></li>
+    <li><h3>Point your phone at the code</h3><p>Open Homeflight on the phone and scan it. If both screens show the same four pictures, say yes on the computer. You do this once.</p></li>
+    <li><h3>Tap Share on a photo</h3><p>Choose Homeflight and your computer. The photo lands in its folder.</p></li>
+  </ol>
+  <svg class="pair" viewBox="0 0 520 400" role="img" aria-label="Drawing of a computer and a phone with the same four pictures on the screen: a fox, a sailboat, a mushroom and a key.">
+  <defs><path id="picture-5" d="M 26 154 L 19 150 Q 26 141 29 132 Q 33 124 36 116 Q 39 108 44 100 Q 41 94 40 86 Q 39 78 39 70 Q 39 54 42 42 Q 44 30 49 23 Q 54 16 61 16 Q 66 16 72 20 Q 78 23 85 30 Q 91 37 97 45 Q 103 53 107 62 Q 110 62 113 62 Q 116 62 120 62 Q 124 62 127 62 Q 130 62 133 62 Q 137 53 143 45 Q 149 37 155 30 Q 162 23 168 20 Q 174 16 179 16 Q 186 16 191 23 Q 196 30 198 42 Q 201 54 201 70 Q 201 78 200 86 Q 199 94 196 100 Q 201 108 204 116 Q 207 124 211 132 Q 214 141 221 150 L 214 154 Q 206 144 202 134 Q 198 124 195 116 Q 192 108 187 101 Q 190 95 191 90 Q 193 84 193 79 Q 193 70 189 62 Q 185 55 179 50 Q 173 46 166 46 Q 162 46 157 48 Q 153 50 149 54 Q 145 58 141 64 L 137 72 Q 136 71 131 71 Q 127 70 120 70 Q 114 70 109 71 Q 104 71 103 72 L 99 64 Q 95 58 91 54 Q 87 50 83 48 Q 78 46 74 46 Q 67 46 61 50 Q 55 55 51 62 Q 47 70 47 79 Q 47 84 49 90 Q 50 95 53 101 Q 48 108 45 116 Q 42 124 38 134 Q 34 144 26 154 Z M 72 192 L 50 183 Q 47 182 48 180 Q 49 177 52 178 L 75 186 Q 77 186 77 188 Q 77 190 76 192 Q 74 193 72 192 Z M 76 179 L 54 166 Q 51 164 53 162 Q 54 160 57 162 L 79 173 Q 82 174 82 176 Q 82 179 80 180 Q 78 181 76 179 Z M 106 204 Q 101 204 96 202 Q 91 200 87 196 L 93 190 Q 99 196 106 196 Q 111 196 113 193 Q 116 190 116 186 L 124 186 Q 124 190 127 193 Q 129 196 134 196 Q 141 196 147 190 L 153 196 Q 149 200 144 202 Q 139 204 134 204 Q 125 204 120 198 Q 115 204 106 204 Z M 120 224 Q 114 224 108 223 Q 103 223 96 221 Q 90 219 81 215 Q 72 211 60 205 L 24 189 Q 15 184 10 181 Q 6 177 6 173 Q 6 169 10 166 Q 8 165 8 163 Q 7 162 7 160 Q 7 156 12 152 Q 16 149 25 147 Q 34 145 46 145 Q 65 145 80 152 Q 95 158 107 171 L 104 180 Q 95 168 80 161 Q 65 154 46 154 Q 36 154 29 155 Q 22 156 19 157 Q 15 159 15 161 Q 15 162 16 164 Q 18 165 21 167 Q 14 169 14 172 Q 14 174 17 175 Q 20 177 28 181 L 63 198 Q 75 203 84 207 Q 92 211 98 212 Q 104 214 109 215 Q 114 216 120 216 Q 126 216 131 215 Q 136 214 142 212 Q 148 211 156 207 Q 165 203 177 198 L 212 181 Q 220 177 223 175 Q 226 174 226 172 Q 226 169 219 167 Q 222 165 224 164 Q 225 162 225 161 Q 225 159 221 157 Q 218 156 211 155 Q 204 154 194 154 Q 176 154 160 161 Q 145 168 136 180 L 133 171 Q 145 158 160 152 Q 175 145 194 145 Q 206 145 215 147 Q 224 149 228 152 Q 233 156 233 160 Q 233 162 232 163 Q 232 165 230 166 Q 234 169 234 173 Q 234 177 230 181 Q 225 184 216 189 L 180 205 Q 168 211 159 215 Q 150 219 144 221 Q 137 223 132 223 Q 126 224 120 224 Z M 120 188 Q 111 188 107 184 Q 102 181 102 175 Q 102 171 107 168 Q 111 166 120 166 Q 129 166 133 168 Q 138 171 138 175 Q 138 181 133 184 Q 129 188 120 188 Z M 88 144 Q 84 144 81 141 Q 78 137 78 133 Q 78 128 81 124 Q 84 121 88 121 Q 92 121 95 124 Q 98 128 98 133 Q 98 137 95 141 Q 92 144 88 144 Z M 190 183 L 168 192 Q 166 193 164 192 Q 163 190 163 188 Q 163 186 165 186 L 188 178 Q 191 177 192 180 Q 193 182 190 183 Z M 186 166 L 164 179 Q 162 181 160 180 Q 158 179 158 176 Q 158 174 161 173 L 183 162 Q 186 160 187 162 Q 189 164 186 166 Z M 63 85 Q 61 82 60 76 Q 59 71 59 65 Q 59 60 60 55 Q 61 50 63 46 Q 64 43 66 43 Q 69 43 73 47 Q 77 51 81 57 Q 85 63 87 69 Q 80 72 74 76 Q 68 80 63 85 Z M 152 144 Q 148 144 145 141 Q 142 137 142 133 Q 142 128 145 124 Q 148 121 152 121 Q 156 121 159 124 Q 162 128 162 133 Q 162 137 159 141 Q 156 144 152 144 Z M 177 85 Q 172 80 166 76 Q 160 72 153 69 Q 155 63 159 57 Q 163 51 167 47 Q 171 43 174 43 Q 176 43 177 46 Q 179 50 180 55 Q 181 60 181 65 Q 181 71 180 76 Q 179 82 177 85 Z"/><path id="picture-62" d="M 27 184 Q 31 164 37 147 Q 42 130 50 114 Q 59 99 70 83 Q 82 67 98 50 Q 114 32 136 11 Q 129 43 125 69 Q 122 96 122 121 Q 122 133 123 146 Q 124 158 125 172 Q 111 171 99 171 Q 81 171 64 174 Q 47 177 27 184 Z M 48 225 L 202 225 Q 204 225 205 224 L 209 217 L 28 203 Q 32 214 37 220 Q 42 225 48 225 Z M 202 234 L 48 234 Q 36 234 28 224 Q 20 213 17 193 L 223 209 L 212 228 Q 209 234 202 234 Z M 164 194 L 168 208 L 65 202 Q 67 194 70 189 Q 73 185 77 183 L 98 182 L 158 189 Q 163 190 164 194 Z M 115 198 Q 117 198 118 196 Q 119 195 119 193 Q 119 191 118 189 Q 117 188 115 188 Q 113 188 112 189 Q 110 191 110 193 Q 110 195 112 196 Q 113 198 115 198 Z M 135 200 Q 137 200 138 198 Q 139 197 139 195 Q 139 193 138 192 Q 137 190 135 190 Q 133 190 132 192 Q 130 193 130 195 Q 130 197 132 198 Q 133 200 135 200 Z M 153 201 Q 155 201 156 200 Q 157 199 157 197 Q 157 195 156 194 Q 155 193 153 193 Q 152 193 151 194 Q 149 195 149 197 Q 149 199 151 200 Q 152 201 153 201 Z M 39 172 Q 53 167 68 164 Q 83 162 99 162 Q 103 162 107 162 Q 111 162 115 162 Q 113 141 113 120 Q 113 99 115 79 Q 117 58 122 37 Q 103 56 90 72 Q 76 89 66 105 Q 56 121 50 137 Q 43 154 39 172 Z M 131 189 L 122 189 L 135 6 Q 135 6 136 6 Q 137 6 137 6 Q 140 6 143 7 L 131 189 Z M 204 171 L 128 173 L 128 164 L 191 163 L 136 25 L 140 12 L 204 171 Z"/><path id="picture-37" d="M 118 154 Q 81 154 58 148 Q 35 142 24 130 Q 13 117 13 96 Q 13 77 21 61 Q 29 45 44 32 Q 58 20 77 13 Q 96 6 118 6 Q 140 6 160 13 Q 180 20 195 33 Q 210 45 218 62 Q 227 78 227 96 Q 227 117 215 129 Q 204 142 180 148 Q 156 154 118 154 Z M 118 234 Q 91 234 77 226 Q 63 217 63 202 Q 63 198 64 192 Q 65 185 67 178 L 68 173 Q 69 169 70 165 Q 70 161 70 155 Q 71 150 71 141 L 79 142 Q 79 152 79 158 Q 79 164 78 168 Q 78 172 77 175 L 75 181 Q 74 187 73 193 Q 72 198 72 202 Q 72 213 84 219 Q 96 225 118 225 Q 140 225 152 219 Q 164 213 164 202 Q 164 198 163 193 Q 162 187 160 181 L 159 175 Q 158 172 157 168 Q 157 163 156 157 Q 156 151 156 142 L 165 140 Q 165 150 165 156 Q 165 162 166 166 Q 166 170 167 173 L 169 178 Q 171 185 172 192 Q 173 198 173 202 Q 173 217 159 226 Q 144 234 118 234 Z M 48 122 Q 61 122 68 113 Q 76 103 76 90 Q 76 80 71 73 Q 66 65 56 65 Q 47 65 41 70 Q 34 74 31 82 Q 27 89 27 98 Q 27 109 33 115 Q 39 122 48 122 Z M 53 54 Q 57 54 61 51 Q 66 48 69 44 Q 73 40 73 36 Q 73 34 70 32 Q 68 30 65 30 Q 60 30 56 32 Q 51 35 48 39 Q 45 43 45 47 Q 45 50 47 52 Q 50 54 53 54 Z M 125 135 Q 133 135 140 131 Q 147 127 152 120 Q 156 113 156 105 Q 156 96 152 89 Q 147 82 140 78 Q 133 74 125 74 Q 117 74 110 78 Q 103 82 98 89 Q 94 96 94 105 Q 94 113 98 120 Q 103 127 110 131 Q 117 135 125 135 Z M 115 55 Q 123 55 130 52 Q 137 50 141 45 Q 145 41 145 35 Q 145 29 141 25 Q 137 20 130 18 Q 123 15 115 15 Q 107 15 100 18 Q 94 20 90 25 Q 86 29 86 35 Q 86 41 90 45 Q 94 50 100 52 Q 107 55 115 55 Z M 200 120 Q 204 120 207 117 Q 209 114 209 110 Q 209 105 206 100 Q 202 96 198 96 Q 194 96 191 99 Q 188 102 188 106 Q 188 111 192 116 Q 196 120 200 120 Z M 183 84 Q 192 84 197 78 Q 202 72 202 65 Q 202 57 197 51 Q 193 44 186 40 Q 179 35 172 35 Q 163 35 158 41 Q 152 47 152 55 Q 152 63 157 69 Q 162 76 169 80 Q 176 84 183 84 Z"/><path id="picture-63" d="M 53 233 L 6 233 L 6 188 L 91 104 Q 87 93 87 80 Q 87 65 93 52 Q 99 38 109 28 Q 119 18 132 13 Q 146 7 161 7 Q 176 7 189 13 Q 202 18 213 28 Q 223 38 228 52 Q 234 65 234 80 Q 234 95 228 109 Q 223 122 213 132 Q 202 142 189 148 Q 176 153 161 153 Q 148 153 137 150 L 117 170 L 99 170 L 92 193 L 69 194 L 67 219 L 53 233 Z M 121 119 L 15 224 L 50 224 L 59 215 L 61 186 L 86 185 L 92 161 L 113 161 L 135 139 Q 147 145 161 145 Q 174 145 186 140 Q 197 135 206 126 Q 215 117 220 105 Q 225 94 225 80 Q 225 67 220 55 Q 215 43 206 35 Q 198 26 186 21 Q 174 16 161 16 Q 147 16 136 21 Q 124 26 115 35 Q 106 43 101 55 Q 96 67 96 80 Q 96 94 101 106 L 15 192 L 15 216 L 117 114 L 121 119 Z M 172 92 Q 165 92 160 89 Q 155 86 152 81 Q 148 76 148 69 Q 148 63 152 58 Q 155 53 160 49 Q 165 46 172 46 Q 178 46 183 49 Q 188 53 192 58 Q 195 63 195 69 Q 195 76 192 81 Q 189 86 183 89 Q 178 92 172 92 Z M 172 84 Q 178 84 182 80 Q 186 75 186 69 Q 186 63 182 59 Q 177 55 172 55 Q 166 55 161 59 Q 157 63 157 69 Q 157 75 161 80 Q 166 84 172 84 Z"/></defs>
+  <rect class="body" x="112" y="10" width="396" height="312" rx="18"/>
+  <rect class="glass" x="122" y="20" width="376" height="292" rx="10"/>
+  <path class="body" d="M66 332h454v6q0 22-24 22H90q-24 0-24-22z"/>
+  <g transform="translate(203 43)"><g transform="translate(0 0)"><rect class="tile" width="118" height="118" rx="20"/><use class="picture" href="#picture-5" transform="translate(23 23) scale(.3)"/></g><g transform="translate(128 0)"><rect class="tile" width="118" height="118" rx="20"/><use class="picture" href="#picture-62" transform="translate(23 23) scale(.3)"/></g><g transform="translate(0 128)"><rect class="tile" width="118" height="118" rx="20"/><use class="picture" href="#picture-37" transform="translate(23 23) scale(.3)"/></g><g transform="translate(128 128)"><rect class="tile" width="118" height="118" rx="20"/><use class="picture" href="#picture-63" transform="translate(23 23) scale(.3)"/></g></g>
+  <rect class="body edge" x="4" y="116" width="150" height="280" rx="26"/>
+  <rect class="glass" x="12" y="124" width="134" height="264" rx="19"/>
+  <g transform="translate(22 199) scale(.4453)"><g transform="translate(0 0)"><rect class="tile" width="118" height="118" rx="20"/><use class="picture" href="#picture-5" transform="translate(23 23) scale(.3)"/></g><g transform="translate(128 0)"><rect class="tile" width="118" height="118" rx="20"/><use class="picture" href="#picture-62" transform="translate(23 23) scale(.3)"/></g><g transform="translate(0 128)"><rect class="tile" width="118" height="118" rx="20"/><use class="picture" href="#picture-37" transform="translate(23 23) scale(.3)"/></g><g transform="translate(128 128)"><rect class="tile" width="118" height="118" rx="20"/><use class="picture" href="#picture-63" transform="translate(23 23) scale(.3)"/></g></g>
+</svg>
+</section>
+
+<div class="field">
+<section class="wrap why" aria-labelledby="why">
+  <h2 id="why">Why not a chat or a cloud?</h2>
+  <svg class="detour" viewBox="0 0 960 300" role="img" aria-label="A grey line goes from the phone to the computer through a chat, a cloud and a download. A blue line goes from one to the other in one curve.">
+  <path class="round" d="M66 92C100 20 190 14 250 62S360 176 470 142S600 26 690 66S850 40 880 104"/>
+  <g class="stop"><path d="M222 28h76q18 0 18 18v36q0 18-18 18h-46l-22 20v-20h-8q-18 0-18-18V46q0-18 18-18z"/></g>
+  <path class="stop" d="M434 172a28 28 0 0 1 2-56a40 40 0 0 1 77-8a32 32 0 0 1 5 64z"/>
+  <g class="stop"><circle cx="690" cy="66" r="40"/><path class="arrow" d="M690 46v38m-15-15l15 15l15-15"/></g>
+  <path class="way" d="M66 214Q470 330 880 196"/>
+  <rect class="body" x="36" y="96" width="60" height="112" rx="13"/><rect class="glass" x="41" y="101" width="50" height="102" rx="9"/>
+  <g transform="translate(48 130) scale(.5)"><rect class="sky-photo" width="72" height="72" rx="8"/><circle class="sun" cx="52" cy="20" r="8"/><path class="hill-2" d="M0 52L22 28L46 56V72H8Q0 72 0 64Z"/><path class="hill" d="M14 72L46 38L72 62V64Q72 72 64 72Z"/></g>
+  <rect class="body" x="814" y="106" width="132" height="84" rx="9"/><rect class="glass" x="820" y="112" width="120" height="72" rx="5"/>
+  <path class="body" d="M800 193h160q0 12-12 12H812q-12 0-12-12z"/>
+  <path class="folder-back" d="M852 135q0-4 4-4h16l5 5h26q4 0 4 4v30h-55z"/><path class="folder" d="M849 146q0-4 4-4h54q4 0 4 4v24q0 5-5 5h-52q-5 0-5-5z"/>
+  <g transform="translate(476 262) rotate(8) scale(.17) translate(-338 -536.5)"><polygon points="352,453 410,478 457,524 323,664 318,630 332,597 322,520" class="b2"/><polygon points="455,383 519,448.5 455.98,452 440,452.9 440,420" class="b4"/><polygon points="157,421.3 211,430 290,425 352,453 332,597 305,585 286,550.8" class="b3"/><polygon points="184.8,349.4 287.7,383.5 352,453 211,430.1" class="b1"/><polygon points="380,398.4 455,383 457,524 352,453" class="b1"/><polygon points="286,550.8 332,597 323,664 180.2,723.5" class="b1"/></g>
+</svg>
+  <div>
+    <p>You can send yourself a photo in a chat. It is free, you already have it, and it keeps a copy. But at the computer you still have to find the photo, download it and put it somewhere.</p>
+    <p>With Homeflight there is nothing to do at the computer. The photo is with your other files.</p>
+    <p>Between an iPhone and a Mac that are close, AirDrop already works well. Homeflight also works between different makes, and from far away.</p>
+    <p>If a cloud already puts your photos in a folder and you are happy with it, you may not need this.</p>
+  </div>
+</section>
+</div>
+
+<section class="wrap price" aria-labelledby="price">
+  <h2 id="price">What you pay</h2>
+  <dl>
+    <div><dt>On the computer</dt><dd>Free</dd></div>
+    <div><dt>On the phone</dt><dd>Costs €5, once</dd><dd class="small">The price may differ in your country.</dd></div>
+  </dl>
+  <div>
+    <p>No subscription, no ads, and nothing to buy inside.</p>
+    <p>A friend who wants the app on a phone buys it too.</p>
+  </div>
+</section>
+
+<section class="wrap split" aria-labelledby="privacy">
+  <h2 id="privacy">Only the other device can open it</h2>
+  <div>
+    <p>There is no account. We do not ask for your name, your e-mail address or your phone number.</p>
+    <p>What you send is encrypted on your device. If the two devices cannot connect directly, it goes, already encrypted, through a computer of ours, the relay. The relay cannot open it and keeps no copy. It does see IP addresses, sizes and times.</p>
+    <p>As a precaution, the encryption also includes a method made for the quantum computers that may come.</p>
+    <p>The engine, the computer app and the server are open source. The phone apps are not. Homeflight is new, and nobody outside has audited it yet.</p>
+    <p><a href="/privacy/">Read the privacy page</a></p>
+  </div>
+</section>
+
+<section class="wrap split" aria-labelledby="limits">
+  <h2 id="limits">What it does not do</h2>
+  <ul role="list">
+    <li>It does not work alone. The other device needs Homeflight too.</li>
+    <li>It is not a backup. It sends what you choose, and we keep no copy.</li>
+    <li>It does not send whole folders.</li>
+    <li>It does not always carry a big video in one day. When a send goes through our relay, about 200 MB a day fit for each device that receives. The rest goes on the next day, for up to seven days.</li>
+  </ul>
+</section>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <svg class="landed" viewBox="0 0 260 210" aria-hidden="true" focusable="false">
+  <path class="folder-back" d="M40 104q0-10 10-10h44l14 14h104q10 0 10 10v80H40z"/>
+  <path class="folder" d="M32 138q0-9 9-9h180q9 0 9 9v60q0 12-12 12H44q-12 0-12-12z"/>
+  <g transform="translate(136 72) scale(.36) translate(-338 -536.5)"><polygon points="352,453 410,478 457,524 323,664 318,630 332,597 322,520" class="b2"/><polygon points="455,383 519,448.5 455.98,452 440,452.9 440,420" class="b4"/><polygon points="157,421.3 211,430 290,425 352,453 332,597 305,585 286,550.8" class="b3"/><polygon points="184.8,349.4 287.7,383.5 352,453 211,430.1" class="b1"/><polygon points="380,398.4 455,383 457,524 352,453" class="b1"/><polygon points="286,550.8 332,597 323,664 180.2,723.5" class="b1"/></g>
+</svg>
+    <p class="signature">Everything flies home.</p>
+    <p><a class="button" href="/download/">Download for your computer</a></p>
+    <nav aria-label="Foot of the page">
+      <a href="/download/">Download</a>
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="https://github.com/homeflight-app/homeflight">Source code</a>
+    </nav>
+    <nav class="tongues" aria-label="Language">
+      <ul role="list">
+        <li><a href="/" lang="en" hreflang="en" aria-current="true">English</a></li>
+        <li><a href="/es/" lang="es" hreflang="es">Español</a></li>
+        <li><a href="/gl/" lang="gl" hreflang="gl">Galego</a></li>
+        <li><a href="/fr/" lang="fr" hreflang="fr">Français</a></li>
+        <li><a href="/de/" lang="de" hreflang="de">Deutsch</a></li>
+        <li><a href="/pt/" lang="pt" hreflang="pt">Português</a></li>
+        <li><a href="/it/" lang="it" hreflang="it">Italiano</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+Contact: https://github.com/homeflight-app/homeflight/security/advisories/new
+Contact: mailto:toxolabs@protonmail.com
+Expires: 2027-12-26T00:00:00Z
+Preferred-Languages: en, es

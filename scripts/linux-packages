@@ -1,0 +1,412 @@
+#!/usr/bin/env python3
+"""Tries a Linux package in a clean container of its distribution, with nothing but a local relay.
+
+  scripts/linux-packages <image> <package> <newer package> <hf-relay> <out dir>
+
+Installs the package with the distribution's own tool; starts two copies of the app, each of a user with a
+D-Bus, a keyring and an X server of its own; pairs them, sends a file each way, upgrades with both running,
+removes, and starts one without a keyring. Prints a line for each check and leaves screenshots in <out dir>.
+The network is only there to install: the app runs where there is nothing but the loopback.
+The app is driven by WebKitWebDriver, as tauri-driver does. Needs podman; downloads the image if it is not here.
+"""
+
+import json
+import os
+import shlex
+import struct
+import subprocess
+import sys
+import time
+import zlib
+
+DEBIAN = {
+    "tools": "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -qq -y --no-install-recommends "
+    "xvfb webkit2gtk-driver dbus fonts-dejavu-core >/dev/null",
+    "install": "DEBIAN_FRONTEND=noninteractive apt-get install -qq -y --no-install-recommends {0} >/dev/null",
+    "upgrade": "dpkg -i {0}",
+    "remove": "apt-get remove -qq -y homeflight",
+    "purge": "apt-get purge -qq -y homeflight",
+    "files": "dpkg -L homeflight",
+}
+DISTROS = {
+    "ubuntu": DEBIAN,
+    "debian": DEBIAN,
+    "fedora": {
+        "tools": "dnf install -q -y --setopt=install_weak_deps=False xorg-x11-server-Xvfb dbus-daemon util-linux "
+        "dejavu-sans-fonts webkit2gtk4.1 webkitgtk6.0",
+        "install": "dnf install -q -y --setopt=install_weak_deps=False {0}",
+        # Not `rpm -U`: that of Fedora 45 takes no package without a signature.
+        "upgrade": "dnf install -q -y --setopt=install_weak_deps=False {0}",
+        "remove": "dnf remove -q -y homeflight",
+        "files": "rpm -ql homeflight",
+    },
+    "opensuse": {
+        "tools": "zypper -q --gpg-auto-import-keys ref && zypper -q -n in --no-recommends xorg-x11-server-Xvfb "
+        "dbus-1-daemon util-linux shadow dejavu-fonts webkitgtk4-minibrowser",
+        "install": "zypper -q -n in --no-recommends --allow-unsigned-rpm {0}",
+        "upgrade": "rpm -U {0}",
+        "remove": "zypper -q -n rm homeflight",
+        "files": "rpm -ql homeflight",
+    },
+    "arch": {
+        "tools": "pacman -Syu --noconfirm --needed xorg-server-xvfb gnome-keyring ttf-dejavu webkitgtk-6.0 >/dev/null",
+        "install": "pacman -U --noconfirm {0}",
+        "upgrade": "pacman -U --noconfirm {0}",
+        "remove": "pacman -R --noconfirm homeflight-bin",
+        "files": "pacman -Qlq homeflight-bin",
+    },
+}
+DATA = ".local/share/app.homeflight.desktop"
+failures = 0
+
+
+def say(ok, what, more=""):
+    global failures
+    failures += not ok
+    print(("ok    " if ok else "FAIL  ") + what + (f": {more}" if more else ""), flush=True)
+
+
+def run(command, check=True, **more):
+    done = subprocess.run(command, capture_output=True, text=True, **more)
+    if check and done.returncode:
+        raise RuntimeError(f"{command}\n{done.stdout}\n{done.stderr}")
+    return done
+
+
+def wait(what, seconds, every=0.3):
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        found = what()
+        if found:
+            return found
+        time.sleep(every)
+    return None
+
+
+class Box:
+    """The container, whose second network has only a loopback."""
+
+    def __init__(self, image, mounts):
+        flags = ["--cap-add=SYS_ADMIN,NET_ADMIN,SYS_PTRACE", "--network=slirp4netns", "--shm-size=512m"]
+        for mount in mounts:
+            flags += ["-v", f"{mount}:{mount}:ro"]
+        self.name = run(["podman", "run", "-d", *flags, image, "sleep", "infinity"]).stdout.strip()
+        self.net = None
+
+    def do(self, script, check=True):
+        return run(["podman", "exec", self.name, "sh", "-c", script], check)
+
+    def isolate(self):
+        """What runs from now on sees no network."""
+        self.do("unshare -n sleep infinity >/dev/null 2>&1 & sleep 1")
+        self.net = self.do("for p in /proc/[0-9]*; do [ \"$(cat $p/comm)\" = sleep ] && echo ${p#/proc/}; done"
+                           " | sort -n | tail -1").stdout.strip()
+        top = run(["podman", "inspect", "-f", "{{.State.Pid}}", self.name]).stdout.strip()
+        # The same process, as this computer numbers it.
+        seen = run(["podman", "unshare", "sh", "-c", f"grep -l 'NSpid:.*[^0-9]{self.net}$' /proc/[0-9]*/status"
+                    f" 2>/dev/null | xargs -r -n1 dirname"]).stdout.split()
+        same = run(["podman", "unshare", "readlink", f"/proc/{top}/ns/pid"]).stdout
+        self.outer = next(p for p in seen if run(["podman", "unshare", "readlink", f"{p}/ns/pid"], False).stdout == same)
+        up = ("import fcntl,socket,struct;s=socket.socket();"
+              "fcntl.ioctl(s,0x8914,struct.pack('16sh14x',b'lo',0x49))")
+        run(self.inside(["python3", "-c", up]))
+
+    def inside(self, command):
+        """`command` of this computer, in the network of the app."""
+        return ["podman", "unshare", "nsenter", f"--net={self.outer}/ns/net", *command]
+
+    def app(self, user, script, check=True):
+        """`script` as `user`, in the network of the app."""
+        script = f"nsenter --net=/proc/{self.net}/ns/net runuser -l {user} -s /bin/sh -c {shlex.quote(script)}"
+        return self.do(script, check)
+
+    def end(self):
+        run(["podman", "rm", "-f", "-t", "0", self.name], False)
+
+
+class Copy:
+    """One running app and its driver."""
+
+    def __init__(self, box, user, number, keyring=True):
+        self.box, self.user, self.session = box, user, None
+        self.port = 4440 + number
+        env = f". /tmp/{user}.env"
+        lines = [
+            "export LANG=C.UTF-8 XDG_RUNTIME_DIR=/tmp/run-$USER DISPLAY=:" + str(70 + number),
+            "export TAURI_AUTOMATION=true TAURI_WEBVIEW_AUTOMATION=true LIBGL_ALWAYS_SOFTWARE=1",
+            "export WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 WEBKIT_DISABLE_COMPOSITING_MODE=1",
+            f"export DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/run-$USER/bus",
+        ]
+        box.app(user, f"printf '%s\\n' {' '.join(map(shlex.quote, lines))} > /tmp/{user}.env; {env};"
+                "mkdir -p -m 700 $XDG_RUNTIME_DIR;"
+                f"(Xvfb $DISPLAY -screen 0 700x900x24 -nolisten tcp -fbdir $XDG_RUNTIME_DIR >/tmp/{user}.x 2>&1 &);"
+                "dbus-daemon --session --fork --address=$DBUS_SESSION_BUS_ADDRESS; sleep 1")
+        if keyring:
+            box.app(user, f"{env}; printf secret | gnome-keyring-daemon --unlock --components=secrets >/dev/null")
+        self.env = env
+        self.drive()
+
+    def ask(self, method, path, body=None):
+        ask = ("import sys,urllib.request as u,urllib.error as e\n"
+               "r=u.Request(sys.argv[1],sys.stdin.buffer.read() or None,{'Content-Type':'application/json'},method=sys.argv[2])\n"
+               "try: print(u.urlopen(r,timeout=100).read().decode())\n"
+               "except e.HTTPError as x: print(x.read().decode())")
+        url = f"http://127.0.0.1:{self.port}{path}"
+        command = self.box.inside(["python3", "-c", ask, url, method])
+        value = json.loads(run(command, input=json.dumps(body) if body is not None else "").stdout)["value"]
+        if isinstance(value, dict) and "error" in value:
+            raise RuntimeError(f"{path}: {value}")
+        return value
+
+    def start(self):
+        what = {"binary": "/usr/bin/homeflight", "args": []}
+        wanted = {"capabilities": {"alwaysMatch": {"webkitgtk:browserOptions": what}}}
+        self.session = self.ask("POST", "/session", wanted)["sessionId"]
+        self.ask("POST", f"/session/{self.session}/timeouts", {"script": 90000})
+
+    def script(self, text, *args):
+        return self.ask("POST", f"/session/{self.session}/execute/sync", {"script": text, "args": list(args)})
+
+    def invoke(self, command, **args):
+        text = ("const [c, a, done] = arguments;"
+                "window.__TAURI_INTERNALS__.invoke(c, a).then((v) => done([v ?? null]), (e) => done({ failed: e }));")
+        body = {"script": text, "args": [command, args]}
+        got = self.ask("POST", f"/session/{self.session}/execute/async", body)
+        if isinstance(got, dict):
+            raise RuntimeError(f"{self.user} {command}: {got['failed']}")
+        return got[0]
+
+    def listen(self):
+        self.script("window.heard = []; const i = window.__TAURI_INTERNALS__;"
+                    "const handler = i.transformCallback((e) => window.heard.push(e.payload));"
+                    "i.invoke('plugin:event|listen', { event: 'hf', target: { kind: 'Any' }, handler });")
+
+    def step(self, kind):
+        """The step `kind` of the pairing under way."""
+        def look():
+            steps = [e["step"] for e in self.script("return window.heard") if e["kind"] == "pairing"]
+            if any(s["kind"] == "failed" for s in steps):
+                raise RuntimeError(f"{self.user}: {steps}")
+            return next((s for s in steps if s["kind"] == kind), None)
+        found = wait(look, 40)
+        if not found:
+            raise RuntimeError(f"{self.user}: no {kind}: {self.script('return window.heard')}")
+        return found
+
+    def text(self):
+        return self.script("return document.body.innerText")
+
+    def shot(self, path):
+        """What is on the screen; WebKitWebDriver's own picture hangs under Xvfb. The file of Xvfb is an XWD."""
+        self.box.do(f"cp /tmp/run-{self.user}/Xvfb_screen0 /tmp/{self.user}.xwd")
+        run(["podman", "cp", f"{self.box.name}:/tmp/{self.user}.xwd", f"{path}.xwd"])
+        with open(f"{path}.xwd", "rb") as screen:
+            data = screen.read()
+        os.remove(f"{path}.xwd")
+        head = struct.unpack(">25I", data[:100])
+        width, height, line, colors = head[4], head[5], head[12], head[19]
+        start = head[0] + 12 * colors
+        rows = bytearray()
+        for y in range(height):
+            row = data[start + y * line : start + y * line + 4 * width]
+            rgb = bytearray(3 * width)
+            rgb[0::3], rgb[1::3], rgb[2::3] = row[2::4], row[1::4], row[0::4]
+            rows += b"\0" + rgb
+
+        def part(kind, body):
+            return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
+
+        with open(path, "wb") as out:
+            out.write(b"\x89PNG\r\n\x1a\n" + part(b"IHDR", struct.pack(">2I5B", width, height, 8, 2, 0, 0, 0))
+                      + part(b"IDAT", zlib.compress(bytes(rows))) + part(b"IEND", b""))
+
+    def alive(self, name="homeflight"):
+        """The processes `name` of the user; the container has nobody to bury the dead ones."""
+        return self.box.do(f"for p in /proc/[0-9]*; do [ \"$(cat $p/comm 2>/dev/null)\" = {name[:15]} ] && "
+                           f"[ \"$(stat -c %U $p)\" = {self.user} ] && ! grep -q '^State:.Z' $p/status && "
+                           "echo ${p#/proc/}; done; true").stdout.split()
+
+    def drive(self):
+        self.box.app(self.user, f"{self.env}; (WebKitWebDriver --port={self.port} >/tmp/{self.user}.driver 2>&1 &);"
+                     "sleep 1")
+
+    def quit(self):
+        self.box.do(f"kill {' '.join(self.alive())}", False)
+        gone = wait(lambda: not self.alive(), 8)
+        self.box.do(f"kill {' '.join(self.alive('WebKitWebDriver'))}", False)
+        time.sleep(1)
+        self.drive()
+        return gone
+
+
+def pair(a, b):
+    for app in (a, b):
+        app.listen()
+    ours = a.invoke("pair_start", start={"kind": "inviteOwnCode"})
+    code = a.step("showCode")["code"]
+    theirs = b.invoke("pair_start", start={"kind": "joinCode", "code": code})
+    same = a.step("emojis")["emojis"] == b.step("emojis")["emojis"]
+    a.invoke("pair_confirm", id=ours, accepted=True)
+    b.invoke("pair_confirm", id=theirs, accepted=True)
+    a.step("paired")
+    b.step("paired")
+    say(same, "two copies pair, with the same emojis")
+
+
+def send(box, a, b, name, size):
+    """`name` goes from `a` to `b` and arrives with its hash."""
+    box.app(a.user, f"head -c {size} /dev/urandom > ~/{name}")
+    sent = box.app(a.user, f"sha256sum < ~/{name}").stdout
+    a.invoke("send_files", to=a.invoke("destinations")[0]["id"], files=[f"/home/{a.user}/{name}"])
+    there = f"/home/{b.user}/Downloads/Homeflight/{name}"
+    got = wait(lambda: (lambda r: r.stdout if r.stdout == sent else None)(
+        box.app(b.user, f"sha256sum < {there}", False)), 60, 1)
+    say(got is not None, f"{name} ({size} bytes) goes from {a.user} to {b.user} with the same SHA-256", sent[:16])
+
+
+def installed(box, distro, out):
+    files = box.do(distro["files"]).stdout.split("\n")
+    with open(f"{out}/files.txt", "w") as kept:
+        kept.write("\n".join(files))
+    wanted = ["/usr/bin/homeflight", "/usr/share/applications/Homeflight.desktop",
+              "/usr/share/contractor/app.homeflight.desktop.contract",
+              "/usr/share/kio/servicemenus/homeflight-send.desktop",
+              "/usr/share/sounds/freedesktop/stereo/homeflight-arrival.wav", "/usr/lib/Homeflight/LICENSE",
+              "/usr/lib/Homeflight/COPYRIGHT", "/usr/lib/Homeflight/THIRD-PARTY-NOTICES",
+              "/usr/share/icons/hicolor/128x128/apps/homeflight.png"]
+    missing = [f for f in wanted if f not in files or box.do(f"test -s {f}", False).returncode]
+    if not any(f.endswith("/copyright") for f in files):
+        missing.append("copyright")
+    say(not missing, "the package has all its files", " ".join(missing))
+    entry = box.do("cat /usr/share/applications/Homeflight.desktop").stdout
+    say("Exec=homeflight send %F" in entry, "its .desktop is ours, not tauri's")
+    say(not box.do("ldd /usr/bin/homeflight | grep 'not found'", False).stdout, "every library is there")
+
+
+def first_start(box, a, b, out):
+    a.start()
+    b.start()
+    for app in (a, b):
+        shown = wait(lambda app=app: "Send photos and files" in app.text(), 20)
+        app.shot(f"{out}/{app.user}-welcome.png")
+        say(bool(shown), f"{app.user}: it starts and shows the welcome", "" if shown else app.text()[:200])
+        relay = {"url": "http://127.0.0.1:8480", "dev": True, "pinCert": None,
+                 "irohRelay": "http://127.0.0.1:9", "irohPinCert": None}
+        app.invoke("set_name", name=app.user)
+        app.invoke("set_relay", relay=relay)
+    entry = box.app("ana", "cat ~/.config/autostart/Homeflight.desktop", False).stdout
+    ok = "Exec=/usr/bin/homeflight --hidden" in entry and "TryExec=/usr/bin/homeflight" in entry
+    say(ok, "it starts with the session, hidden", entry if not ok else "")
+
+
+def menus(box):
+    found = box.app("ana", "cd ~/.local/share; ls contractor/homeflight-to-1.contract kio/servicemenus/"
+                    "homeflight-to.desktop 'nautilus/scripts/Send with Homeflight' nautilus/scripts/Homeflight/*", False)
+    return found.stdout.count("\n")
+
+
+def upgrade(box, distro, newer, out, a, b):
+    before = {app.user: (app.alive(), app.invoke("device")["identity"]) for app in (a, b)}
+    box.do(distro["upgrade"].format(newer))
+    say(all(app.alive() == before[app.user][0] for app in (a, b)), "an upgrade leaves both running")
+    say(menus(box) == 4, "and the menus of the file managers", f"{menus(box)} of 4")
+    say(a.quit() is not None and b.quit() is not None, "asked to end (SIGTERM), they do")
+    for app in (a, b):
+        app.start()
+        known = wait(lambda app=app: app.invoke("destinations"), 20)
+        same = app.invoke("device")["identity"] == before[app.user][1]
+        say(bool(known) and same, f"{app.user}: after the upgrade it is the same device and knows the other")
+    for app, other in ((a, b), (b, a)):
+        home = wait(lambda app=app, other=other: other.user in app.text(), 10)
+        app.shot(f"{out}/{app.user}-home.png")
+        say(bool(home), f"{app.user}: Home shows the other", "" if home else app.text()[:200])
+
+
+def removed(box, distro, a, b):
+    out = box.do(distro["remove"], False)
+    say(out.returncode == 0, "it is removed", (out.stdout + out.stderr)[-300:] if out.returncode else "")
+    say(not a.alive() and not b.alive(), "the running copies ended")
+    left = box.do("ls -d /usr/bin/homeflight /usr/lib/Homeflight /usr/share/*/*omeflight* /usr/share/*/*/*omeflight*"
+                  " /usr/share/icons/hicolor/*/apps/homeflight.png /usr/share/sounds/freedesktop/stereo/homeflight*"
+                  " 2>/dev/null", False).stdout.split()
+    say(not left, "nothing of the package stays", " ".join(left))
+    say(menus(box) == 0, "nor its menus in the homes")
+    say(box.app("ana", "ls ~/.config/autostart/Homeflight.desktop", False).returncode != 0, "nor its start entry")
+    keep = box.app("ana", f"test -s ~/{DATA}/state.sealed", False).returncode == 0
+    say(keep, "the data of the user stays")
+    if "purge" in distro:
+        gone = box.do(distro["purge"], False).returncode == 0
+        keep = box.app("ana", f"test -s ~/{DATA}/state.sealed", False).returncode == 0
+        say(gone and keep, "purged; the data of the user stays")
+
+
+def without_keyring(box, distro, package, out):
+    box.do(distro["install"].format(package))
+    # Nothing on the bus starts one either.
+    box.do("rm -f /usr/share/dbus-1/services/org.freedesktop.secrets.service "
+           "/usr/share/dbus-1/services/org.gnome.keyring.service")
+    app = Copy(box, "eva", 3, keyring=False)
+    app.start()
+    text = wait(lambda: (lambda t: t if "keyring" in t.lower() else None)(app.text()), 20)
+    app.shot(f"{out}/eva-no-keyring.png")
+    say(bool(text), "without a keyring it says so", (text or app.text()).replace("\n", " ")[:160])
+    time.sleep(20)
+    say(bool(app.alive()), "and it does not end")
+
+
+def main():
+    image, package, newer, relay, out = sys.argv[1:]
+    package, newer, relay, out = map(os.path.abspath, (package, newer, relay, out))
+    if package.endswith(".deb"):
+        look = [sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "check-paths"), package]
+        looked = run(look, False)
+        say(looked.returncode == 0, "nothing in it tells who built it", looked.stdout + looked.stderr)
+    distro = next(d for name, d in DISTROS.items() if name in image)
+    os.makedirs(out, exist_ok=True)
+    box = Box(image, [package, newer])
+    server = None
+    try:
+        # An image that has them already, made with COMMIT, downloads nothing.
+        if not os.environ.get("READY"):
+            box.do(distro["tools"])
+        if os.environ.get("COMMIT"):
+            keep = f"podman export {box.name} | podman import -q - {os.environ['COMMIT']}"
+            run(["sh", "-c", keep])
+        box.do(distro["install"].format(package))
+        print("ok    it installs, with its dependencies", flush=True)
+        installed(box, distro, out)
+        for user in ("ana", "bea", "eva"):
+            box.do(f"useradd -m -s /bin/sh {user}; install -d -o {user} /home/{user}/.local /home/{user}/.local/share "
+                   f"/home/{user}/.local/share/nautilus /home/{user}/.local/share/kio /home/{user}/Downloads")
+        size = box.do("grep tap0 /proc/net/dev").stdout.split()[1]
+        print(f"      downloaded {int(size) / 1e6:.0f} MB besides the image", flush=True)
+        box.isolate()
+        config = f"{out}/relay.toml"
+        with open(config, "w") as to:
+            to.write('dev = true\nlisten = "127.0.0.1:8480"\norigin = "http://127.0.0.1:8480"\n')
+        server = subprocess.Popen(box.inside([relay, "--config", config]), stdout=subprocess.DEVNULL)
+        a, b = Copy(box, "ana", 1), Copy(box, "bea", 2)
+        first_start(box, a, b, out)
+        pair(a, b)
+        send(box, a, b, "small.txt", 1000)
+        send(box, b, a, "photo.bin", 5_000_000)
+        say(menus(box) == 4, "the file managers get an entry for the other", f"{menus(box)} of 4")
+        to = a.invoke("destinations")[0]["id"]
+        box.app("ana", f"{a.env}; echo hello > ~/menu.txt; timeout 20 homeflight send --to {to} ~/menu.txt", False)
+        got = wait(lambda: box.app("bea", "cat ~/Downloads/Homeflight/menu.txt", False).stdout == "hello\n", 30)
+        say(bool(got) and len(a.alive()) == 1, "the menu's command sends through the running copy")
+        upgrade(box, distro, newer, out, a, b)
+        send(box, a, b, "after.bin", 300_000)
+        removed(box, distro, a, b)
+        without_keyring(box, distro, package, out)
+    finally:
+        if server:
+            server.terminate()
+        if not os.environ.get("KEEP"):
+            box.end()
+        else:
+            print("kept", box.name)
+    sys.exit(1 if failures else 0)
+
+
+main()

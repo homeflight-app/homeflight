@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- Written by site/build.py from site/src and site/text. Do not edit it here. -->
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${invite.title}</title>
+${block.head}
+<meta name="theme-color" content="#1f47c8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a37a0" media="(prefers-color-scheme: dark)">
+${block.icons}
+<style>
+${block.style}
+</style>
+</head>
+<body class="invitation">
+<main>
+  <section lang="${lang}">
+    <div class="band">
+      <div class="wrap">
+        ${block.bird}
+        <h1>${invite.title}</h1>
+        <p class="lead">${invite.what}</p>
+        ${block.invite_button}
+      </div>
+    </div>
+    <div class="wrap">
+      ${block.invite_text}
+    </div>
+  </section>
+  <div class="wrap others">
+${block.other_tongues}
+  </div>
+</main>
+</body>
+</html>

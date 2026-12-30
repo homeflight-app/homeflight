@@ -1,0 +1,55 @@
+; Identity keys, prekeys and device card (wire.md §3).
+
+; --- Prekey (wire.md §3.2). Signature domain: "homeflight/v1/prekey".
+signed-prekey = signed<prekey>
+prekey = {
+  ? 0 => crit,
+  1 => ed25519-pk,                 ; identity key of the owner
+  2 => time,                       ; created; also the prekey's identifier
+  3 => age-recipient,              ; age::pq recipient (ML-KEM-768 + X25519)
+  ext
+}
+
+; --- Device card (wire.md §3.3). Signature domain: "homeflight/v1/card".
+signed-card = signed<card>
+card = {
+  ? 0 => crit,
+  1 => ed25519-pk,                 ; identity key
+  2 => uint,                       ; seq, strictly increasing per identity
+  3 => tstr .size (1..64),         ; device name, UTF-8
+  4 => platform,
+  5 => [* feature],
+  6 => wake,
+  7 => uint,                       ; nse_budget in bytes; 0 if none
+  8 => signed-prekey,              ; current prekey, same identity
+  9 => iroh-node,
+  10 => [1*4 relay-entry],
+  ? 11 => guardian,
+  ; 12 is reserved (wire.md §3.3)
+  13 => time,                      ; issued
+  ext
+}
+
+; 1 file payload (kind 1), 2 control payload (kind 2), 3 note (kind 3), 16 guardian,
+; 17 reserved, 18 iroh, 19 receives in background
+feature = uint
+wake = uint                        ; 0 none, 1 apns, 2 fcm; others kept and mean no wake
+
+iroh-node = {
+  1 => ed25519-pk,                 ; iroh node id
+  2 => time,                       ; node key created
+  ext
+}
+
+relay-entry = {
+  1 => tstr .size (1..256),        ; relay origin, "https://host[:port]"
+  2 => mailbox-id,
+  3 => ed25519-pk,                 ; mailbox key for that relay
+  ext
+}
+
+guardian = {
+  1 => uint,                       ; max bytes held for others
+  2 => uint,                       ; max hold time, seconds
+  ext
+}

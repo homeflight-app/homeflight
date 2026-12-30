@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Homeflight
+Comment=Send and receive files
+Comment[es]=Enviar y recibir archivos
+Comment[gl]=Enviar e recibir ficheiros
+Comment[fr]=Envoyer et recevoir des fichiers
+Comment[de]=Dateien senden und empfangen
+Comment[pt]=Enviar e receber ficheiros
+Comment[it]=Inviare e ricevere file
+Exec=homeflight send %F
+Icon=homeflight
+Terminal=false
+Categories=Network;FileTransfer;
+MimeType=
+StartupWMClass=homeflight
+X-GNOME-UsesNotifications=true

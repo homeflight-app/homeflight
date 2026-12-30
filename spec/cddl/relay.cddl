@@ -1,0 +1,168 @@
+; Relay (hf-relay) API (wire.md §8).
+
+; --- GET /v1/capabilities
+capabilities = {
+  ? 0 => crit,
+  1 => [1*8 uint],                 ; protocol versions served (v1 = 1)
+  2 => bool,                       ; mailbox enabled
+  3 => pow-params,
+  4 => signed-push-keys,           ; wire.md §11.1
+  6 => limits,
+  ? 7 => tstr .size (1..256),      ; iroh-relay URL
+  ext
+}
+
+pow-params = {
+  1 => 1,                          ; algorithm: Argon2id (v1.3)
+  2 => 8..65536,                   ; memory, KiB (clients refuse more, wire.md §8.5)
+  3 => 1..3,                       ; iterations
+  4 => 1,                          ; parallelism
+  5 => 0..12,                      ; required leading zero bits
+  ext
+}
+
+limits = {
+  1 => uint,                       ; pipe wait, seconds (50)
+  2 => uint,                       ; free quota, bytes per day
+  ? 5 => uint,                     ; largest transfer the server mailbox stores, bytes
+  ext
+}
+
+; --- Owner request signature (wire.md §8.3). Domain: "homeflight/v1/relay-request".
+owner-request-tbs = [
+  method: tstr,
+  path: tstr,                      ; path and query exactly as sent
+  origin: tstr,                    ; relay origin
+  at: time,
+  body: hash32,                    ; BLAKE3 of the request body (of b"" if none)
+]
+
+; --- WS /v1/live (wire.md §8.4)
+live-to-client = [1, live-challenge]
+               / [3, live-welcome]
+               / [5, pipe-offer]
+               / [6, relay-query]
+               ; 10 is reserved (wire.md §8.12)
+               / [11, quota-status]
+               / [12, relay-error]
+
+live-to-relay = [2, live-hello]
+              / [4, token-update]
+              / [7, query-reply]
+              ; 9 is reserved (wire.md §8.12)
+
+live-challenge = {
+  1 => bstr .size 32,              ; nonce for the hello signature
+  2 => time,                       ; relay time
+  3 => bstr .size (16..64),        ; stateless registration challenge
+  ext
+}
+
+; Domain: "homeflight/v1/live-hello".
+live-hello-tbs = [
+  nonce: bstr .size 32,
+  origin: tstr,
+  mailbox-key: ed25519-pk,
+  node: ed25519-pk,
+]
+
+live-hello = {
+  ? 0 => crit,
+  1 => ed25519-pk,                 ; mailbox key
+  2 => ed25519-sig,                ; over live-hello-tbs
+  3 => ed25519-pk,                 ; current iroh node id
+  ? 4 => registration,
+  ? 6 => [0*1024 hash32],          ; send-token hashes to register
+  7 => ed25519-sig,                ; by the iroh node key over live-hello-tbs ("homeflight/v1/node-proof")
+  ext
+}
+
+registration = pow-solution
+
+pow-solution = {
+  1 => bstr .size (16..64),        ; registration challenge from live-challenge
+  2 => bstr .size 16,              ; nonce found by the client
+  ext
+}
+
+live-welcome = {
+  2 => quota-status,
+  ext
+}
+
+token-update = {
+  1 => [0*1024 hash32],            ; add
+  2 => [0*1024 hash32],            ; remove
+  ext
+}
+
+pipe-offer = {
+  1 => transfer-id,
+  2 => uint,                       ; object index n
+  3 => uint,                       ; length
+  4 => hash32,                     ; hash of the send token used
+  ext
+}
+
+relay-query = {
+  1 => uint,                       ; query id
+  2 => query-kind,
+  3 => hash32,                     ; hash of the requester's send token
+  4 => device-id,                  ; device the answer is about ("for")
+  ext
+}
+query-kind = 1 / 2                 ; wake-token, card
+
+query-reply = {
+  1 => uint,                       ; query id
+  ? 2 => bstr .size (1..61440),    ; a kind-2 head; absent = nothing to give
+  ext
+}
+
+quota-status = {
+  1 => quota-tier,
+  2 => uint,                       ; bytes used today
+  3 => uint,                       ; daily limit
+  4 => time,                       ; resets at
+  ext
+}
+quota-tier = 1                     ; free
+
+; --- Watch and wake (wire.md §8.7, §8.8)
+watch-request = {
+  1 => time,                       ; expires, at most now + 7 days
+  ? 2 => wake-token,               ; the watcher's self wake token (wire.md §11.2)
+  ? 3 => bstr .size (1..2700),     ; notice for the watcher (kind-2 head)
+  ext
+}
+watch-created = {
+  1 => id16,                       ; watch id
+  2 => time,                       ; expires as accepted
+  ext
+}
+
+wake-request = {
+  1 => wake-token,
+  ? 2 => bstr .size (1..2700),     ; kind-2 head carrying a wake-notice
+  ext
+}
+
+; --- Server mailbox (wire.md §8.10, disabled by default)
+mailbox-tokens = token-update
+mailbox-list = [* mailbox-item]
+mailbox-item = {
+  1 => transfer-id,
+  2 => uint,                       ; objects stored
+  3 => uint,                       ; bytes stored
+  4 => time,                       ; deleted at
+  ext
+}
+
+; --- Errors (wire.md §12)
+relay-error = {
+  1 => error-code,
+  ? 2 => uint,                     ; retry after, seconds
+  ? 3 => time,                     ; relay time, with auth-failed
+  ext
+}
+error-code = uint

@@ -1,0 +1,22 @@
+#!/bin/sh
+# Asks every running Homeflight to quit before its files go: without them it would go on receiving until
+# its user logs out. An upgrade leaves it running.
+# rpm says how many versions stay.
+case "$1" in remove | 0) ;; *) exit 0 ;; esac
+ours() {
+  for process in /proc/[0-9]*; do
+    # One that an upgrade left running says that its file is deleted.
+    case "$(readlink "$process/exe")" in
+      /usr/bin/homeflight | "/usr/bin/homeflight (deleted)") echo "${process#/proc/}" ;;
+    esac
+  done
+}
+# Several numbers, one word each.
+# shellcheck disable=SC2046
+kill $(ours) 2>/dev/null
+# It takes 5 s at most, and the removal does not depend on it.
+for _ in 1 2 3 4 5 6; do
+  [ -n "$(ours)" ] || break
+  sleep 1
+done
+exit 0

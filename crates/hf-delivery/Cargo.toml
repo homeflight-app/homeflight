@@ -1,0 +1,17 @@
+[package]
+name = "hf-delivery"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[dependencies]
+hf-note = { path = "../hf-note" }
+hf-proto = { path = "../hf-proto" }
+infer = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,27 @@
+[package]
+name = "hf-relay"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[dependencies]
+hf-proto = { path = "../../crates/hf-proto" }
+hf-crypto = { path = "../../crates/hf-crypto" }
+axum = { workspace = true }
+tokio = { workspace = true, features = ["io-util", "signal"] }
+toml = { workspace = true }
+serde = { workspace = true }
+blake3 = { workspace = true }
+zeroize = { workspace = true }
+futures-util = "0.3"
+iroh-relay = { workspace = true }
+socket2 = { version = "0.6", features = ["all"] }
+
+[dev-dependencies]
+iroh = { workspace = true }
+tower = { workspace = true }
+tokio-tungstenite = "0.29"
+
+[lints]
+workspace = true

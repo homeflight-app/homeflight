@@ -1,0 +1,10 @@
+<svg class="pair" viewBox="0 0 520 400" role="img" aria-label="${home.pictures_label}">
+  <defs>${pictures}</defs>
+  <rect class="body" x="112" y="10" width="396" height="312" rx="18"/>
+  <rect class="glass" x="122" y="20" width="376" height="292" rx="10"/>
+  <path class="body" d="M66 332h454v6q0 22-24 22H90q-24 0-24-22z"/>
+  <g transform="translate(203 43)">${tiles}</g>
+  <rect class="body edge" x="4" y="116" width="150" height="280" rx="26"/>
+  <rect class="glass" x="12" y="124" width="134" height="264" rx="19"/>
+  <g transform="translate(22 199) scale(.4453)">${tiles}</g>
+</svg>

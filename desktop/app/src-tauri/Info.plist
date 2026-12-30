@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Tauri adds these to the Info.plist of the macOS app. -->
+<plist version="1.0">
+<dict>
+	<!-- macOS 15 asks the user before an app talks to the local network, and shows this. -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Homeflight sends straight to your other devices when they are on the same network</string>
+	<!-- The folders macOS asks about before an app uses them. Every text here is translated in
+	     macos/<language>.lproj/InfoPlist.strings. -->
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>What you receive is saved here</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>To send files from here or save what you receive</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>To send files from here or save what you receive</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>To send files from here or save what you receive</string>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>To send files from here or save what you receive</string>
+</dict>
+</plist>

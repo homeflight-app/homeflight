@@ -1,0 +1,312 @@
+# The desktop packages. A tag v<version> builds them all and leaves a DRAFT release that a person publishes by
+# hand. Run by hand (workflow_dispatch) it is a dry run: the same files as artifacts, and no release.
+# A tag does nothing until the repository's variable RELEASE_ON_TAG is `true` (Settings, Variables): so a release made
+# by hand, which also pushes a tag, starts no build.
+# No build cache: nothing from another run can reach a step that signs.
+# The secrets are of the environment `release`, which must have a required reviewer and take only tags v* (Settings,
+# Environments): the two jobs that sign wait for that person's yes. The tag must be on main.
+# Each package carries the proof of where it was built: gh attestation verify <file> --repo <this repository>
+# Only a tag signs, by the secrets that exist: all of a system's, or none.
+#   Mac:     APPLE_CERTIFICATE (base64 .p12), APPLE_CERTIFICATE_PASSWORD, APPLE_SIGNING_IDENTITY,
+#            APPLE_ID, APPLE_PASSWORD (app-specific), APPLE_TEAM_ID
+#   Windows: WINDOWS_CERTIFICATE (base64 .pfx), WINDOWS_CERTIFICATE_PASSWORD
+name: release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  version:
+    # The others need this one, so without it none runs.
+    if: github.event_name != 'push' || vars.RELEASE_ON_TAG == 'true'
+    # Python 3.11 or later: release-version reads TOML.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: The tag is on main
+        if: github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor HEAD origin/main || { echo "::error::the tag is not on main"; exit 1; }
+      - id: check
+        name: One version everywhere, and the tag is it
+        run: |
+          set -euo pipefail
+          tag=()
+          if [ "$GITHUB_EVENT_NAME" = push ]; then tag=("$GITHUB_REF_NAME"); fi
+          version=$(python3 -I scripts/release-version "${tag[@]}")
+          echo "version=$version" >>"$GITHUB_OUTPUT"
+
+  windows:
+    needs: version
+    runs-on: windows-2022
+    environment: ${{ github.event_name == 'push' && 'release' || 'dry-run' }}
+    timeout-minutes: 60
+    outputs:
+      signed: ${{ steps.signing.outputs.signed || 'false' }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - id: signing
+        name: Which signing secrets there are
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        shell: bash
+        env:
+          HAS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE != '' }}
+          HAS_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD != '' }}
+        run: |
+          set -euo pipefail
+          if [ "$HAS_CERTIFICATE" != "$HAS_PASSWORD" ]; then
+            echo "::error::set both Windows signing secrets, or neither"
+            exit 1
+          fi
+          echo "signed=$HAS_CERTIFICATE" >>"$GITHUB_OUTPUT"
+      - name: Rust of rust-toolchain.toml, and the locked crates
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install
+          cargo fetch --locked
+      - name: Build (the script used by hand)
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File desktop\app\src-tauri\windows\build.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git diff --exit-code Cargo.lock desktop/app/package-lock.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Sign the program and pack the installer again
+        if: steps.signing.outputs.signed == 'true'
+        shell: powershell
+        env:
+          WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $pfx = Join-Path $env:RUNNER_TEMP "certificate.pfx"
+          $config = Join-Path $env:RUNNER_TEMP "signing.json"
+          $certificate = $null
+          try {
+              [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:WINDOWS_CERTIFICATE))
+              $password = ConvertTo-SecureString $env:WINDOWS_CERTIFICATE_PASSWORD -AsPlainText -Force
+              $certificate = Import-PfxCertificate -FilePath $pfx -CertStoreLocation Cert:\CurrentUser\My -Password $password |
+                  Where-Object HasPrivateKey | Select-Object -First 1
+              # What runs from here on needs neither.
+              Remove-Item $pfx, Env:WINDOWS_CERTIFICATE, Env:WINDOWS_CERTIFICATE_PASSWORD
+              $windows = @{ certificateThumbprint = $certificate.Thumbprint; digestAlgorithm = "sha256"
+                  timestampUrl = "http://timestamp.digicert.com"; tsp = $true }
+              @{ bundle = @{ windows = $windows } } | ConvertTo-Json -Depth 5 | Set-Content -Encoding Ascii $config
+              $nsis = "target\release\bundle\nsis"
+              Remove-Item "$nsis\*-setup.exe"
+              npm.cmd --prefix desktop/app run tauri -- bundle --bundles nsis --config $config
+              if ($LASTEXITCODE -ne 0) { throw "tauri bundle failed" }
+              $setup = "target\release\bundle\Homeflight-setup.exe"
+              Copy-Item (Get-ChildItem "$nsis\*-setup.exe" | Select-Object -First 1).FullName $setup -Force
+              foreach ($file in @($setup, "target\release\homeflight.exe")) {
+                  $status = (Get-AuthenticodeSignature $file).Status
+                  if ($status -ne "Valid") { throw "$file is not signed: $status" }
+              }
+          } finally {
+              Remove-Item $pfx, $config -ErrorAction SilentlyContinue
+              if ($certificate) { Remove-Item "Cert:\CurrentUser\My\$($certificate.Thumbprint)" -DeleteKey }
+          }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package-windows
+          path: target/release/bundle/Homeflight-setup.exe
+          if-no-files-found: error
+
+  macos:
+    needs: version
+    runs-on: macos-15
+    environment: ${{ github.event_name == 'push' && 'release' || 'dry-run' }}
+    timeout-minutes: 90
+    outputs:
+      signed: ${{ steps.signing.outputs.signed || 'false' }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - id: signing
+        name: Which signing secrets there are
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        env:
+          HAS: >-
+            ${{ secrets.APPLE_CERTIFICATE != '' }} ${{ secrets.APPLE_CERTIFICATE_PASSWORD != '' }}
+            ${{ secrets.APPLE_SIGNING_IDENTITY != '' }} ${{ secrets.APPLE_ID != '' }}
+            ${{ secrets.APPLE_PASSWORD != '' }} ${{ secrets.APPLE_TEAM_ID != '' }}
+        run: |
+          set -euo pipefail
+          case "$HAS" in
+            "true true true true true true") echo "signed=true" >>"$GITHUB_OUTPUT" ;;
+            "false false false false false false") echo "signed=false" >>"$GITHUB_OUTPUT" ;;
+            *) echo "::error::set all six Apple signing secrets, or none" && exit 1 ;;
+          esac
+      - name: Rust of rust-toolchain.toml, both chips, and the locked crates
+        run: |
+          set -euo pipefail
+          rustup toolchain install
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          cargo fetch --locked
+      - name: Compile for both chips
+        run: scripts/mac-dmg compile
+      - name: Seal ad hoc and make the disk image
+        if: steps.signing.outputs.signed != 'true'
+        run: scripts/mac-dmg bundle
+      - name: Sign, notarise and make the disk image
+        if: steps.signing.outputs.signed == 'true'
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: scripts/mac-dmg bundle
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package-macos
+          path: target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          if-no-files-found: error
+
+  linux:
+    needs: version
+    # The oldest runner there is: the packages ask for no newer glibc than its own.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Install the build packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev \
+            libayatana-appindicator3-dev
+      - name: Build the .deb and the .rpm
+        run: |
+          set -euo pipefail
+          rustup toolchain install
+          npm --prefix desktop/app ci --ignore-scripts
+          . scripts/neutral-paths.sh
+          neutral_paths x86_64-unknown-linux-gnu
+          npm --prefix desktop/app run tauri -- build --bundles deb,rpm -- --locked
+          python3 -I scripts/check-paths target/release/homeflight target/release/bundle/deb/*.deb
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package-linux
+          path: |
+            target/release/bundle/deb/*.deb
+            target/release/bundle/rpm/*.rpm
+          if-no-files-found: error
+
+  arch:
+    needs: [version, linux]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package-linux
+          path: linux
+      - name: Repackage the .deb for Arch
+        env:
+          IMAGE: "docker.io/library/archlinux@sha256:754e5935939a70ad97ee24578ecab61bd0d04575d9d6ad0a4063bda57c825d36"
+        run: |
+          set -euo pipefail
+          mkdir out && chmod 777 out
+          deb=$(find linux -name '*.deb' -print -quit)
+          docker run --rm -v "$PWD:/src:ro" -v "$PWD/out:/out" -e DEB="/src/$deb" "$IMAGE" \
+            sh -c 'useradd -m builder && su builder -c "/src/scripts/arch-package \"\$DEB\" /out"'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package-arch
+          path: out/*.pkg.tar.zst
+          if-no-files-found: error
+
+  gather:
+    needs: [version, windows, macos, linux, arch]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: package-*
+          path: downloaded
+      - name: Every package, its sum and the text of the draft
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+          MAC_SIGNED: ${{ needs.macos.outputs.signed }}
+          WINDOWS_SIGNED: ${{ needs.windows.outputs.signed }}
+        run: scripts/release-files downloaded release "$VERSION" "$MAC_SIGNED" "$WINDOWS_SIGNED"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: release
+          if-no-files-found: error
+
+  draft:
+    needs: [version, gather]
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      - name: The proof of where each file was built (GitHub keeps none for a private repository)
+        if: ${{ !github.event.repository.private }}
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: release/files/*
+      - name: Make the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          tags=$(gh api --paginate "repos/$GH_REPO/releases" --jq '.[].tag_name')
+          if grep -qxF -- "$GITHUB_REF_NAME" <<<"$tags"; then
+            echo "::error::there is already a release for this tag: delete it first"
+            exit 1
+          fi
+          # There was none, so what a failed upload leaves is ours to remove.
+          gh release create "$GITHUB_REF_NAME" release/files/* --draft --verify-tag \
+            --title "Homeflight $VERSION" --notes-file release/notes.md ||
+            { gh release delete "$GITHUB_REF_NAME" --yes || true; exit 1; }
