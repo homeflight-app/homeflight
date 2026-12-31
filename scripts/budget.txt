@@ -11,6 +11,6 @@ server/hf-relay 4939
 desktop/hf-cli 616
 desktop/hf-malloc 7
 tools/vectorgen 3707
-crates/hf-core 21221
+crates/hf-core 21223
 desktop/app 13042
 crates/hf-ffi 1127

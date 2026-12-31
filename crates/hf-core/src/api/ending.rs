@@ -199,7 +199,7 @@ impl Core {
     }
 
     /// One try; what does not arrive goes at a later look.
-    async fn tell_one(self, _claim: Claim, ending: Ending, what: String) {
+    async fn tell_one(self, claim: Claim, ending: Ending, what: String) {
         let Ok(links) = Wire::Service(self.inner.links.subscribe()).links().await else {
             return self.inner.waits.forget(&what);
         };
@@ -228,10 +228,15 @@ impl Core {
             relation: ending.relation,
         };
         let pipe = false;
-        if !replier.deliver(Answer { to, pipe, reply }).await {
-            if self.other_round(Some(&links)) {
-                self.inner.waits.forget(&what);
-            }
+        let went = replier.deliver(Answer { to, pipe, reply }).await;
+        // A removal ends the round. Nothing confirms a `revoked`, so one that went over a round that ended is
+        // said again too; the new round had its look while this try held the claim: another one, now.
+        if self.other_round(Some(&links)) {
+            self.inner.waits.forget(&what);
+            drop(claim);
+            return self.inner.queue.back.notify_one();
+        }
+        if !went {
             return;
         }
         let _changes = self.inner.changes.lock().await;
