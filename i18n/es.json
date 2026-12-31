@@ -557,5 +557,7 @@
   "firewall.open": "Abrir el cortafuegos",
   "home.first": "Añade tu primer dispositivo.",
   "home.first_pc": "Instala Homeflight en tu teléfono o en otro ordenador, y añádelo aquí.",
-  "home.first_files": "Añade el dispositivo al que quieres enviarlo."
+  "home.first_files": "Añade el dispositivo al que quieres enviarlo.",
+  "home.first_phone": "Instala Homeflight en tu ordenador o en otro teléfono, y añádelo aquí.",
+  "home.first_tablet": "Instala Homeflight en tu ordenador o en tu teléfono, y añádelo aquí."
 }

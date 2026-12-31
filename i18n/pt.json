@@ -557,5 +557,7 @@
   "firewall.open": "Abrir a firewall",
   "home.first": "Adicione o seu primeiro aparelho.",
   "home.first_pc": "Instale o Homeflight no telemóvel ou noutro computador e adicione-o aqui.",
-  "home.first_files": "Adicione o aparelho para onde quer enviar."
+  "home.first_files": "Adicione o aparelho para onde quer enviar.",
+  "home.first_phone": "Instale o Homeflight no computador ou noutro telemóvel e adicione-o aqui.",
+  "home.first_tablet": "Instale o Homeflight no computador ou no telemóvel e adicione-o aqui."
 }

@@ -557,5 +557,7 @@
   "firewall.open": "Abrir o cortalumes",
   "home.first": "Engade o teu primeiro dispositivo.",
   "home.first_pc": "Instala Homeflight no teu teléfono ou noutro ordenador, e engádeo aquí.",
-  "home.first_files": "Engade o dispositivo ao que o queres enviar."
+  "home.first_files": "Engade o dispositivo ao que o queres enviar.",
+  "home.first_phone": "Instala Homeflight no teu ordenador ou noutro teléfono, e engádeo aquí.",
+  "home.first_tablet": "Instala Homeflight no teu ordenador ou no teu teléfono, e engádeo aquí."
 }

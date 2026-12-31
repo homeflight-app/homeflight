@@ -557,5 +557,7 @@
   "firewall.open": "Apri il firewall",
   "home.first": "Aggiungi il tuo primo dispositivo.",
   "home.first_pc": "Installa Homeflight sul telefono o su un altro computer e aggiungilo qui.",
-  "home.first_files": "Aggiungi il dispositivo a cui vuoi inviarlo."
+  "home.first_files": "Aggiungi il dispositivo a cui vuoi inviarlo.",
+  "home.first_phone": "Installa Homeflight sul computer o su un altro telefono e aggiungilo qui.",
+  "home.first_tablet": "Installa Homeflight sul computer o sul telefono e aggiungilo qui."
 }

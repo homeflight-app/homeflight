@@ -557,5 +557,7 @@
   "firewall.open": "Ouvrir le pare-feu",
   "home.first": "Ajoutez votre premier appareil.",
   "home.first_pc": "Installez Homeflight sur votre téléphone ou un autre ordinateur, puis ajoutez-le ici.",
-  "home.first_files": "Ajoutez l’appareil auquel vous voulez l’envoyer."
+  "home.first_files": "Ajoutez l’appareil auquel vous voulez l’envoyer.",
+  "home.first_phone": "Installez Homeflight sur votre ordinateur ou un autre téléphone, puis ajoutez-le ici.",
+  "home.first_tablet": "Installez Homeflight sur votre ordinateur ou votre téléphone, puis ajoutez-le ici."
 }
