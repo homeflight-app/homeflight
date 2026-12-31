@@ -10,6 +10,7 @@ use common::{CHILD, Relay, Steps, device, join_by_code, paired_cores, pipe_only,
 use hf_core::api::RelayConfig;
 use hf_core::api::{Core, FileSource, PairingStep};
 use hf_transport_relay::ClientError;
+use tokio::time::Instant;
 #[cfg(not(feature = "iroh"))]
 use {
     hf_core::report::Report,
@@ -138,14 +139,24 @@ async fn a_third_send_waits_for_a_slot() {
     pair(&a, &mut relay.a_events, &c, &mut c_steps).await;
     a.start().await;
     c.start().await;
-    // `b` is not there: its two sends hold both turns.
+    // `b` is not there: its two sends hold both turns, each for the 10 s it is dialled. Counted from before the
+    // first: on a busy machine the third may be asked for when they are about to end.
+    let held = Instant::now() + Duration::from_secs(8);
     send(&relay, &a, "b", "one", 5).await;
     send(&relay, &a, "b", "two", 5).await;
     send(&relay, &a, "c", "three", 5).await;
-    let early = tokio::time::timeout(Duration::from_secs(4), c_steps.transfer()).await;
-    assert!(early.is_err(), "the third went out before a turn was free");
+    let early = tokio::time::timeout_at(held, c_steps.transfer()).await.ok();
+    let left = held.saturating_duration_since(Instant::now());
+    assert!(
+        early.is_none() || left.is_zero(),
+        "{left:?} before a turn was free"
+    );
     b.start().await;
-    assert_eq!(c_steps.transfer().await.names, ["three"]);
+    let third = match early {
+        Some(third) => third,
+        None => c_steps.transfer().await,
+    };
+    assert_eq!(third.names, ["three"]);
     all_confirmed(&relay, "a").await;
     a.stop().await;
     b.stop().await;

@@ -273,7 +273,7 @@ impl Core {
         }
         let mut spool = match Spool::open(&home(self), id) {
             Ok(spool) => spool,
-            Err(error) => return self.cannot_try(id, &error),
+            Err(error) => return self.cannot_try(id, &error).await,
         };
         let found = self.inner.store.load().and_then(|state| {
             let peer = self.peer_of(&state, &record.peer, id, &mut spool)?;
@@ -281,7 +281,7 @@ impl Core {
         });
         let (state, peer) = match found {
             Ok(found) => found,
-            Err(error) => return self.cannot_try(id, &error),
+            Err(error) => return self.cannot_try(id, &error).await,
         };
         // The relay's limit for today: until it resets, only the direct path is tried.
         let resting = match record.state {

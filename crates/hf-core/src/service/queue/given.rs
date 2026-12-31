@@ -390,5 +390,7 @@ impl Core {
 }
 
 #[cfg(test)]
+mod removed_tests;
+#[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests;

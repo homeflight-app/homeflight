@@ -183,7 +183,10 @@ impl Core {
 
     /// What `error`, before a try began, leaves of the send `id`. What the disk refuses now it may give at
     /// the next look: only a send whose files are gone, or whose device is, ends.
-    pub(super) fn cannot_try(&self, id: Id16, error: &Error) {
+    pub(super) async fn cannot_try(&self, id: Id16, error: &Error) {
+        // Whoever is removing its device ends it first, and has those who hold it let it go: given up here, it
+        // would be passed over there.
+        let _changes = self.inner.changes.lock().await;
         match error {
             Error::Io(e) if e.kind() == ErrorKind::NotFound => self.give_up(id),
             Error::Io(_) | Error::Json(_) => {
