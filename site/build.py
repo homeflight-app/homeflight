@@ -67,7 +67,6 @@ def drawing(name, values):
 def values_of(page, lang, languages, links):
     text, root = languages[lang], root_of(lang)
     values = words_of(lang, text, links)
-    is_open = parts.shops_open(links)
     values |= {f"page.{key}": values.get(f"{page}.{key}", "") for key in ("title", "h1", "lead")}
     values |= {f"current.{name}": ' aria-current="page"' if name == page else "" for name in PAGES}
     shots = {f"shot.{number}": parts.shot(lang, number, text[f"home.step{number}_shot"]) for number in (1, 2, 3)}
@@ -92,7 +91,6 @@ def values_of(page, lang, languages, links):
     if page == "missing":
         values["block.lost"] = drawing("lost", values)
     return values | {
-        "block.not_yet": "" if is_open else parts.notice(text["phones.not_yet"]),
         "block.windows_unsigned": "" if links["windows_signed"] else parts.unsigned(text, "windows"),
         "block.mac_opening": parts.paragraphs([text["download.mac_signed"]]) if links["mac_signed"] else parts.unsigned(text, "mac"),
         "block.sections": parts.article_sections(page, text, links, root),
