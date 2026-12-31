@@ -123,6 +123,8 @@ header details ul { position: absolute; right: -0.5rem; z-index: 2; list-style: 
 .stores a { max-width: 100%; }
 .stores img { width: auto; height: 2.67rem; max-width: 100%; object-fit: contain; }
 .stores span { flex: 1 0 100%; }
+/* Side by side also at 360 px. */
+@media (max-width: 23.5em) { .stores { gap: 0.5rem; } .stores img { height: 2.4rem; } }
 .band .stores, footer .stores { justify-content: center; }
 .hero .stores { justify-content: flex-start; }
 footer .stores { display: none; margin-top: 1.5rem; }
@@ -235,6 +237,7 @@ footer .tongues { margin-top: 0.75rem; }
 .others details { border-top: 1px solid var(--line); }
 .others summary { display: flex !important; justify-content: space-between; }
 .others section { padding-bottom: 1.5rem; }
+.others .lines { margin-top: 0.75rem; }
 .ways { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.6rem; margin-top: 1.5rem; }
 .ways .button { margin: 0; }
 .ways a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; }
@@ -361,7 +364,7 @@ footer .tongues { margin-top: 0.75rem; }
     <h3 id="part-2-5">What is the relay?</h3>
     <p>It is a server of ours. If two devices cannot connect directly, what you send passes through it, already encrypted. The relay cannot open it and keeps no copy. It allows about 200 MB a day for each receiving device.</p>
     <h3 id="part-2-6">I have reached today’s limit</h3>
-    <p>The limit only applies to what passes through the relay. Try connecting them to the same Wi-Fi network. If that is not possible, the rest continues the next day, in parts if it is very large. Anything that has not arrived within seven days expires.</p>
+    <p>The limit only applies to what passes through the relay. Try connecting to the same Wi-Fi network as the other device. If that is not possible, the rest continues the next day, in parts if it is very large. Anything that has not arrived within seven days expires.</p>
     <h3 id="part-2-7">Do photos and videos arrive as they are?</h3>
     <p>They always keep their resolution. iPhone photos are sent to Windows as JPEG so that they can be opened; a very large one may go in its original format.</p>
     <p>Windows 10 does not play the iPhone’s HEVC videos. Use a compatible player or, for future videos, choose Settings, Camera, Formats, “Most Compatible” on the iPhone.</p>

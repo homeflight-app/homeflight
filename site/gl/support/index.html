@@ -123,6 +123,8 @@ header details ul { position: absolute; right: -0.5rem; z-index: 2; list-style: 
 .stores a { max-width: 100%; }
 .stores img { width: auto; height: 2.67rem; max-width: 100%; object-fit: contain; }
 .stores span { flex: 1 0 100%; }
+/* Side by side also at 360 px. */
+@media (max-width: 23.5em) { .stores { gap: 0.5rem; } .stores img { height: 2.4rem; } }
 .band .stores, footer .stores { justify-content: center; }
 .hero .stores { justify-content: flex-start; }
 footer .stores { display: none; margin-top: 1.5rem; }
@@ -235,6 +237,7 @@ footer .tongues { margin-top: 0.75rem; }
 .others details { border-top: 1px solid var(--line); }
 .others summary { display: flex !important; justify-content: space-between; }
 .others section { padding-bottom: 1.5rem; }
+.others .lines { margin-top: 0.75rem; }
 .ways { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.6rem; margin-top: 1.5rem; }
 .ways .button { margin: 0; }
 .ways a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; }
@@ -361,7 +364,7 @@ footer .tongues { margin-top: 0.75rem; }
     <h3 id="part-2-5">Que é o relé?</h3>
     <p>É un servidor noso. Se dous aparellos non poden conectarse directamente, o envío pasa por el, xa cifrado. O relé non pode abrilo nin garda copia. Admite uns 200 MB ao día por cada aparello que recibe.</p>
     <h3 id="part-2-6">Cheguei ao límite de hoxe</h3>
-    <p>O límite só se aplica aos envíos que pasan polo relé. Proba a conectalos á mesma wifi. Se non é posible, o resto continúa ao día seguinte, por partes se é moi grande. O que non chega en sete días caduca.</p>
+    <p>O límite só se aplica aos envíos que pasan polo relé. Proba a conectarte á mesma wifi ca o outro aparello. Se non é posible, o resto continúa ao día seguinte, por partes se é moi grande. O que non chega en sete días caduca.</p>
     <h3 id="part-2-7">As fotos e os vídeos chegan tal como están?</h3>
     <p>Conservan sempre a súa resolución. As fotos do iPhone envíanse a Windows en JPEG para que se poidan abrir; unha moi grande pode ir no seu formato orixinal.</p>
     <p>Windows 10 non reproduce os vídeos HEVC do iPhone. Usa un reprodutor compatible ou, para os próximos vídeos, escolle no iPhone (en castelán) Ajustes, Cámara, Formatos, «El más compatible».</p>

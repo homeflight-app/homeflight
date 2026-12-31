@@ -105,6 +105,8 @@ header details ul { position: absolute; right: -0.5rem; z-index: 2; list-style: 
 .stores a { max-width: 100%; }
 .stores img { width: auto; height: 2.67rem; max-width: 100%; object-fit: contain; }
 .stores span { flex: 1 0 100%; }
+/* Side by side also at 360 px. */
+@media (max-width: 23.5em) { .stores { gap: 0.5rem; } .stores img { height: 2.4rem; } }
 .band .stores, footer .stores { justify-content: center; }
 .hero .stores { justify-content: flex-start; }
 footer .stores { display: none; margin-top: 1.5rem; }
@@ -217,6 +219,7 @@ footer .tongues { margin-top: 0.75rem; }
 .others details { border-top: 1px solid var(--line); }
 .others summary { display: flex !important; justify-content: space-between; }
 .others section { padding-bottom: 1.5rem; }
+.others .lines { margin-top: 0.75rem; }
 .ways { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.6rem; margin-top: 1.5rem; }
 .ways .button { margin: 0; }
 .ways a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; }

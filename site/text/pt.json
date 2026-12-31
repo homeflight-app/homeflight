@@ -110,7 +110,7 @@
       {"title": "Um envio aparece como «À espera»", "text": ["O outro aparelho está desligado ou sem ligação. Ligue-o e abra lá o Homeflight. O envio espera até sete dias; depois expira e é preciso repeti-lo.", "Entretanto, fica guardado no aparelho que o envia ou noutro computador seu que esteja ligado. Não o desligue até o envio chegar. Pode ter de tocar numa notificação no telemóvel para terminar."]},
       {"title": "Porque tenho de tocar numa notificação?", "text": ["Num iPhone, uma aplicação fechada só pode receber envios pequenos, como algumas fotos. Se o envio for maior, por exemplo um vídeo, toque na notificação para receber o resto."]},
       {"title": "O que é o relé?", "text": ["É um servidor nosso. Se dois aparelhos não conseguirem ligar-se diretamente, o envio passa por ele, já cifrado. O relé não o pode abrir nem guarda cópia. Aceita cerca de 200 MB por dia para cada aparelho que recebe."]},
-      {"title": "Atingi o limite de hoje", "text": ["O limite só se aplica aos envios que passam pelo relé. Experimente ligá-los à mesma rede Wi‑Fi. Se não for possível, o resto continua no dia seguinte, por partes se for muito grande. O que não chegar em sete dias expira."]},
+      {"title": "Atingi o limite de hoje", "text": ["O limite só se aplica aos envios que passam pelo relé. Experimente ligar-se à mesma rede Wi‑Fi do outro aparelho. Se não for possível, o resto continua no dia seguinte, por partes se for muito grande. O que não chegar em sete dias expira."]},
       {"title": "As fotos e os vídeos chegam tal como estão?", "text": ["Mantêm sempre a resolução. As fotos do iPhone são enviadas para o Windows em JPEG, para que se possam abrir; uma foto muito grande pode ir no formato original.", "O Windows 10 não reproduz os vídeos HEVC do iPhone. Use um leitor compatível ou, para os próximos vídeos, escolha no iPhone Definições, Câmara, Formatos, «Mais compatível»."]}
     ] },
     { "heading": "Outras perguntas", "items": [
@@ -138,7 +138,7 @@
   "privacy.lead": "Data: REPLACE_DATE. Responsável pelo tratamento: REPLACE_SELLER_ADDRESS_EMAIL.",
   "privacy.sections": [
     { "heading": "Resumo", "items": [
-      {"text": ["O Homeflight leva fotos, ficheiros, ligações e textos de um aparelho para outro. Não há conta: não lhe pedimos nome, e‑mail nem número de telefone. Não conseguimos abrir o que envia. Não há anúncios nem seguimento, e não vendemos dados.", "Para entregar os seus envios, tratamos alguns dados técnicos, que se indicam a seguir."]}
+      {"text": ["O Homeflight leva fotos, ficheiros, ligações e textos de um aparelho para outro. Não há conta: não lhe pedimos nome, e‑mail nem número de telefone. Não conseguimos abrir o que envia. Não há anúncios nem rastreio, e não vendemos dados.", "Para entregar os seus envios, tratamos alguns dados técnicos, que se indicam a seguir."]}
     ] },
     { "heading": "O que vê o nosso servidor, o relé", "items": [
       {"text": ["O relé ajuda os seus aparelhos a encontrarem-se e, se não houver caminho direto, leva os envios já cifrados. Não guarda cópia deles. Localização: REPLACE_HOST_AND_COUNTRY."]},
