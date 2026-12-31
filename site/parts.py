@@ -149,16 +149,28 @@ def shops_open(links):
     return bool(links["app_store"] or links["play"])
 
 
-def shops(links, app_store, play, more=""):
-    """The links to the shops; one that is not open yet has an empty link and is left out."""
-    names = {"app_store": app_store, "play": play}
-    return " ".join(f'<a href="{html.escape(links[key])}"{more}>{name}</a>' for key, name in names.items() if links[key])
+def shops(links, lang, more=""):
+    """The badges of Apple and Google with their links; a shop that is not open yet has an empty link and is left out."""
+    badges = {"app_store": ("app-store.svg", "App Store"), "play": ("google-play.png", "Google Play")}
+    found = []
+    for key, (file, name) in badges.items():
+        if links[key]:
+            width, height = badge_size(ROOT / "img" / lang / file)
+            image = f'<img src="/img/{lang}/{file}" alt="{name}" width="{round(48 * width / height)}" height="48">'
+            found.append(f'<a href="{html.escape(links[key])}"{more}>{image}</a>')
+    return " ".join(found)
 
 
-def home_shops(text, links):
+def badge_size(path):
+    if path.suffix == ".svg":
+        return [float(size) for size in re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', path.read_text(encoding="utf-8")).groups()]
+    return struct.unpack(">II", path.read_bytes()[16:24])
+
+
+def home_shops(text, links, lang):
     if not shops_open(links):
         return ""
-    return f'<p class="stores"><span>{html.escape(text["home.phones"])}</span> {shops(links, "App Store", "Google Play")}</p>'
+    return f'<p class="stores"><span>{html.escape(text["home.phones"])}</span> {shops(links, lang)}</p>'
 
 
 def phones(text, links, lang):
@@ -166,9 +178,7 @@ def phones(text, links, lang):
     cost = price(text, links, lang)
     if not shops_open(links):
         return paragraphs([text["phones.not_yet"], cost])
-    small = '<span class="small">{}</span>'
-    found = shops(links, "App Store " + small.format("iPhone, iPad"), "Google Play " + small.format("Android"))
-    return f'{paragraphs([cost])}\n    <p class="pair-of">{found}</p>'
+    return f'{paragraphs([cost])}\n    <p class="stores">{shops(links, lang)}</p>'
 
 
 def price(text, links, lang):
@@ -220,8 +230,8 @@ def invite_button(text, lang):
     return f'<p><a class="button" href="{root_of(lang)}download/"{NEW_TAB}>{html.escape(text["home.button"])}</a></p>'
 
 
-def invite_text(text, links):
-    found = shops(links, "App Store", "Google Play", NEW_TAB)
+def invite_text(text, links, lang):
+    found = shops(links, lang, NEW_TAB)
     lines = [text["invite.computer"], text["invite.phone" if found else "invite.phone_later"], text["invite.valid"]]
     parts = [f"<p>{html.escape(line)}</p>" for line in lines]
     if found:
@@ -233,7 +243,7 @@ def other_tongues(current, languages, links):
     return "\n".join(
         f'    <details>\n      <summary lang="{lang}">{html.escape(text["language"])}</summary>\n      <section lang="{lang}">\n'
         f'        <h2>{html.escape(text["invite.title"])}</h2>\n        <p>{html.escape(text["invite.what"])}</p>\n'
-        f"        {invite_button(text, lang)}\n      {invite_text(text, links)}\n      </section>\n    </details>"
+        f"        {invite_button(text, lang)}\n      {invite_text(text, links, lang)}\n      </section>\n    </details>"
         for lang, text in languages.items()
         if lang != current
     )

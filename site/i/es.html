@@ -95,15 +95,14 @@ header details ul { position: absolute; right: -0.5rem; z-index: 2; list-style: 
 .hero .button { margin-top: 1rem; }
 .hero .facts { max-width: 24rem; font-size: 0.95rem; margin-top: 1.1rem; }
 .touch { display: none; }
-.stores { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; }
-.stores a { display: inline-flex; align-items: center; min-height: 44px; }
+.stores { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.stores a, .stores img { display: block; }
+.stores span { flex: 1 0 100%; }
 /* On a phone or a tablet its own shops are the buttons, and the computer is a line below. */
 @media (hover: none) and (pointer: coarse) {
   .hero .touch { display: block; margin-top: 1.25rem; }
   .hero .get:has(+ .stores), .hero .stores span { display: none; }
-  .hero .stores { gap: 0.75rem; margin-top: 1.75rem; }
-  .hero .stores a { flex: 1 1 8.5rem; max-width: 14rem; min-height: 52px; justify-content: center; padding: 0.5rem 1rem; border-radius: 1.75rem;
-    background: #ffffff; color: #1f47c8; font-weight: 600; text-decoration: none; }
+  .hero .stores { margin-top: 1.75rem; }
 }
 .flight, .lost { display: block; width: 100%; max-width: 31rem; height: auto; margin: 2rem auto 0; }
 @media (min-width: 64em) {
@@ -170,7 +169,6 @@ th { text-align: left; color: var(--ink); }
 th, td { vertical-align: top; padding: 0.7rem 0; border-top: 1px solid var(--line); width: 50%; }
 th:first-child, td:first-child { padding-right: 1.25rem; }
 tr:first-child th { border: 0; }
-.pair-of { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
 section h3:not(:first-child) { margin-top: 1.75rem; }
 h3 + p { margin-top: 0.4rem; }
 code { font-family: ui-monospace, monospace; font-size: 0.85em; overflow-wrap: anywhere; color: var(--ink); }
@@ -274,7 +272,7 @@ footer .tongues { margin-top: 0.75rem; }
     <div class="wrap">
       <p>En el ordenador: instala Homeflight, ábrelo y elige «Me han invitado». Copia la dirección de esta página y pégala ahí.</p>
       <p>En el teléfono: instala Homeflight, vuelve y toca otra vez el enlace.</p>
-      <p class="stores"><a href="REPLACE_LINK_APP_STORE" target="_blank" rel="noopener noreferrer">App Store</a> <a href="REPLACE_LINK_GOOGLE_PLAY" target="_blank" rel="noopener noreferrer">Google Play</a></p>
+      <p class="stores"><a href="REPLACE_LINK_APP_STORE" target="_blank" rel="noopener noreferrer"><img src="/img/es/app-store.svg" alt="App Store" width="144" height="48"></a> <a href="REPLACE_LINK_GOOGLE_PLAY" target="_blank" rel="noopener noreferrer"><img src="/img/es/google-play.png" alt="Google Play" width="162" height="48"></a></p>
       <p>La invitación sirve una vez y caduca a las 24 horas.</p>
     </div>
   </section>
@@ -287,7 +285,7 @@ footer .tongues { margin-top: 0.75rem; }
         <p><a class="button" href="/download/" target="_blank" rel="noopener noreferrer">Download for your computer</a></p>
       <p>On a computer: install Homeflight, open it and choose “I have been invited”. Copy the address of this page and paste it there.</p>
       <p>On a phone: install Homeflight, come back and tap the link again.</p>
-      <p class="stores"><a href="REPLACE_LINK_APP_STORE" target="_blank" rel="noopener noreferrer">App Store</a> <a href="REPLACE_LINK_GOOGLE_PLAY" target="_blank" rel="noopener noreferrer">Google Play</a></p>
+      <p class="stores"><a href="REPLACE_LINK_APP_STORE" target="_blank" rel="noopener noreferrer"><img src="/img/en/app-store.svg" alt="App Store" width="144" height="48"></a> <a href="REPLACE_LINK_GOOGLE_PLAY" target="_blank" rel="noopener noreferrer"><img src="/img/en/google-play.png" alt="Google Play" width="161" height="48"></a></p>
       <p>The invitation works for one device and expires after 24 hours.</p>
       </section>
     </details>
@@ -299,7 +297,7 @@ footer .tongues { margin-top: 0.75rem; }
         <p><a class="button" href="/gl/download/" target="_blank" rel="noopener noreferrer">Descargar para o ordenador</a></p>
       <p>No ordenador: instala Homeflight, ábreo e escolle «Convidáronme». Copia o enderezo desta páxina e pégao aí.</p>
       <p>No teléfono: instala Homeflight, volve e toca outra vez a ligazón.</p>
-      <p class="stores"><a href="REPLACE_LINK_APP_STORE" target="_blank" rel="noopener noreferrer">App Store</a> <a href="REPLACE_LINK_GOOGLE_PLAY" target="_blank" rel="noopener noreferrer">Google Play</a></p>
+      <p class="stores"><a href="REPLACE_LINK_APP_STORE" target="_blank" rel="noopener noreferrer"><img src="/img/gl/app-store.svg" alt="App Store" width="144" height="48"></a> <a href="REPLACE_LINK_GOOGLE_PLAY" target="_blank" rel="noopener noreferrer"><img src="/img/gl/google-play.png" alt="Google Play" width="161" height="48"></a></p>
       <p>O convite serve unha vez e caduca ás 24 horas.</p>
       </section>
     </details>
@@ -311,7 +309,7 @@ footer .tongues { margin-top: 0.75rem; }
         <p><a class="button" href="/fr/download/" target="_blank" rel="noopener noreferrer">Télécharger pour ordinateur</a></p>
       <p>Sur un ordinateur : installez Homeflight, ouvrez-le et choisissez « J’ai reçu une invitation ». Copiez l’adresse de cette page et collez-la à cet endroit.</p>
       <p>Sur un téléphone : installez Homeflight, revenez et touchez à nouveau le lien.</p>
-      <p class="stores"><a href="REPLACE_LINK_APP_STORE" target="_blank" rel="noopener noreferrer">App Store</a> <a href="REPLACE_LINK_GOOGLE_PLAY" target="_blank" rel="noopener noreferrer">Google Play</a></p>
+      <p class="stores"><a href="REPLACE_LINK_APP_STORE" target="_blank" rel="noopener noreferrer"><img src="/img/fr/app-store.svg" alt="App Store" width="152" height="48"></a> <a href="REPLACE_LINK_GOOGLE_PLAY" target="_blank" rel="noopener noreferrer"><img src="/img/fr/google-play.png" alt="Google Play" width="162" height="48"></a></p>
       <p>L’invitation sert une fois et expire au bout de 24 heures.</p>
       </section>
     </details>
@@ -323,7 +321,7 @@ footer .tongues { margin-top: 0.75rem; }
         <p><a class="button" href="/de/download/" target="_blank" rel="noopener noreferrer">Für den Computer herunterladen</a></p>
       <p>Auf dem Computer: Installieren und öffnen Sie Homeflight und wählen Sie „Ich wurde eingeladen“. Kopieren Sie die Adresse dieser Seite und fügen Sie sie dort ein.</p>
       <p>Auf dem Handy: Installieren Sie Homeflight, kommen Sie zurück und tippen Sie noch einmal auf den Link.</p>
-      <p class="stores"><a href="REPLACE_LINK_APP_STORE" target="_blank" rel="noopener noreferrer">App Store</a> <a href="REPLACE_LINK_GOOGLE_PLAY" target="_blank" rel="noopener noreferrer">Google Play</a></p>
+      <p class="stores"><a href="REPLACE_LINK_APP_STORE" target="_blank" rel="noopener noreferrer"><img src="/img/de/app-store.svg" alt="App Store" width="144" height="48"></a> <a href="REPLACE_LINK_GOOGLE_PLAY" target="_blank" rel="noopener noreferrer"><img src="/img/de/google-play.png" alt="Google Play" width="162" height="48"></a></p>
       <p>Die Einladung gilt einmal und läuft nach 24 Stunden ab.</p>
       </section>
     </details>
@@ -335,7 +333,7 @@ footer .tongues { margin-top: 0.75rem; }
         <p><a class="button" href="/pt/download/" target="_blank" rel="noopener noreferrer">Transferir para o computador</a></p>
       <p>No computador: instale o Homeflight, abra-o e escolha «Convidaram-me». Copie o endereço desta página e cole-o lá.</p>
       <p>No telemóvel: instale o Homeflight, volte e toque outra vez na ligação.</p>
-      <p class="stores"><a href="REPLACE_LINK_APP_STORE" target="_blank" rel="noopener noreferrer">App Store</a> <a href="REPLACE_LINK_GOOGLE_PLAY" target="_blank" rel="noopener noreferrer">Google Play</a></p>
+      <p class="stores"><a href="REPLACE_LINK_APP_STORE" target="_blank" rel="noopener noreferrer"><img src="/img/pt/app-store.svg" alt="App Store" width="144" height="48"></a> <a href="REPLACE_LINK_GOOGLE_PLAY" target="_blank" rel="noopener noreferrer"><img src="/img/pt/google-play.png" alt="Google Play" width="162" height="48"></a></p>
       <p>O convite serve uma vez e expira ao fim de 24 horas.</p>
       </section>
     </details>
@@ -347,7 +345,7 @@ footer .tongues { margin-top: 0.75rem; }
         <p><a class="button" href="/it/download/" target="_blank" rel="noopener noreferrer">Scarica per il computer</a></p>
       <p>Sul computer: installa Homeflight, aprilo e scegli «Mi hanno invitato». Copia l’indirizzo di questa pagina e incollalo lì.</p>
       <p>Sul telefono: installa Homeflight, torna qui e tocca di nuovo il link.</p>
-      <p class="stores"><a href="REPLACE_LINK_APP_STORE" target="_blank" rel="noopener noreferrer">App Store</a> <a href="REPLACE_LINK_GOOGLE_PLAY" target="_blank" rel="noopener noreferrer">Google Play</a></p>
+      <p class="stores"><a href="REPLACE_LINK_APP_STORE" target="_blank" rel="noopener noreferrer"><img src="/img/it/app-store.svg" alt="App Store" width="144" height="48"></a> <a href="REPLACE_LINK_GOOGLE_PLAY" target="_blank" rel="noopener noreferrer"><img src="/img/it/google-play.png" alt="Google Play" width="162" height="48"></a></p>
       <p>L’invito vale una volta e scade dopo 24 ore.</p>
       </section>
     </details>

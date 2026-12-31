@@ -85,7 +85,7 @@ def values_of(page, lang, languages, links):
             "block.detour": drawing("detour", values),
             "block.pair": "" if shots["shot.1"] else drawn,
             "class.shots": ' class="shots"' if shots["shot.1"] else "",
-            "block.home_shops": parts.home_shops(text, links),
+            "block.home_shops": parts.home_shops(text, links, lang),
             "block.examples": parts.examples(text["home.examples"]),
         }
     if page == "missing":
@@ -108,7 +108,7 @@ def invitation(lang, languages, links):
     values |= {
         "block.head": "\n".join(['<meta name="robots" content="noindex">', *about]),
         "block.invite_button": parts.invite_button(text, lang),
-        "block.invite_text": parts.invite_text(text, links),
+        "block.invite_text": parts.invite_text(text, links, lang),
         "block.other_tongues": parts.other_tongues(lang, languages, links),
     }
     return Template(source("invitation.html")).substitute(values) + "\n"
