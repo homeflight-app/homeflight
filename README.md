@@ -7,7 +7,7 @@ sends it and only the device that receives it can open it; the server that helps
 This repository has the engine, the desktop app, the command line, the servers and the specification of the protocol.
 The iPhone and Android apps use this same engine; their own code is not here.
 
-**State:** version 0.1.1, young (`CHANGELOG.md`). Nobody outside the project has audited it.
+**State:** version 0.1.2, young (`CHANGELOG.md`). Nobody outside the project has audited it.
 
 ## Downloads
 

@@ -240,7 +240,7 @@ export const fake: FakeApi = {
     directBytes: 0,
     relayBytes: 0,
     relayConnected: deviceInfo.relayUrl !== null,
-    version: '0.1.1',
+    version: '0.1.2',
   }),
   pairStart: async (start: PairStart) => {
     const id = `p${++pairingSeq}`;

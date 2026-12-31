@@ -1,7 +1,7 @@
 # Repackages the .deb for Arch and what comes from it (Manjaro, EndeavourOS): the same program and files.
 # Put the .deb of the release beside this file and run `makepkg`. For another .deb, first its hash (`updpkgsums`).
 pkgname=homeflight-bin
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc='Send and receive files between your devices'
 arch=(x86_64)
