@@ -114,7 +114,6 @@
     ] },
     { "heading": "Outras perguntas", "items": [
       {"title": "O Windows ou o macOS mostra um aviso ao abrir o Homeflight", "text": ["Na página [Transferir](download), por baixo do botão do seu sistema, explica-se como continuar."]},
-      {"title": "É preciso pagar em cada aparelho?", "text": ["No computador, o Homeflight é grátis. Num telemóvel ou num tablet é preciso comprar a aplicação, mesmo que o aparelho seja de outra pessoa. Paga-se uma vez."]},
       {"title": "Perdi um aparelho", "text": ["Remova-o do Homeflight em cada um dos seus outros aparelhos. Deixarão de lhe enviar ficheiros e de os receber dele. O que já tinha recebido continua nesse aparelho."]},
       {"title": "Guardam uma cópia do que envio?", "text": ["Não. Se apagar um ficheiro dos dois aparelhos, não o podemos recuperar."]}
     ] }

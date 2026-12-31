@@ -114,7 +114,6 @@
     ] },
     { "heading": "Weitere Fragen", "items": [
       {"title": "Windows oder macOS zeigt beim Öffnen von Homeflight eine Meldung", "text": ["Auf der Seite [Herunterladen](download) steht unter der Schaltfläche für Ihr System, wie Sie fortfahren."]},
-      {"title": "Muss man auf jedem Gerät bezahlen?", "text": ["Auf dem Computer ist Homeflight kostenlos. Auf einem Handy oder Tablet muss die App gekauft werden, auch wenn das Gerät jemand anderem gehört. Sie wird einmal bezahlt."]},
       {"title": "Ich habe ein Gerät verloren", "text": ["Entfernen Sie es in Homeflight auf jedem Ihrer anderen Geräte. Diese senden ihm dann keine Dateien mehr und empfangen keine mehr von ihm. Was es bereits empfangen hatte, bleibt auf dem Gerät."]},
       {"title": "Behalten Sie eine Kopie von dem, was ich sende?", "text": ["Nein. Wenn Sie eine Datei auf beiden Geräten löschen, können wir sie nicht wiederherstellen."]}
     ] }

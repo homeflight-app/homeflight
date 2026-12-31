@@ -114,7 +114,6 @@
     ] },
     { "heading": "Outras preguntas", "items": [
       {"title": "Windows ou macOS amosa un aviso ao abrir Homeflight", "text": ["Na páxina [Descargar](download), debaixo do botón do teu sistema, explícase como continuar."]},
-      {"title": "Hai que pagar en cada aparello?", "text": ["No ordenador, Homeflight é de balde. Nun teléfono ou nunha tableta hai que mercar a aplicación, tamén se é doutra persoa. Págase unha vez."]},
       {"title": "Perdín un aparello", "text": ["Quítao de Homeflight en cada un dos teus outros aparellos. Deixarán de enviarlle ficheiros e de recibilos del. O que xa recibira segue nese aparello."]},
       {"title": "Gardades unha copia do que envío?", "text": ["Non. Se borras un ficheiro dos dous aparellos, non podemos recuperalo."]}
     ] }

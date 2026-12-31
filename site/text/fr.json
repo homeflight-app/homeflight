@@ -114,7 +114,6 @@
     ] },
     { "heading": "Autres questions", "items": [
       {"title": "Windows ou macOS affiche un message à l’ouverture de Homeflight", "text": ["La page [Télécharger](download) explique comment continuer, sous le bouton de votre système."]},
-      {"title": "Faut-il payer sur chaque appareil ?", "text": ["Sur un ordinateur, Homeflight est gratuit. Sur un téléphone ou une tablette, il faut acheter l’application, même si l’appareil est à quelqu’un d’autre. Elle se paie une fois."]},
       {"title": "J’ai perdu un appareil", "text": ["Retirez-le de Homeflight sur chacun de vos autres appareils. Ils ne lui enverront plus de fichiers et n’en recevront plus de lui. Ce qu’il avait déjà reçu reste sur cet appareil."]},
       {"title": "Gardez-vous une copie de ce que j’envoie ?", "text": ["Non. Si vous supprimez un fichier des deux appareils, nous ne pouvons pas le récupérer."]}
     ] }

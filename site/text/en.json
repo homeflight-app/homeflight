@@ -114,7 +114,6 @@
     ] },
     { "heading": "Other questions", "items": [
       {"title": "Windows or macOS shows a message when I open Homeflight", "text": ["The [Download](download) page explains how to continue, below the button for your system."]},
-      {"title": "Do I have to pay on each device?", "text": ["Homeflight is free on computers. On a phone or a tablet the app has to be bought, also when the device is somebody else’s. It is paid for once."]},
       {"title": "I have lost a device", "text": ["Remove it from Homeflight on each of your other devices. They will stop sending files to it and receiving files from it. What it had already received stays on that device."]},
       {"title": "Do you keep a copy of what I send?", "text": ["No. If you delete a file from both devices, we cannot recover it."]}
     ] }
