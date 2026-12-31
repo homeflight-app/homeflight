@@ -145,7 +145,15 @@ async fn a_round_the_receiver_answered_serves_no_other_send() {
     pair.push.wake().await;
     until(&pair.pc, &first, |s| *s == OPENS).await;
     pair.phone.start().await;
-    until(&pair.pc, &first, delivered).await;
+    // Nothing tells the sender that the phone is back so soon after its greeting: its queue looks within
+    // 30 s. An object that stops on its way is given up by the receiver after 30 s more, and goes again.
+    let arrived = async {
+        while !delivered(&state_of(&pair.pc, &first)) {
+            tokio::time::sleep(Duration::from_millis(50)).await;
+        }
+    };
+    let arrived = tokio::time::timeout(Duration::from_mins(3), arrived).await;
+    assert!(arrived.is_ok(), "stays {:?}", state_of(&pair.pc, &first));
     pair.phone.stop().await;
     tokio::time::sleep(Duration::from_secs(1)).await;
     // The watch on the phone may have rung the sender meanwhile.
