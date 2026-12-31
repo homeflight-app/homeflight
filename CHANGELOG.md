@@ -5,6 +5,7 @@
 - What you send starts at once when the two devices cannot connect directly: it no longer waits up to ten seconds first.
 - With nothing paired yet, the app opens on its usual Home and says how to add the first device.
 - Removing a person cancels what was waiting for them, also on the computer that held it for later.
+- Pairing again with a person takes effect at once on both sides.
 
 ## 0.1.1
 

@@ -24,6 +24,9 @@ impl Core {
         self.lan_changed();
         self.tell_folders(None).await;
         self.greet(true).await;
+        // What was said with a pair that waits may have reached a round of theirs opened before they kept
+        // the pair, which drops it; whichever side opens its round last says it again to one that takes it.
+        self.inner.waits.forget("pair ");
         self.tell_cards(None).await;
         self.tell_ended().await;
         // At each start of a round, which a new pairing is too.

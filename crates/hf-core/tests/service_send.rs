@@ -337,6 +337,16 @@ async fn a_direct_send_counts_as_direct_bytes() {
     let (a, b, relay) = paired_cores().await;
     a.start().await;
     b.start().await;
+    // A send takes the pipe when the direct path is not open in 2 s, as on a busy machine: small ones first,
+    // until one goes by it.
+    for n in 0.. {
+        assert!(n < 60, "no direct path: {:?}", a.diagnostics());
+        send(&relay, &a, "b", &format!("small-{n}"), 1).await;
+        all_confirmed(&relay, "a").await;
+        if a.diagnostics().direct_bytes > 0 {
+            break;
+        }
+    }
     send(&relay, &a, "b", "from-a", BIG).await;
     all_confirmed(&relay, "a").await;
     for core in [&a, &b] {

@@ -33,10 +33,11 @@ impl Waits {
         true
     }
 
-    /// Has `what` tried at the next look: the last try did not count.
+    /// Has `what`, or every thing of the kind `what` names alone, tried at the next look: the last try did
+    /// not count.
     pub(crate) fn forget(&self, what: &str) {
         let mut all = self.0.lock().unwrap_or_else(PoisonError::into_inner);
-        all.remove(what);
+        all.retain(|known, _| !known.starts_with(what));
     }
 
     pub(crate) fn clear(&self) {
@@ -75,5 +76,20 @@ mod tests {
         assert!(waits.take("a", false, 1_000_000 + 11_070));
         waits.clear();
         assert!(waits.take("a", false, 1_000_000 + 11_070));
+    }
+
+    #[test]
+    fn a_kind_is_forgotten_whole_and_the_others_wait_on() {
+        let waits = Waits::default();
+        for what in ["pair 01", "pair 02", "revoked 01"] {
+            assert!(waits.take(what, false, 1_000_000));
+        }
+        waits.forget("pair ");
+        assert!(waits.take("pair 01", false, 1_000_001));
+        assert!(waits.take("pair 02", false, 1_000_001));
+        assert!(!waits.take("revoked 01", false, 1_000_001));
+        waits.forget("pair 01");
+        assert!(waits.take("pair 01", false, 1_000_002));
+        assert!(!waits.take("pair 02", false, 1_000_002));
     }
 }
