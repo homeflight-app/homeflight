@@ -134,23 +134,22 @@ async fn a_send_and_a_receive_share_one_live_connection() {
 #[tokio::test(flavor = "multi_thread")]
 async fn a_third_send_waits_for_a_slot() {
     let (a, b, mut relay) = paired_cores().await;
-    let url = relay.server.url.clone();
-    let (c, mut c_steps) = device(&relay.homes.path().join("c"), "c", &url).await;
+    let (c, mut c_steps) = device(&relay.homes.path().join("c"), "c", &relay.server.url).await;
+    // It would refuse to hold what goes to `b`, unknown to it, and `a` would let its turn go sooner.
+    let mut settings = c.settings();
+    settings.guardian = false;
+    c.set_settings(settings).await.unwrap();
     pair(&a, &mut relay.a_events, &c, &mut c_steps).await;
     a.start().await;
     c.start().await;
-    // `b` is not there: its two sends hold both turns, each for the 10 s it is dialled. Counted from before the
-    // first: on a busy machine the third may be asked for when they are about to end.
+    // `b` is not there: its two sends hold both turns for the 10 s it is dialled, counted from before the first.
     let held = Instant::now() + Duration::from_secs(8);
     send(&relay, &a, "b", "one", 5).await;
     send(&relay, &a, "b", "two", 5).await;
     send(&relay, &a, "c", "three", 5).await;
     let early = tokio::time::timeout_at(held, c_steps.transfer()).await.ok();
     let left = held.saturating_duration_since(Instant::now());
-    assert!(
-        early.is_none() || left.is_zero(),
-        "{left:?} before a turn was free"
-    );
+    assert!(early.is_none() || left.is_zero(), "{left:?} early");
     b.start().await;
     let third = match early {
         Some(third) => third,
@@ -337,22 +336,23 @@ async fn a_direct_send_counts_as_direct_bytes() {
     let (a, b, relay) = paired_cores().await;
     a.start().await;
     b.start().await;
-    // A send takes the pipe when the direct path is not open in 2 s, as on a busy machine: small ones first,
-    // until one goes by it.
-    for n in 0.. {
+    // A send takes the pipe when the direct path is not open in 2 s: small ones first, until one goes by it.
+    let mut n = 0;
+    while a.diagnostics().direct_bytes == 0 {
         assert!(n < 60, "no direct path: {:?}", a.diagnostics());
         send(&relay, &a, "b", &format!("small-{n}"), 1).await;
         all_confirmed(&relay, "a").await;
-        if a.diagnostics().direct_bytes > 0 {
-            break;
-        }
+        n += 1;
     }
     send(&relay, &a, "b", "from-a", BIG).await;
     all_confirmed(&relay, "a").await;
     for core in [&a, &b] {
         let seen = core.diagnostics();
-        assert!(seen.direct_bytes >= BIG as u64, "{seen:?}");
-        assert!(seen.relay_bytes < BIG as u64, "{seen:?}");
+        let big = BIG as u64;
+        assert!(
+            seen.direct_bytes >= big && seen.relay_bytes < big,
+            "{seen:?}"
+        );
     }
     a.stop().await;
     b.stop().await;
