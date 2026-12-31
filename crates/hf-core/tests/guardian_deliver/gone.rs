@@ -40,17 +40,20 @@ async fn removing_the_target_or_the_signer_deletes_the_hold() {
     }
 }
 
-/// A removal that was cut, or that could not delete it then.
+/// A removal that was cut, or that could not delete it then. The guardian is stopped meanwhile: a try
+/// under way, which `remove_destination` ends by deleting the hold, would still deliver it here.
 #[tokio::test(flavor = "multi_thread")]
 async fn a_hold_for_a_device_that_is_gone_is_not_delivered() {
     if !in_child("gone::a_hold_for_a_device_that_is_gone_is_not_delivered") {
         return;
     }
     let (t, sealed, _b) = holding().await;
+    t.a.stop().await;
     let edit =
         t.a.edit_state(|state| state.devices.retain(|d| d.name != "c"));
     edit.await.unwrap();
     assert!(held(&t, sealed.tid).exists());
+    t.a.start().await;
     nothing_arrives(&t).await;
     until(|| !held(&t, sealed.tid).exists()).await;
 }
