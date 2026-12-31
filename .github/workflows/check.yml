@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    # Long: for a pull request, or by hand. A push only looks for secrets.
+    # Long: for a pull request, or by hand. A push only checks the website and looks for secrets.
     if: github.event_name != 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 180
@@ -66,6 +66,17 @@ jobs:
           [ -x "$HOME/.cache/homeflight/cargo/bin/cargo-deny" ] ||
             cargo install cargo-deny --version 0.22.3 --locked --root "$HOME/.cache/homeflight/cargo"
       - run: env -u CARGO_TARGET_DIR scripts/verify full
+
+  # The website is published only from a commit of main where this and gitleaks are green.
+  site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: The pages are as site/build.py writes them, and right
+        run: python3 -I site/check.py
 
   gitleaks:
     runs-on: ubuntu-24.04
