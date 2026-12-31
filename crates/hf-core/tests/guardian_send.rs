@@ -171,6 +171,8 @@ async fn a_guardian_that_declines_sends_it_back_to_the_queue() {
     let mut state = b.load().unwrap();
     let told = state.devices.iter_mut().find(|d| d.name == "a").unwrap();
     told.card_told = u64::MAX;
+    // Nor by its greeting at the start: its next card is number 1 again, no news to `a`.
+    state.card = None;
     b.save(&state).unwrap();
     t.a.start().await;
     t.b.start().await;
