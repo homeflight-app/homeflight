@@ -28,9 +28,12 @@ impl Report for Gate {
     fn say(&self, line: &str) {
         if line.starts_with("transfer discarded") {
             self.held.store(true, Ordering::SeqCst);
-            while !self.go.swap(false, Ordering::SeqCst) {
-                std::thread::sleep(Duration::from_millis(5));
-            }
+            // Lets the other tasks of this thread go on elsewhere: one of them may hold what `add_folder` waits for.
+            tokio::task::block_in_place(|| {
+                while !self.go.swap(false, Ordering::SeqCst) {
+                    std::thread::sleep(Duration::from_millis(5));
+                }
+            });
         }
     }
 
