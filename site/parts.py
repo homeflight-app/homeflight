@@ -26,6 +26,7 @@ ICONS = {
 }
 # Four of the 64 pictures that two devices compare (i18n/pictures): the fox, the sailboat, the mushroom and the key.
 COMPARED = (5, 62, 37, 63)
+EMAIL = re.compile(r"([\w.+-]+)@([\w-]+(?:\.[\w-]+)+)")
 
 
 def source(name):
@@ -36,9 +37,19 @@ def root_of(lang):
     return "/" if lang == "en" else f"/{lang}/"
 
 
+def mail_links(escaped):
+    """Makes each e-mail address of a text already escaped one to tap; a narrow line breaks it before the @."""
+    return EMAIL.sub(lambda found: f'<a href="mailto:{found[0]}">{found[1]}<wbr>@{found[2]}</a>', escaped)
+
+
+def home_of(lang):
+    """Where a link to the home page leads: `/` follows the browser's language, so English asks for /en/."""
+    return "/en/" if lang == "en" else root_of(lang)
+
+
 def inline(text, root):
-    """**bold** and [a link](privacy) to another page of the site; everything else is plain text."""
-    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", html.escape(text))
+    """**bold**, [a link](privacy) to another page of the site and e-mail addresses; everything else is plain text."""
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", mail_links(html.escape(text)))
     return re.sub(r"\[(.+?)\]\((\w+)\)", lambda link: f'<a href="{root}{PAGES[link[2]]}">{link[1]}</a>', text)
 
 
@@ -73,10 +84,10 @@ def article_sections(page, text, links, root):
         )
     if page != "support":
         return "\n\n".join(parts)
-    contact = html.escape(links["contact"])
+    contact = mail_links(html.escape(links["contact"]))
     parts.append(
         f'<section class="wrap split" aria-labelledby="contact">\n  <h2 id="contact">{html.escape(text["support.contact"])}</h2>'
-        f'\n  <div>\n    <p><a href="mailto:{contact}">{contact}</a></p>\n    {paragraphs([text["support.contact_text"]])}'
+        f'\n  <div>\n    <p>{contact}</p>\n    {paragraphs([text["support.contact_text"]])}'
         "\n  </div>\n</section>"
     )
     return "\n\n".join(parts)
@@ -98,10 +109,6 @@ def examples(items):
 
 def note(text):
     return f'<p class="note">{html.escape(text)}</p>' if text else ""
-
-
-def notice(text):
-    return f'<p class="notice">{html.escape(text)}</p>'
 
 
 def unsigned(text, system):
@@ -174,11 +181,11 @@ def home_shops(text, links, lang):
 
 
 def phones(text, links, lang):
-    """The phone apps on the download page: their price and their shops, or that these do not have them yet."""
-    cost = price(text, links, lang)
+    """The phone apps on the download page: price, oldest versions and shops, or that these do not have them yet."""
+    about = [price(text, links, lang), text["download.phones_versions"]]
     if not shops_open(links):
-        return paragraphs([text["phones.not_yet"], cost])
-    return f'{paragraphs([cost])}\n    <p class="stores">{shops(links, lang)}</p>'
+        return paragraphs([text["phones.not_yet"], *about])
+    return f'{paragraphs(about)}\n    <p class="stores">{shops(links, lang)}</p>'
 
 
 def price(text, links, lang):
@@ -218,7 +225,8 @@ def language_links(folder, current, languages):
     for lang, text in languages.items():
         here = ' aria-current="true"' if lang == current else ""
         name = html.escape(text["language"])
-        lines.append(f'        <li><a href="{root_of(lang)}{folder}" lang="{lang}" hreflang="{lang}"{here}>{name}</a></li>')
+        to = f"{root_of(lang)}{folder}" if folder else home_of(lang)
+        lines.append(f'        <li><a href="{to}" lang="{lang}" hreflang="{lang}"{here}>{name}</a></li>')
     return "\n".join(lines)
 
 
@@ -227,16 +235,21 @@ NEW_TAB = ' target="_blank" rel="noopener noreferrer"'
 
 
 def invite_button(text, lang):
-    return f'<p><a class="button" href="{root_of(lang)}download/"{NEW_TAB}>{html.escape(text["home.button"])}</a></p>'
+    return f'<p class="get"><a class="button" href="{root_of(lang)}download/"{NEW_TAB}>{html.escape(text["home.button"])}</a></p>'
+
+
+def invite_shops(links, lang):
+    """The badges under the button; on a phone they take its place."""
+    found = shops(links, lang, NEW_TAB)
+    return f'<p class="stores">{found}</p>' if found else ""
 
 
 def invite_text(text, links, lang):
-    found = shops(links, lang, NEW_TAB)
-    lines = [text["invite.computer"], text["invite.phone" if found else "invite.phone_later"], text["invite.valid"]]
-    parts = [f"<p>{html.escape(line)}</p>" for line in lines]
-    if found:
-        parts.insert(2, f'<p class="stores">{found}</p>')
-    return "\n      ".join(parts)
+    """What to do on a computer and on a phone; the style puts the reader's own line first."""
+    phone = text["invite.phone" if shops_open(links) else "invite.phone_later"]
+    lines = [("computer", text["invite.computer"]), ("phone", phone), ("valid", text["invite.valid"])]
+    said = "\n      ".join(f'<p class="{name}">{html.escape(line)}</p>' for name, line in lines)
+    return f'<div class="lines">\n      {said}\n      </div>'
 
 
 def other_tongues(current, languages, links):

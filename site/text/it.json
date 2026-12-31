@@ -38,7 +38,7 @@
   "home.examples": [
     {"title": "Dal telefono al computer", "text": "Condividi una foto e scegli il tuo computer. Viene salvata nella cartella Homeflight, dentro Download, o in quella che indichi tu."},
     {"title": "A un’altra persona", "text": "Invitala con un link o un codice, anche se si trova in un’altra casa. Dovrà accettare il tuo primo invio; i successivi arrivano senza chiedere."},
-    {"title": "Tra due computer", "text": "Trascina i file sull’altro computer o incolla un link. È gratis su entrambi."}
+    {"title": "Tra due computer", "text": "Trascina i file sull’altro computer o incolla un link."}
   ],
   "home.why": "La differenza rispetto a una chat o a un cloud",
   "home.detour_label": "Una linea grigia va dal telefono al computer passando da una chat, un cloud e un download. Una linea blu va dall’uno all’altro senza tappe.",
@@ -57,7 +57,7 @@
   "home.privacy": "Privacy e cifratura",
   "home.privacy_text": [
     "Homeflight non ha account: non ti chiediamo né nome, né e‑mail, né numero di telefono.",
-    "Quello che invii viene cifrato sul tuo dispositivo e può aprirlo solo il dispositivo che lo riceve. Se i due dispositivi non riescono a collegarsi direttamente, l’invio passa, già cifrato, da un nostro server, il relay. Il relay non può aprirlo e non ne conserva copie, ma vede indirizzi IP, dimensioni e orari.",
+    "Quello che invii viene cifrato sul tuo dispositivo e può aprirlo solo il dispositivo che lo riceve. Se non riescono a collegarsi direttamente, l’invio passa, già cifrato, da un nostro server, il relay. Il relay non può aprirlo e non ne conserva copie, ma vede indirizzi IP, dimensioni e orari.",
     "La cifratura comprende anche un metodo progettato per resistere agli attacchi dei computer quantistici.",
     "Il motore, l’app per computer e il server sono open source. Le app per telefono non lo sono."
   ],
@@ -88,6 +88,7 @@
   "download.phones": "Telefoni e tablet",
   "download.phones_price_later": "L’app costerà {price} in un unico pagamento, senza abbonamento, pubblicità né acquisti al suo interno. Il prezzo può variare da un Paese all’altro.",
   "download.phones_price": "L’app costa {price} in un unico pagamento, senza abbonamento, pubblicità né acquisti al suo interno. Il prezzo può variare da un Paese all’altro.",
+  "download.phones_versions": "Per iOS 17 o successivo e Android 8 o successivo.",
   "download.check": "Verifica il file",
   "download.check_text": "Per verificare il download, confronta il suo SHA-256 con quello di questa pagina. Devono essere identici.",
   "download.source_text": "Il codice del motore, dell’app per computer e del server è pubblico:",
@@ -98,7 +99,7 @@
   "support.lead": "Domande frequenti. Se non trovi la risposta, scrivici.",
   "support.sections": [
     { "heading": "Collegare due dispositivi", "items": [
-      {"title": "Come collego due computer?", "text": ["Apri Homeflight su entrambi e scegli «Mio»; se hai già altri dispositivi, scegli prima «Aggiungi». Su uno, mostra un codice. Sull’altro, scrivi i nove numeri che compaiono sotto."]},
+      {"title": "Come collego due computer?", "text": ["Apri Homeflight su entrambi e scegli «Mio»; se hai già altri dispositivi, scegli prima «Aggiungi». Su uno, mostra un codice. Sull’altro, scegli «Scrivi i numeri dell’altro dispositivo» e scrivi i nove numeri che compaiono sotto il primo codice."]},
       {"title": "Il telefono non riesce a leggere il codice", "text": ["Usa i nove numeri che compaiono sotto. Sul telefono, scegli l’opzione per scrivere i numeri."]},
       {"title": "Le quattro figure non coincidono", "text": ["Rispondi «No» e ricomincia con un codice nuovo. Le figure servono a capire se qualcuno sta intercettando la connessione."]},
       {"title": "Come aggiungo qualcuno che è lontano?", "text": ["Scegli «Aggiungi» e «Di un’altra persona», poi mandale il link di invito. Vale una volta e scade dopo 24 ore. Anche quella persona deve avere Homeflight."]}
@@ -109,13 +110,13 @@
       {"title": "Un invio risulta «In attesa»", "text": ["L’altro dispositivo è spento o senza connessione. Accendilo e apri lì Homeflight. L’invio aspetta fino a sette giorni; poi scade e bisogna rifarlo.", "Nel frattempo resta sul dispositivo che invia o su un altro tuo computer acceso. Non spegnerlo finché l’invio non è arrivato. Potresti dover toccare una notifica sul telefono per completarlo."]},
       {"title": "Perché devo toccare una notifica?", "text": ["Su iPhone, un’app chiusa può ricevere solo invii piccoli, come qualche foto. Se l’invio è più grande, per esempio un video, tocca la notifica per ricevere il resto."]},
       {"title": "Che cos’è il relay?", "text": ["È un nostro server. Se due dispositivi non riescono a collegarsi direttamente, l’invio passa da lì, già cifrato. Il relay non può aprirlo e non ne conserva copie. Accetta circa 200 MB al giorno per ogni dispositivo che riceve."]},
-      {"title": "Ho raggiunto il limite di oggi", "text": ["Il limite vale solo per gli invii che passano dal relay. Prova a collegare i due dispositivi alla stessa rete Wi‑Fi. Se non è possibile, il resto continua il giorno dopo, a parti se è molto grande. Quello che non arriva entro sette giorni scade."]},
+      {"title": "Ho raggiunto il limite di oggi", "text": ["Il limite vale solo per gli invii che passano dal relay. Prova a collegarli alla stessa rete Wi‑Fi. Se non è possibile, il resto continua il giorno dopo, in più parti se è molto grande. Quello che non arriva entro sette giorni scade."]},
       {"title": "Foto e video arrivano così come sono?", "text": ["Mantengono sempre la loro risoluzione. Le foto dell’iPhone vengono inviate a Windows in JPEG, perché si possano aprire; una foto molto grande può restare nel formato originale.", "Windows 10 non riproduce i video HEVC dell’iPhone. Usa un lettore compatibile o, per i prossimi video, scegli sull’iPhone Impostazioni, Fotocamera, Formati, «Più compatibile»."]}
     ] },
     { "heading": "Altre domande", "items": [
       {"title": "Windows o macOS mostra un avviso quando apro Homeflight", "text": ["Nella pagina [Scarica](download), sotto il pulsante del tuo sistema, è spiegato come continuare."]},
       {"title": "Ho perso un dispositivo", "text": ["Rimuovilo da Homeflight su ognuno degli altri tuoi dispositivi. Non gli invieranno più file e non ne riceveranno da lui. Quello che aveva già ricevuto resta su quel dispositivo."]},
-      {"title": "Conservate una copia di quello che invio?", "text": ["No. Se elimini un file da entrambi i dispositivi, non possiamo recuperarlo."]}
+      {"title": "Conservate una copia di quello che invio?", "text": ["No. Se elimini un file dai tuoi dispositivi, non possiamo recuperarlo."]}
     ] }
   ],
   "support.contact": "Contatti",
@@ -124,8 +125,8 @@
   "invite.title": "Hai ricevuto un invito a Homeflight",
   "invite.what": "Homeflight invia foto e file da un dispositivo all’altro, senza usare una chat né un cloud.",
   "invite.computer": "Sul computer: installa Homeflight, aprilo e scegli «Mi hanno invitato». Copia l’indirizzo di questa pagina e incollalo lì.",
-  "invite.phone_later": "Le app per telefono non sono ancora negli store. Apri questo link su un computer.",
-  "invite.phone": "Sul telefono: installa Homeflight, torna qui e tocca di nuovo il link.",
+  "invite.phone_later": "Prossimamente su App Store e Google Play. Per ora, apri questo link su un computer.",
+  "invite.phone": "Sul telefono: installa Homeflight, poi tocca di nuovo il link di invito.",
   "invite.valid": "L’invito vale una volta e scade dopo 24 ore.",
 
   "missing.title": "Questa pagina non esiste",
@@ -182,7 +183,7 @@
   "terms.lead": "Data: REPLACE_DATE. Offerto da: REPLACE_SELLER_ADDRESS_EMAIL.",
   "terms.sections": [
     { "heading": "Che cos’è", "items": [
-      {"text": ["Homeflight invia foto, file, link e testi tra i tuoi dispositivi, e alle persone che hai aggiunto. Homeflight serve su tutti e due i dispositivi. Non è un posto dove pubblicare né un backup: conserva sempre i tuoi originali."]}
+      {"text": ["Homeflight invia foto, file, link e testi tra i tuoi dispositivi, e alle persone che hai aggiunto. Anche l’altro dispositivo deve avere Homeflight. Non è un posto dove pubblicare né un backup: conserva sempre i tuoi originali."]}
     ] },
     { "heading": "Prezzo", "items": [
       {"text": ["Sul computer è gratis. Su telefoni e tablet si paga una volta nello store, che incassa il pagamento e gestisce i rimborsi secondo le sue regole e la legge. Le parti open source hanno anche una propria licenza."]}

@@ -38,7 +38,7 @@
   "home.examples": [
     {"title": "Do telemóvel para o computador", "text": "Partilhe uma foto e escolha o seu computador. Fica guardada na pasta Homeflight, dentro de Transferências, ou na pasta que indicar."},
     {"title": "Para outra pessoa", "text": "Convide-a com uma ligação ou um código, mesmo que esteja noutra casa. Terá de aceitar o seu primeiro envio; os seguintes chegam sem perguntar."},
-    {"title": "Entre dois computadores", "text": "Arraste ficheiros para o outro computador ou cole uma ligação. É grátis nos dois."}
+    {"title": "Entre dois computadores", "text": "Arraste ficheiros para o outro computador ou cole uma ligação."}
   ],
   "home.why": "A diferença em relação a um chat ou a uma nuvem",
   "home.detour_label": "Uma linha cinzenta vai do telemóvel ao computador passando por um chat, uma nuvem e uma transferência. Uma linha azul vai de um ao outro sem paragens.",
@@ -57,7 +57,7 @@
   "home.privacy": "Privacidade e cifragem",
   "home.privacy_text": [
     "O Homeflight não tem contas: não lhe pedimos nome, e‑mail nem número de telefone.",
-    "O que envia é cifrado no seu aparelho e só o aparelho que o recebe o pode abrir. Se os dois aparelhos não conseguirem ligar-se diretamente, o envio passa, já cifrado, por um servidor nosso, o relé. O relé não o pode abrir nem guarda cópia, mas vê endereços IP, tamanhos e horas.",
+    "O que envia é cifrado no seu aparelho e só o aparelho que o recebe o pode abrir. Se não conseguirem ligar-se diretamente, o envio passa, já cifrado, por um servidor nosso, o relé. O relé não o pode abrir nem guarda cópia, mas vê endereços IP, tamanhos e horas.",
     "A cifragem inclui também um método concebido para resistir a ataques de computadores quânticos.",
     "O motor, a aplicação de computador e o servidor são de código aberto. As aplicações de telemóvel não o são."
   ],
@@ -88,6 +88,7 @@
   "download.phones": "Telemóveis e tablets",
   "download.phones_price_later": "A aplicação vai custar {price} num único pagamento, sem subscrição, anúncios nem compras dentro dela. O preço pode variar consoante o país.",
   "download.phones_price": "A aplicação custa {price} num único pagamento, sem subscrição, anúncios nem compras dentro dela. O preço pode variar consoante o país.",
+  "download.phones_versions": "Para iOS 17 ou posterior e Android 8 ou posterior.",
   "download.check": "Verificar o ficheiro",
   "download.check_text": "Para verificar a transferência, compare o SHA-256 do ficheiro com o desta página. Têm de ser idênticos.",
   "download.source_text": "O código do motor, da aplicação de computador e do servidor é público:",
@@ -98,7 +99,7 @@
   "support.lead": "Perguntas frequentes. Se não encontrar a resposta, escreva-nos.",
   "support.sections": [
     { "heading": "Juntar dois aparelhos", "items": [
-      {"title": "Como junto dois computadores?", "text": ["Abra o Homeflight nos dois e escolha «Meu»; se já tiver outros aparelhos, escolha primeiro «Adicionar». Num, mostre um código. No outro, escreva os nove números que aparecem por baixo."]},
+      {"title": "Como junto dois computadores?", "text": ["Abra o Homeflight nos dois e escolha «Meu»; se já tiver outros aparelhos, escolha primeiro «Adicionar». Num, mostre um código. No outro, escolha «Escrever os números do outro aparelho» e escreva os nove números que aparecem por baixo do primeiro código."]},
       {"title": "O telemóvel não consegue ler o código", "text": ["Use os nove números que aparecem por baixo. No telemóvel, escolha a opção de escrever os números."]},
       {"title": "Os quatro desenhos não coincidem", "text": ["Responda «Não» e comece de novo com outro código. Os desenhos servem para detetar se alguém está a intercetar a ligação."]},
       {"title": "Como adiciono alguém que está longe?", "text": ["Escolha «Adicionar» e «De outra pessoa», e envie-lhe a ligação de convite. Serve uma vez e expira ao fim de 24 horas. Essa pessoa também precisa do Homeflight."]}
@@ -109,13 +110,13 @@
       {"title": "Um envio aparece como «À espera»", "text": ["O outro aparelho está desligado ou sem ligação. Ligue-o e abra lá o Homeflight. O envio espera até sete dias; depois expira e é preciso repeti-lo.", "Entretanto, fica guardado no aparelho que o envia ou noutro computador seu que esteja ligado. Não o desligue até o envio chegar. Pode ter de tocar numa notificação no telemóvel para terminar."]},
       {"title": "Porque tenho de tocar numa notificação?", "text": ["Num iPhone, uma aplicação fechada só pode receber envios pequenos, como algumas fotos. Se o envio for maior, por exemplo um vídeo, toque na notificação para receber o resto."]},
       {"title": "O que é o relé?", "text": ["É um servidor nosso. Se dois aparelhos não conseguirem ligar-se diretamente, o envio passa por ele, já cifrado. O relé não o pode abrir nem guarda cópia. Aceita cerca de 200 MB por dia para cada aparelho que recebe."]},
-      {"title": "Atingi o limite de hoje", "text": ["O limite só se aplica aos envios que passam pelo relé. Experimente ligar os dois aparelhos à mesma rede Wi‑Fi. Se não for possível, o resto continua no dia seguinte, por partes se for muito grande. O que não chegar em sete dias expira."]},
+      {"title": "Atingi o limite de hoje", "text": ["O limite só se aplica aos envios que passam pelo relé. Experimente ligá-los à mesma rede Wi‑Fi. Se não for possível, o resto continua no dia seguinte, por partes se for muito grande. O que não chegar em sete dias expira."]},
       {"title": "As fotos e os vídeos chegam tal como estão?", "text": ["Mantêm sempre a resolução. As fotos do iPhone são enviadas para o Windows em JPEG, para que se possam abrir; uma foto muito grande pode ir no formato original.", "O Windows 10 não reproduz os vídeos HEVC do iPhone. Use um leitor compatível ou, para os próximos vídeos, escolha no iPhone Definições, Câmara, Formatos, «Mais compatível»."]}
     ] },
     { "heading": "Outras perguntas", "items": [
       {"title": "O Windows ou o macOS mostra um aviso ao abrir o Homeflight", "text": ["Na página [Transferir](download), por baixo do botão do seu sistema, explica-se como continuar."]},
       {"title": "Perdi um aparelho", "text": ["Remova-o do Homeflight em cada um dos seus outros aparelhos. Deixarão de lhe enviar ficheiros e de os receber dele. O que já tinha recebido continua nesse aparelho."]},
-      {"title": "Guardam uma cópia do que envio?", "text": ["Não. Se apagar um ficheiro dos dois aparelhos, não o podemos recuperar."]}
+      {"title": "Guardam uma cópia do que envio?", "text": ["Não. Se apagar um ficheiro dos seus aparelhos, não o podemos recuperar."]}
     ] }
   ],
   "support.contact": "Contacto",
@@ -124,8 +125,8 @@
   "invite.title": "Recebeu um convite para o Homeflight",
   "invite.what": "O Homeflight envia fotos e ficheiros de um aparelho para outro, sem usar um chat nem uma nuvem.",
   "invite.computer": "No computador: instale o Homeflight, abra-o e escolha «Convidaram-me». Copie o endereço desta página e cole-o lá.",
-  "invite.phone_later": "As aplicações de telemóvel ainda não estão nas lojas. Abra esta ligação num computador.",
-  "invite.phone": "No telemóvel: instale o Homeflight, volte e toque outra vez na ligação.",
+  "invite.phone_later": "Brevemente na App Store e no Google Play. Por agora, abra esta ligação num computador.",
+  "invite.phone": "No telemóvel: instale o Homeflight e toque outra vez na ligação do convite.",
   "invite.valid": "O convite serve uma vez e expira ao fim de 24 horas.",
 
   "missing.title": "Esta página não existe",
@@ -182,7 +183,7 @@
   "terms.lead": "Data: REPLACE_DATE. Disponibilizado por: REPLACE_SELLER_ADDRESS_EMAIL.",
   "terms.sections": [
     { "heading": "O que é", "items": [
-      {"text": ["O Homeflight envia fotos, ficheiros, ligações e textos entre os seus aparelhos, e para pessoas que adicionou. Os dois aparelhos precisam de ter o Homeflight. Não é um sítio para publicar nem uma cópia de segurança: conserve sempre os seus originais."]}
+      {"text": ["O Homeflight envia fotos, ficheiros, ligações e textos entre os seus aparelhos, e para pessoas que adicionou. O outro aparelho também precisa do Homeflight. Não é um sítio para publicar nem uma cópia de segurança: conserve sempre os seus originais."]}
     ] },
     { "heading": "Preço", "items": [
       {"text": ["No computador é grátis. Em telemóveis e tablets paga-se uma vez na loja, que recebe o pagamento e trata dos reembolsos segundo as suas regras e a lei. As partes de código aberto têm também a sua própria licença."]}

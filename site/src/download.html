@@ -45,7 +45,7 @@
   </div>
 </section>
 
-<section class="wrap split last" aria-labelledby="check">
+<section class="wrap split" aria-labelledby="check">
   <h2 id="check">${download.check}</h2>
   <div>
     <p>${download.check_text}</p>
@@ -59,9 +59,9 @@
         <dt>Arch, Manjaro (.pkg.tar.zst)</dt><dd><code>${sum.arch}</code></dd>
       </dl>
       <dl class="sums">
-        <dt>Windows (PowerShell)</dt><dd><code>Get-FileHash .\Homeflight-setup.exe</code></dd>
-        <dt>Mac</dt><dd><code>shasum -a 256 Homeflight_*.dmg</code></dd>
-        <dt>Linux</dt><dd><code>sha256sum Homeflight*</code></dd>
+        <dt>Windows (PowerShell)</dt><dd><code>(Get-FileHash $$HOME\Downloads\Homeflight-setup.exe).Hash.ToLower()</code></dd>
+        <dt>Mac</dt><dd><code>shasum -a 256 ~/Downloads/Homeflight_*.dmg</code></dd>
+        <dt>Linux</dt><dd><code>sha256sum "$$(xdg-user-dir DOWNLOAD)"/[Hh]omeflight*</code></dd>
       </dl>
     </details>
     <p>${download.source_text} <a href="${link.source}">${nav.source}</a></p>

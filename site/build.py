@@ -24,7 +24,7 @@ from parts import ARTICLES, PAGES, root_of, source  # noqa: E402
 
 ORDER = ["en", "es", "gl", "fr", "de", "pt", "it"]
 # What is served besides the pages.
-SERVED = ("img", ".well-known", "_headers", "favicon.ico")
+SERVED = ("img", ".well-known", "_headers", "favicon.ico", "robots.txt")
 
 
 class Template(string.Template):
@@ -51,6 +51,7 @@ def words_of(lang, text, links):
         "lang": lang,
         "code": lang.upper(),
         "root": root_of(lang),
+        "home": parts.home_of(lang),
         "photo": parts.PHOTO,
         "bird": bird,
         "block.style": source("style.css"),
@@ -71,7 +72,11 @@ def values_of(page, lang, languages, links):
     values |= {f"current.{name}": ' aria-current="page"' if name == page else "" for name in PAGES}
     shots = {f"shot.{number}": parts.shot(lang, number, text[f"home.step{number}_shot"]) for number in (1, 2, 3)}
     values |= shots
-    again = f'<p><a class="button" href="{root}download/">{values["home.button"]}</a></p>'
+    if page in ARTICLES:
+        values["page.lead"] = parts.mail_links(values["page.lead"])
+    again = f'<p class="get"><a class="button" href="{root}download/">{values["home.button"]}</a></p>'
+    if parts.shops_open(links):
+        again += f'\n    <p class="stores">{parts.shops(links, lang)}</p>'
     values |= {
         "block.head": '<meta name="robots" content="noindex">' if page == "missing" else parts.head(page, lang, languages),
         "block.landed": "" if page == "missing" else drawing("landed", values),
@@ -108,6 +113,7 @@ def invitation(lang, languages, links):
     values |= {
         "block.head": "\n".join(['<meta name="robots" content="noindex">', *about]),
         "block.invite_button": parts.invite_button(text, lang),
+        "block.invite_shops": parts.invite_shops(links, lang),
         "block.invite_text": parts.invite_text(text, links, lang),
         "block.other_tongues": parts.other_tongues(lang, languages, links),
     }

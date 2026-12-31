@@ -29,8 +29,8 @@ for (const file of fs.readdirSync(new URL('text/', here))) {
   await picture(`img/${lang}/share.png`, headline + drawing(home, 'flight'),
     '.flight { position: absolute; right: 48px; bottom: 0; width: 548px; max-width: none; margin: 0; }');
 }
-await picture('img/invitation.png', drawing(read('404.html'), 'lost'),
-  '.lost { position: absolute; left: 160px; top: 40px; width: 860px; max-width: none; margin: 0; }');
+await picture('img/invitation.png', drawing(read('index.html'), 'flight'),
+  '.flight { position: absolute; left: 72px; top: 0; height: 630px; width: 820px; max-width: none; margin: 0; }');
 
 async function icon(name, size) {
   const svg = read(`../brand/${name}.svg`).replace(/ width="\d+" height="\d+"/, ` width="${size}" height="${size}"`);

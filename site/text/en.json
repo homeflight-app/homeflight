@@ -38,7 +38,7 @@
   "home.examples": [
     {"title": "From your phone to your computer", "text": "Share a photo and choose your computer. It is saved in the Homeflight folder inside Downloads, or in a folder you choose."},
     {"title": "To another person", "text": "Invite them with a link or a code, even if they live elsewhere. They have to accept the first thing you send; after that, items arrive without asking."},
-    {"title": "Between two computers", "text": "Drag files onto the other computer, or paste a link. Homeflight is free on both."}
+    {"title": "Between two computers", "text": "Drag files onto the other computer, or paste a link."}
   ],
   "home.why": "How it differs from a chat or a cloud",
   "home.detour_label": "A grey line goes from the phone to the computer through a chat, a cloud and a download. A blue line goes from one to the other without stopping.",
@@ -57,7 +57,7 @@
   "home.privacy": "Privacy and encryption",
   "home.privacy_text": [
     "Homeflight has no accounts: we do not ask for your name, e-mail address or phone number.",
-    "What you send is encrypted on your device, and only the receiving device can open it. If the two devices cannot connect directly, it passes, already encrypted, through a server of ours, the relay. The relay cannot open it and keeps no copy, but it does see IP addresses, sizes and times.",
+    "What you send is encrypted on your device, and only the receiving device can open it. If they cannot connect directly, it passes, already encrypted, through a server of ours, the relay. The relay cannot open it and keeps no copy, but it does see IP addresses, sizes and times.",
     "The encryption also includes a method designed to resist attacks by quantum computers.",
     "The engine, the computer app and the server are open source. The phone apps are not."
   ],
@@ -88,6 +88,7 @@
   "download.phones": "Phones and tablets",
   "download.phones_price_later": "The app will cost {price} as a single payment, with no subscription, ads or in-app purchases. The price may vary by country.",
   "download.phones_price": "The app costs {price} as a single payment, with no subscription, ads or in-app purchases. The price may vary by country.",
+  "download.phones_versions": "For iOS 17 or later and Android 8 or later.",
   "download.check": "Check the file",
   "download.check_text": "To check your download, compare its SHA-256 with the one on this page. They must be identical.",
   "download.source_text": "The code of the engine, the computer app and the server is public:",
@@ -98,7 +99,7 @@
   "support.lead": "Common questions. If you cannot find the answer, write to us.",
   "support.sections": [
     { "heading": "Connecting two devices", "items": [
-      {"title": "How do I connect two computers?", "text": ["Open Homeflight on both and choose “Mine”; if you already have other devices, choose “Add” first. On one, show a code. On the other, type the nine digits that appear below it."]},
+      {"title": "How do I connect two computers?", "text": ["Open Homeflight on both and choose “Mine”; if you already have other devices, choose “Add” first. On one, show a code. On the other, choose “Type the other device’s numbers” and type the nine digits that appear under the first code."]},
       {"title": "The phone cannot scan the code", "text": ["Use the nine digits that appear below it. On the phone, choose the option to type the numbers."]},
       {"title": "The four pictures do not match", "text": ["Answer “No” and start again with a new code. The pictures are there to detect whether somebody is intercepting the connection."]},
       {"title": "How do I add somebody who is far away?", "text": ["Choose “Add” and “Someone else’s”, and send them the invitation link. It works once and expires after 24 hours. They need Homeflight too."]}
@@ -109,13 +110,13 @@
       {"title": "Something I sent is shown as “Waiting”", "text": ["The other device is off or has no connection. Turn it on and open Homeflight there. What you sent waits for up to seven days; after that it expires and has to be sent again.", "In the meantime it is kept on the device that sends it, or on another computer of yours that is on. Do not turn that one off until it arrives. You may have to tap a notification on your phone to finish."]},
       {"title": "Why do I have to tap a notification?", "text": ["On an iPhone, a closed app can only receive small items, such as a few photos. If there is more, for example a video, tap the notification to receive the rest."]},
       {"title": "What is the relay?", "text": ["It is a server of ours. If two devices cannot connect directly, what you send passes through it, already encrypted. The relay cannot open it and keeps no copy. It allows about 200 MB a day for each receiving device."]},
-      {"title": "I have reached today’s limit", "text": ["The limit only applies to what passes through the relay. Try connecting both devices to the same Wi-Fi network. If that is not possible, the rest continues the next day, in parts if it is very large. Anything that has not arrived within seven days expires."]},
+      {"title": "I have reached today’s limit", "text": ["The limit only applies to what passes through the relay. Try connecting them to the same Wi-Fi network. If that is not possible, the rest continues the next day, in parts if it is very large. Anything that has not arrived within seven days expires."]},
       {"title": "Do photos and videos arrive as they are?", "text": ["They always keep their resolution. iPhone photos are sent to Windows as JPEG so that they can be opened; a very large one may go in its original format.", "Windows 10 does not play the iPhone’s HEVC videos. Use a compatible player or, for future videos, choose Settings, Camera, Formats, “Most Compatible” on the iPhone."]}
     ] },
     { "heading": "Other questions", "items": [
       {"title": "Windows or macOS shows a message when I open Homeflight", "text": ["The [Download](download) page explains how to continue, below the button for your system."]},
       {"title": "I have lost a device", "text": ["Remove it from Homeflight on each of your other devices. They will stop sending files to it and receiving files from it. What it had already received stays on that device."]},
-      {"title": "Do you keep a copy of what I send?", "text": ["No. If you delete a file from both devices, we cannot recover it."]}
+      {"title": "Do you keep a copy of what I send?", "text": ["No. If you delete a file from your devices, we cannot recover it."]}
     ] }
   ],
   "support.contact": "Contact",
@@ -124,9 +125,9 @@
   "invite.title": "You have been invited to Homeflight",
   "invite.what": "Homeflight sends photos and files from one device to another, without using a chat or a cloud.",
   "invite.computer": "On a computer: install Homeflight, open it and choose “I have been invited”. Copy the address of this page and paste it there.",
-  "invite.phone_later": "The phone apps are not in the stores yet. Open this link on a computer.",
-  "invite.phone": "On a phone: install Homeflight, come back and tap the link again.",
-  "invite.valid": "The invitation works for one device and expires after 24 hours.",
+  "invite.phone_later": "Coming soon to the App Store and Google Play. For now, open this link on a computer.",
+  "invite.phone": "On a phone: install Homeflight, then tap the invitation link again.",
+  "invite.valid": "The invitation works once and expires after 24 hours.",
 
   "missing.title": "This page does not exist",
 
@@ -134,7 +135,7 @@
   "privacy.description": "What data Homeflight handles, for how long, and who sees them.",
   "privacy.draft": "DRAFT: a lawyer has to read it before it is published.",
   "privacy.h1": "Homeflight and your privacy",
-  "privacy.lead": "Date: REPLACE_DATE. Responsible for your data (controller): REPLACE_SELLER_ADDRESS_EMAIL.",
+  "privacy.lead": "Date: REPLACE_DATE. Data controller: REPLACE_SELLER_ADDRESS_EMAIL.",
   "privacy.sections": [
     { "heading": "Summary", "items": [
       {"text": ["Homeflight carries photos, files, links and texts from one device to another. There is no account: we do not ask for your name, e-mail or telephone. We cannot open what you send. There are no advertisements and no tracking, and we do not sell data.", "To deliver what you send, we handle some technical data, which are set out below."]}
@@ -182,7 +183,7 @@
   "terms.lead": "Date: REPLACE_DATE. Offered by: REPLACE_SELLER_ADDRESS_EMAIL.",
   "terms.sections": [
     { "heading": "What it is", "items": [
-      {"text": ["Homeflight sends photos, files, links and texts between your devices, and to people you have connected with. Both devices need Homeflight. It is not a place to publish, nor a backup: always keep your originals."]}
+      {"text": ["Homeflight sends photos, files, links and texts between your devices, and to people you have connected with. The other device needs Homeflight too. It is not a place to publish, nor a backup: always keep your originals."]}
     ] },
     { "heading": "Price", "items": [
       {"text": ["On a computer it is free. On phones and tablets you pay once in the shop, which takes the payment and handles refunds under its own rules and the law. The open source parts also have their own licence."]}

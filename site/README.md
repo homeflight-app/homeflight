@@ -20,7 +20,7 @@ its `404.html`, and `sitemap.xml` lists the pages.
 - `img/<lang>/step-1.png` to `step-3.png`: the real pictures of the three steps. They appear, in place of the drawing,
   once the three exist.
 - `img/<lang>/share.png` and `img/invitation.png` (what a chat shows of a link), `img/touch-icon.png` and `favicon.ico`:
-  drawn by `pictures.mjs`. Run it again after changing the headline, `flight.svg` or `lost.svg`.
+  drawn by `pictures.mjs`. Run it again after changing the headline or `flight.svg`.
 - `privacy.*` and `terms.*` have `REPLACE_` in every language, and a `draft` line that the page shows. The published
   site has neither (below).
 - **JPEG:** the item "Do photos and videos arrive as they are?" of `support.sections` says that iPhone photos reach Windows as JPEG.
@@ -33,8 +33,12 @@ its `404.html`, and `sitemap.xml` lists the pages.
   which was not seen on a Mac.
 
 The web server (`server/deploy/Caddyfile`) serves `/`, `/download/`, `/support/`, `/privacy/`, `/terms/`, the same under
-each `/<lang>/` of two letters, `/img/*`, `/favicon.ico`, `/sitemap.xml`, `/i` and the files of `/.well-known/`, and
-answers 404 to the rest, with the 404 page of the visitor's language. `/en/...` leads to the English page. This directory also holds `src/`, `text/` and the scripts. A page with another name needs its line there; then
+each `/<lang>/` of two letters, `/img/*`, `/favicon.ico`, `/robots.txt`, `/sitemap.xml`, `/i` and the files of
+`/.well-known/`, and answers 404 to the rest, with the 404 page of the visitor's language.
+`/` leads to the page of the browser's language (302), and stays English for whoever asks for English or says nothing;
+`/en/` is the English home page for everybody, so the English pages link there, while its canonical address is `/`.
+The other `/en/...` pages lead to the English ones. This directory also holds `src/`, `text/` and the scripts.
+A page with another name needs its line there; then
 `server/deploy/site-test.sh <caddy binary>` says whether all are served.
 
 ## Publishing it
@@ -50,7 +54,7 @@ server/deploy/site-test.sh <caddy binary> <that folder>
 The folder holds only what is served. Dates (`2030-01-31`), periods and countries are written once and come out in
 every language with the `release.` words of `text/<lang>.json`; a new country needs its name there. `safeguards`, on what
 grounds Apple and Google handle data outside the EU, is written in each language. A shop with an empty link is not shown,
-and while both are empty the home page and the download page say that the phone apps are not in the stores yet. `seller_tax_id` may be
+and while both are empty the home page shows no shops and the download page says they are coming soon. `seller_tax_id` may be
 empty: then nothing is shown and `check.py` warns.
 Other keys, such as `proposals`, are notes for whoever keeps the file. `HF_SITE_FILES` (`server/deploy/env.example`)
 serves the folder.
@@ -83,13 +87,13 @@ extension and must be served as `application/json`.
 ```
 # site/_headers
 /i
-  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
   Referrer-Policy: no-referrer
   Cache-Control: no-store
   X-Content-Type-Options: nosniff
 
 /i/*
-  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
   Referrer-Policy: no-referrer
   Cache-Control: no-store
   X-Content-Type-Options: nosniff

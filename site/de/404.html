@@ -22,7 +22,7 @@
 * { box-sizing: border-box; }
 html { scroll-padding-top: 1rem; }
 body { margin: 0; background: var(--page); color: var(--ink2); overflow-wrap: break-word; }
-.wrap { max-width: 72rem; margin-inline: auto; padding-inline: max(1.25rem, 4vw); }
+.wrap { max-width: 72rem; margin-inline: auto; padding-inline: max(min(1.25rem, 7vw), 4vw); }
 a { color: var(--sky); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 0.25rem; }
@@ -35,7 +35,6 @@ p { margin: 0.75rem 0 0; text-wrap: pretty; }
 ul, ol, dl, dd { margin: 0; padding: 0; }
 ul[role], ol[role] { list-style: none; }
 .lead { font-size: 1.2rem; line-height: 1.5; max-width: 34rem; margin-top: 1.25rem; }
-.small { font-size: 0.85rem; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 1rem; top: -6rem; background: var(--card); padding: 0.5rem 1rem; z-index: 3; }
 .skip:focus { top: 0.5rem; }
@@ -57,7 +56,7 @@ header a, header summary, footer nav a { text-decoration: none; font-size: 0.9re
 header a:hover, header summary:hover, footer nav a:hover { text-decoration: underline; }
 header a[aria-current], footer nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
 .band .brand { gap: 0.55rem; font-weight: 700; font-size: 1.1rem; letter-spacing: -0.01em; }
-.brand svg { width: 34px; height: 35px; }
+.brand svg { width: 1.9rem; height: auto; }
 summary { cursor: pointer; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: ""; flex: none; width: 0.42em; height: 0.42em; margin: -0.2em 0.15em 0 0.55em; border: solid;
@@ -67,14 +66,28 @@ header details { position: relative; }
 header summary { justify-content: flex-end; }
 header details ul { position: absolute; right: -0.5rem; z-index: 2; list-style: none; background: var(--card); padding: 0.4rem;
   border-radius: 0.9rem; box-shadow: 0 0.5rem 2rem rgb(5 9 20 / 30%); }
-.band header details li a { color: var(--ink); min-width: 9rem; padding-inline: 0.85rem; }
+.band header details li a { color: var(--ink); min-width: min(9rem, 50vw); padding-inline: 0.85rem; }
 .band header details li a:focus-visible { outline-color: var(--sky); outline-offset: -3px; }
 .short { display: none; }
-@media (max-width: 30em) { header { gap: 0 0.5rem; } header nav { gap: 0 0.7rem; } .band .brand { gap: 0.4rem; } header summary { min-width: 0; } .long { display: none; } .short { display: inline; } }
-@media (max-width: 23.5em) { .help { display: none !important; } }
+/* On a phone the header is one row where it can be; on the smallest, two. */
+@media (max-width: 30em) {
+  header { gap: 0 0.3rem; }
+  header nav { gap: 0 0.4rem; }
+  .band .brand { gap: 0.3rem; font-size: 0.95rem; }
+  .brand svg { width: 1.4rem; }
+  header a, header summary { font-size: 0.8rem; min-width: 0; }
+  header summary::after { margin-left: 0.35em; }
+  /* The language list hangs from the header's edge: wherever its button falls, it stays on the screen. */
+  header { position: relative; }
+  header details { position: static; }
+  header details ul { right: 0.75rem; }
+  .long { display: none; }
+  .short { display: inline; }
+}
+/* Where English and German miss one row by little, Help stays in the footer alone. */
+@media (min-width: 22em) and (max-width: 23.4em) { :lang(en) .help, :lang(de) .help { display: none; } }
 
 .title { padding-block: clamp(1.5rem, 5vw, 3.5rem) clamp(2.25rem, 5vw, 3.75rem); }
-.title .notice { font-weight: 600; max-width: 40rem; margin-top: 1rem; }
 .jump { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.75rem; }
 .jump a { max-width: 100%; display: inline-flex; align-items: center; min-height: 44px; padding: 0.3rem 1.1rem; border: 1.5px solid #ffffff;
   border-radius: 1.5rem; font-size: 0.9rem; font-weight: 600; text-decoration: none; }
@@ -89,12 +102,30 @@ header details ul { position: absolute; right: -0.5rem; z-index: 2; list-style: 
 .touch { display: none; }
 .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .stores a, .stores img { display: block; }
+.stores a { max-width: 100%; }
+.stores img { width: auto; height: 2.67rem; max-width: 100%; object-fit: contain; }
 .stores span { flex: 1 0 100%; }
+.band .stores, footer .stores { justify-content: center; }
+.hero .stores { justify-content: flex-start; }
+footer .stores { display: none; margin-top: 1.5rem; }
 /* On a phone or a tablet its own shops are the buttons, and the computer is a line below. */
-@media (hover: none) and (pointer: coarse) {
+@media (pointer: coarse) {
   .hero .touch { display: block; margin-top: 1.25rem; }
-  .hero .get:has(+ .stores), .hero .stores span { display: none; }
+  .get:has(+ .stores), .hero .stores span { display: none; }
   .hero .stores { margin-top: 1.75rem; }
+  footer .stores { display: flex; }
+  /* The invitation: its badges are once, above; the phone's line comes first. */
+  .invitation:has(.band .stores) .others .get { display: none; }
+  .invitation .lines { display: flex; flex-direction: column; }
+  .invitation .lines > .phone { order: -1; margin-top: 0; }
+  .invitation .lines > .computer { margin-top: 0.75rem; }
+  /* The download page: the phones' apps first. */
+  main:has(#phones) { display: flex; flex-direction: column; gap: clamp(3rem, 5vw, 4.5rem); padding-bottom: clamp(3rem, 5vw, 4.5rem); }
+  main:has(#phones) > section.wrap { margin-block: 0; width: 100%; }
+  main:has(#phones) > section:has(#phones) { order: -1; }
+  main:has(#phones) > .band { order: -2; }
+  main:has(#phones) .title .lead { display: none; }
+  .jump a[href="#phones"] { order: -1; }
 }
 .flight, .lost { display: block; width: 100%; max-width: 31rem; height: auto; margin: 2rem auto 0; }
 @media (min-width: 64em) {
@@ -106,6 +137,7 @@ header details ul { position: absolute; right: -0.5rem; z-index: 2; list-style: 
   .hero:has(.lost) { min-height: 0; }
   .hero .lost { align-self: center; }
 }
+.hero:has(.lost) h1 { font-size: min(clamp(2.6rem, 1.2rem + 4vw, 4.5rem), 11vw); }
 
 section.wrap { margin-block: clamp(4rem, 8vw, 7rem); }
 main:has(.title) section.wrap { margin-block: clamp(3rem, 5vw, 4.5rem); }
@@ -124,7 +156,6 @@ section > div > :first-child { margin-top: 0; }
   font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
 .steps h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
 .steps p { margin-top: 0.4rem; }
-.steps .notice { color: var(--ink); font-weight: 600; margin-top: 0.75rem; }
 .steps img { display: block; width: 100%; height: auto; margin-bottom: 1.25rem; border-radius: 1rem; }
 .pair { display: block; width: 100%; max-width: 31rem; height: auto; margin: 3rem auto 0; }
 @media (min-width: 56em) {
@@ -148,9 +179,9 @@ h2:has(.icon) { display: flex; align-items: flex-start; gap: 0.75rem; align-self
 .files .button { margin: 0; min-height: 48px; }
 .files .button span { min-width: 0; overflow-wrap: anywhere; }
 .files span { font-weight: 400; }
-.note { background: var(--tint); color: var(--ink); border-radius: 0.9rem; padding: 1.1rem 1.35rem; margin-top: 1.5rem; }
+.note { background: var(--tint); color: var(--ink); border-radius: 0.9rem; padding: 1.1rem min(1.35rem, 4vw); margin-top: 1.5rem; }
 .note > :first-child { margin-top: 0; }
-.note ol { padding-left: 1.4rem; margin: 0.6rem 0; }
+.note ol { padding-left: min(1.4rem, 7vw); margin: 0.6rem 0; }
 .note li { padding-left: 0.3rem; margin-top: 0.3rem; font-weight: 600; }
 main > .note { max-width: 34rem; font-weight: 600; margin-inline: auto; }
 section div > ul:not([role]) { padding-left: 1.2rem; margin-top: 0.75rem; }
@@ -261,7 +292,7 @@ footer .tongues { margin-top: 0.75rem; }
     <details>
       <summary><span class="unseen">Sprache: </span><span class="long">Deutsch</span><span class="short">DE</span></summary>
       <ul>
-        <li><a href="/" lang="en" hreflang="en">English</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
         <li><a href="/es/" lang="es" hreflang="es">Español</a></li>
         <li><a href="/gl/" lang="gl" hreflang="gl">Galego</a></li>
         <li><a href="/fr/" lang="fr" hreflang="fr">Français</a></li>
@@ -301,7 +332,7 @@ footer .tongues { margin-top: 0.75rem; }
     </nav>
     <nav class="tongues" aria-label="Sprache">
       <ul role="list">
-        <li><a href="/" lang="en" hreflang="en">English</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
         <li><a href="/es/" lang="es" hreflang="es">Español</a></li>
         <li><a href="/gl/" lang="gl" hreflang="gl">Galego</a></li>
         <li><a href="/fr/" lang="fr" hreflang="fr">Français</a></li>

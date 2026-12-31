@@ -45,7 +45,7 @@ for _ in $(seq 50); do
     sleep 0.1
 done
 
-security="content-security-policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+security="content-security-policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
 secured() { # path: the headers of every answer with a page
     for header in "$security" 'strict-transport-security: max-age=31536000' 'referrer-policy: no-referrer' \
         'x-content-type-options: nosniff'; do
@@ -109,13 +109,32 @@ lost /es/nothing fr es/404.html
 lost /zz/nothing it it/404.html
 lost /404.html en 404.html
 
-# English has no folder of its own.
+# `/` follows the browser's language; /en/ is English whatever the browser says.
+home() { # <Accept-Language> <where, or nothing when `/` is the English page>
+    status=$(get / -H "Accept-Language: $1")
+    has 'vary: accept-language' || bad "/ for '$1' does not say that it depends on the language"
+    if [ -n "$2" ]; then
+        if [ "$status" != 302 ] || ! has "location: $2"; then bad "/ for '$1' does not lead to $2 ($status)"; fi
+    elif [ "$status" != 200 ] || ! cmp -s "$work/site/index.html" "$work/body"; then
+        bad "/ for '$1' is not the English page ($status)"
+    fi
+}
+for tongue in es gl fr de pt it; do home "$tongue" "/$tongue/"; done
+home 'ca-ES,ca;q=0.9,es;q=0.8,en;q=0.7' /es/
+home 'en-GB,en;q=0.9,fr;q=0.8' ''
+home 'ja' ''
+home '' ''
+[ "$(get '/?a=b' -H 'Accept-Language: es')" = 302 ] && has 'location: /es/?a=b' || bad "/ loses its query"
+[ "$(get /en/ -H 'Accept-Language: es')" = 200 ] || bad "/en/ is not served to a Spanish browser"
+cmp -s "$work/site/index.html" "$work/body" || bad "/en/ is not the English page"
+secured /en/
+[ "$(get /en)" = 308 ] && has 'location: /en/' || bad "/en does not lead to /en/"
+
+# The other English pages have no folder.
 leads() { # <path> <where>
     status=$(get "$1")
     if [ "$status" != 307 ] || ! has "location: $2"; then bad "$1 does not lead to $2 ($status)"; fi
 }
-leads /en /
-leads /en/ /
 leads /en/download /download/
 leads /en/privacy/ /privacy/
 [ "$(get /en//example.com)" = 404 ] || bad "/en/ leads out of the site"
@@ -125,11 +144,15 @@ has 'content-encoding: gzip' || bad "/ is not compressed"
 python3 -I -c 'import gzip, sys; sys.exit(gzip.open(sys.argv[1]).read() != open(sys.argv[2], "rb").read())' \
     "$work/body" "$work/site/index.html" || bad "/ compressed is not its file"
 [ "$(get /favicon.ico)" = 200 ] || bad "favicon.ico is not served"
+has 'cache-control: max-age=86400' || bad "favicon.ico is not kept for a day"
 [ "$(get /sitemap.xml)" = 200 ] || bad "sitemap.xml is not served"
 has 'content-type: text/xml' || has 'content-type: application/xml' || bad "sitemap.xml is not XML"
 
 [ "$(get /img/en/step-1.png)" = 200 ] || bad "a picture is not served"
 has 'content-type: image/png' || bad "a picture is not image/png"
+has 'cache-control: max-age=86400' || bad "a picture is not kept for a day"
+[ "$(get /robots.txt)" = 200 ] || bad "robots.txt is not served"
+has 'content-type: text/plain' || bad "robots.txt is not text/plain"
 for file in assetlinks.json apple-app-site-association; do
     [ "$(get "/.well-known/$file")" = 200 ] || bad "$file is not served"
     has 'content-type: application/json' || bad "$file is not application/json"
@@ -140,7 +163,7 @@ has 'content-type: text/plain' || bad "security.txt is not text/plain"
 # What is in the directory and is not the website.
 while IFS= read -r file; do
     path=/${file#"$work/site/"}
-    case $path in */index.html | /index.html | /img/* | /.well-known/* | /favicon.ico | /sitemap.xml) continue ;; esac
+    case $path in */index.html | /index.html | /img/* | /.well-known/* | /favicon.ico | /sitemap.xml | /robots.txt) continue ;; esac
     for path in "$path" "/img/..$path" "/img/%2e%2e$path" "/i/..$path"; do
         status=$(get "$path")
         [ "$status" = 404 ] || bad "$path answered $status, not 404"

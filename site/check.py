@@ -42,6 +42,8 @@ HREF_RE = re.compile(r'\bhref\s*=\s*"([^"]*)"', re.I)
 SCRIPT_RE = re.compile(r"<\s*script", re.I)
 STYLE_RE = re.compile(r"<style\b.*?</style>", re.I | re.S)
 TAG_RE = re.compile(r"<[^>]*>")
+# A command to type says `$HOME`: not an amount.
+CODE_RE = re.compile(r"<code>.*?</code>", re.S)
 # What would run code or send the visitor, with the invitation after `#`, somewhere by itself.
 ACTIVE_RE = re.compile(r"<[^>]*\son\w+\s*=|javascript:|<\s*(?:form|iframe|base)\b|http-equiv\s*=\s*\"?refresh", re.I)
 SECTION_RE = re.compile(r'<section lang="(\w\w)">(.*?)</section>', re.S)
@@ -51,7 +53,7 @@ INVITATION_PAGES = {"i/index.html": "en", **{f"i/{lang}.html": lang for lang in 
 AMOUNT_RE = re.compile(r"[€$£]|\b(?:EUR|USD|euros?|dollars?|dólares)\b|\d+[.,]\d{2}\b", re.I)
 # The page of an invitation does not even say whether there is a price.
 PRICE_RE = re.compile(
-    r"[€$£]|\b(?:EUR|USD|free|once|gratis|gr[aá]tis|balde|gratuite?|gratuito|kostenlos|umsonst"
+    r"[€$£]|\b(?:EUR|USD|free|(?<!works )once|gratis|gr[aá]tis|balde|gratuite?|gratuito|kostenlos|umsonst"
     r"|einmalig|una sola vez|unha soa vez|une seule fois|uma [uú]nica vez|una sola volta)\b"
     r"|\d+[.,]\d{2}\b",
     re.I,
@@ -132,7 +134,7 @@ def check_html(errors, root=ROOT):
             errors.append(f"{rel}: its style asks for a file")
         if rel in INVITATION_PAGES:
             check_invitation(errors, rel, text)
-        errors += [f"{rel}: says a price: {price}" for price in prices_said(errors, rel, html.unescape(visible_text(text)))]
+        errors += [f"{rel}: says a price: {price}" for price in prices_said(errors, rel, html.unescape(visible_text(CODE_RE.sub("", text))))]
         errors += [f"{rel}: external reference {url}" for url in bad_urls(text)]
 
 
@@ -209,7 +211,8 @@ def check_links(errors, root=ROOT):
     for path in html_files(root):
         text = path.read_text(encoding="utf-8")
         for link in sorted({*LOCAL_RE.findall(text), *PICTURE_RE.findall(text)}):
-            name = link.lstrip("/") + ("index.html" if link.endswith("/") else "")
+            # /en/ is the server's name for the English home page, which has no folder.
+            name = ("" if link == "/en/" else link.lstrip("/")) + ("index.html" if link.endswith("/") else "")
             if not (root / name).is_file():
                 errors.append(f"{path.relative_to(root)}: leads nowhere: {link}")
 
