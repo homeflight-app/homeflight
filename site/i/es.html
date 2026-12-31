@@ -38,7 +38,7 @@ h1, h2, h3 { color: var(--ink); line-height: 1.2; margin: 0; text-wrap: balance;
 h1 { font-size: min(clamp(2.2rem, 1.5rem + 3vw, 3.75rem), 11vw); letter-spacing: -0.03em; line-height: 1.08; }
 h2 { font-size: min(1.6rem, 9vw); letter-spacing: -0.015em; }
 h3 { font-size: 1.1rem; }
-@media (max-width: 30em) { h1, h2, h3, .button { hyphens: auto; } }
+@media (max-width: 30em) { :is(h1, h2, h3, .button):not(:lang(en)) { hyphens: auto; } }
 p { margin: 0.75rem 0 0; text-wrap: pretty; }
 ul, ol, dl, dd { margin: 0; padding: 0; }
 ul[role], ol[role] { list-style: none; }
